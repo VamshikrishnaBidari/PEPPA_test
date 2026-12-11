@@ -53,3 +53,54 @@ async def test_trial(dut):
     assert await get(6) == 0xA5
     assert await get(7) == 0x5A
     assert int(dut.uio_oe.value) == 0
+
+    # Real descriptor prepare/launch test on the same public pin adapter.
+    # Test the new variable-descriptor contract without hierarchical signals.
+    async def csr_write(addr, value):
+        await put(0, addr)
+        await put(2, value & 255)
+        await put(3, value >> 8)
+        await put(7, 1)
+        await issue()
+    async def imem_write(addr, value):
+        await put(4, addr)
+        await put(5, value & 255)
+        await put(6, value >> 8)
+        await put(7, 2)
+        await issue()
+    await csr_write(13, 5)  # LSB-first, RX autopush
+    await csr_write(14, 4)
+    await csr_write(16, 3)  # variable descriptor, gated RX
+    await imem_write(0, 0x0780)  # SET MODE, 0 (frozen raw_rx.hex)
+    await imem_write(1, 0x0200)  # IN PINS.STREAM
+    await put(20, 1)
+    await put(21, 1)
+    await put(8, 1)  # descriptor length = 1; other fields reset to zero
+    await put(7, 0xC0)
+    await issue()  # arm engine
+    await put(7, 0x88)
+    for _ in range(24):
+        await tick()  # reach STREAM with no offered descriptor
+    assert not (await get(0)) & 0x38  # no ready, busy, or RX start ready
+    dut.uio_in.value = 0x40  # hold descriptor-valid independently of ready
+    for _ in range(24):
+        await tick()
+        flags = await get(0)
+        if flags & 8:
+            assert not flags & 0x30  # prepared, not yet accepted/armed
+            break
+    else:
+        raise AssertionError('descriptor preparation timeout')
+    await tick()  # handshake: context accepted and RX armed on same edge
+    dut.uio_in.value = 0
+    assert (await get(0)) & 0x38 == 0x30
+    await put(7, 0x90)  # RX-start event; retain engine enable
+    await issue()
+    for _ in range(32):
+        await tick()
+        if (await get(0)) & 0x80:
+            break
+    else:
+        raise AssertionError('RX frame result timeout')
+    assert await get(2) == 0
+    assert await get(8) == 1 and await get(9) == 0
