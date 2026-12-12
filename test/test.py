@@ -34,7 +34,7 @@ async def test_trial(dut):
         await tick()
     async def get(addr):
         dut.ui_in.value = addr
-        await Timer(50, unit="ns")
+        await tick()  # sampled readback at this rising edge
         return int(dut.uo_out.value)
     assert (await get(0)) & 3 == 3  # CSR and IMEM ready.
     await put(0, 18)  # Frame seed low half (writable arbitrary 16 bits).
@@ -82,17 +82,19 @@ async def test_trial(dut):
     for _ in range(24):
         await tick()  # reach STREAM with no offered descriptor
     assert not (await get(0)) & 0x38  # no ready, busy, or RX start ready
-    dut.uio_in.value = 0x40  # hold descriptor-valid independently of ready
+    dut.ui_in.value = 0  # keep status page selected through the handshake
+    dut.uio_in.value = 0x40  # valid held independently of ready
     for _ in range(24):
         await tick()
-        flags = await get(0)
+        flags = int(dut.uo_out.value)
         if flags & 8:
-            assert not flags & 0x30  # prepared, not yet accepted/armed
+            # Readback reflects the state BEFORE this edge. Ready and valid
+            # were high at this edge, so the descriptor has been consumed.
+            assert not flags & 0x30
             break
     else:
         raise AssertionError('descriptor preparation timeout')
-    await tick()  # handshake: context accepted and RX armed on same edge
-    dut.uio_in.value = 0
+    dut.uio_in.value = 0  # no extra offered edge after acceptance
     assert (await get(0)) & 0x38 == 0x30
     await put(7, 0x90)  # RX-start event; retain engine enable
     await issue()
@@ -104,3 +106,15 @@ async def test_trial(dut):
         raise AssertionError('RX frame result timeout')
     assert await get(2) == 0
     assert await get(8) == 1 and await get(9) == 0
+
+    # Disabling pad ownership is immediate; readback and engine enable are
+    # clocked. Allow a clean idle edge after reselection before commands.
+    dut.ena.value = 0
+    await Timer(1, unit="ns")
+    assert int(dut.uio_oe.value) == 0
+    await tick()
+    await tick()
+    assert int(dut.uo_out.value) == 0
+    dut.ena.value = 1
+    await tick()
+    await get(0)

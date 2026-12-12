@@ -1,10 +1,7 @@
 ## How it works
-One unmodified Phase 3.11 engine, 16 instruction words, 32-bit datapath, optional JTAG enabled. A temporary byte-addressed pin adapter exposes the full programming interface and results. No production SPI, FIFO storage, SRAM or CPU is included.
+Phase 3.12 engine with 16 instruction words, 32-bit datapath, and JTAG support. A temporary pin adapter exposes programming and live engine observations. No production SPI, SRAM, FIFO storage or CPU is included.
 
 ## How to test
-With project enabled and reset released, clock rising edges latch an address (uio[4] high), write ui_in data (uio[5] high), or issue selected control bits (uio[6] high). The strobes are externally synchronous to clk. Outputs uo_out show the read byte indexed by ui_in[4:0]. GPIO uses uio[3:0]. The cocotb smoke test demonstrates CSR and IMEM accesses. Not a production host interface.
+After reset, hold ena high for an idle rising edge before issuing commands. uio[4] latches ui_in[4:0] as a write address, uio[5] writes ui_in as a byte, uio[6] issues the configured event(s). Address latch takes priority. Inputs must be stable for the rising clock edge. uio[3:0] are the engine GPIO. Raw ena immediately disables pad OE; the internal engine enable is sampled and can take one more edge to stop.
 
-Phase 3.11 uses a prepared descriptor; assert valid independently of ready
-and hold the offer through the rising-edge handshake. The RX start event
-must follow RX ready. This is a timing-closure candidate, not a verified
-physical result.
+uo_out is a **registered observation byte**: place read address on ui_in[4:0], then sample uo_out after the next rising edge. Page 0 ready/status reflects the pre-edge value. If descriptor valid and sampled ready are both high, the descriptor was accepted at that edge. Keep valid asserted independently of ready, then deassert without an extra offered edge. RX start must follow sampled RX-ready. All GPIO protocol outputs and the core FIFO handshake remain unpipelined. This is a diagnostic adapter, not a production FIFO/host interface.
