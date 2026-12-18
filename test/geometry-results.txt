@@ -1,0 +1,13 @@
+test_actual_vendor_obstructions (__main__.TestPDN.test_actual_vendor_obstructions) ... ok
+test_both_orientations (__main__.TestPDN.test_both_orientations) ... ok
+test_large_via_abort (__main__.TestPDN.test_large_via_abort) ... ok
+test_no_bottom_channel_abort (__main__.TestPDN.test_no_bottom_channel_abort) ... ok
+test_no_exported_trunks_abort (__main__.TestPDN.test_no_exported_trunks_abort) ... ok
+test_pin_missing_abort (__main__.TestPDN.test_pin_missing_abort) ... ok
+test_signal_overlap_abort (__main__.TestPDN.test_signal_overlap_abort) ... ok
+test_unpowered_rail_abort (__main__.TestPDN.test_unpowered_rail_abort) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.279s
+
+OK

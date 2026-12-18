@@ -1,11 +1,9 @@
-# LibreLane 3.1.0.dev4's scripts/openroad/common/pdn_cfg.tcl sans the
-# per-macro grid ("macro"). On the IHP SG13CMOS5L tile the PDN is a single
-# layer of vertical Metal4 stripes, the same layer as the SRAM's power pins,
-# so pdngen cannot connect the macro by itself: the macro grid would have no
-# shapes, and OpenROAD fails with PDN-0232 / PDN-0233. The SRAM is powered by
-# the Project.ExtendPowerStripes step (librelane_plugin_sram_pdn.py) instead,
-# which runs after OpenROAD.GeneratePDN.
-#
+# Phase 4 PDN trial: the standard-cell grid stays single-layer Metal4.
+# The post-pdngen Project.ExtendPowerStripes step now creates *internal*
+# Metal3 crossbars outside u_sram, and connects to M4 pin faces only.
+# Never add a TopMetal1 strap or extend a top-level M4 stripe through SRAM.
+# No per-macro pdngen grid: the macro's access pins are on the same layer.
+# Power ports remain the two nets VPWR/VGND and are exported on full M4 trunks.
 # ---
 #
 # Copyright 2025 LibreLane Contributors
@@ -53,6 +51,10 @@ foreach vdd $::env(VDD_NETS) gnd $::env(GND_NETS) {
             $net setSigType "GROUND"
         }
     }
+}
+
+if { $::env(PDN_MULTILAYER) != 0 || $::env(PDN_VERTICAL_LAYER) ne "Metal4" } {
+    error "Phase 4 split-face PDN requires a Metal4-only exported tile grid"
 }
 
 set_voltage_domain -name CORE -power $::env(VDD_NET) -ground $::env(GND_NET) \
