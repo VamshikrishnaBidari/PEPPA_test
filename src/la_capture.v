@@ -1,0 +1,117 @@
+// =============================================================================
+// la_capture.v -- ring-buffer sample store with pre/post trigger window
+//
+// Sampling: one sample every 2^prescale clocks. Pulse-type bits (the top four
+// bits of the normal sample vector) are OR-accumulated across the interval so
+// a one-cycle event is never lost to the prescaler.
+// Flow: IDLE --arm--> ARMED (ring fills) --trigger--> POST (post_count more
+// samples after the trigger sample) --> DONE (frozen, readable).
+// Readback index 0 is the oldest stored sample.
+// DEPTH must be a power of two (PTR_W = log2(DEPTH)), at most 32.
+// =============================================================================
+`timescale 1ns/1ps
+module la_capture #(
+    parameter DEPTH  = 16,
+    parameter PTR_W  = 4
+)(
+    input  wire        clk,
+    input  wire        rst_n,
+    input  wire [31:0] vec,           // registered observation vector
+    input  wire [3:0]  pulse_mask_hi, // which of vec[31:28] are pulse-type (1 = accumulate)
+    input  wire        use_raw,       // 1: store vec as is (aux source), no pulse accumulation
+    input  wire [3:0]  prescale,
+    input  wire [7:0]  post_count,
+    input  wire        arm,
+    input  wire        clear,
+    input  wire        trig_hit,
+    input  wire [5:0]  rd_index,
+    output wire [31:0] rd_data,
+    output wire        armed,
+    output wire        triggered,
+    output wire        done,
+    output wire [5:0]  n_valid,
+    output wire [5:0]  trig_idx,
+    output reg         la_event
+);
+    localparam [1:0] S_IDLE = 2'd0, S_ARMED = 2'd1, S_POST = 2'd2, S_DONE = 2'd3;
+    reg [1:0]       state;
+    reg [31:0]      mem [0:DEPTH-1];
+    reg [PTR_W-1:0] wr_ptr;
+    reg [5:0]       count;
+    reg [7:0]       post_left;
+    reg [7:0]       post_eff;
+    reg             trig_seen;
+    reg [15:0]      ps_cnt;
+    reg [3:0]       pulse_acc;
+
+    wire [15:0] ps_mask    = (16'd1 << prescale) - 16'd1;
+    wire        sample_tick = ((ps_cnt & ps_mask) == ps_mask);
+    wire [3:0]  pulse_now  = (vec[31:28] & pulse_mask_hi) | pulse_acc;
+    wire [31:0] sample     = use_raw ? vec : {pulse_now | (vec[31:28] & ~pulse_mask_hi), vec[27:0]};
+    wire        trig_now   = trig_seen | trig_hit;
+    wire [7:0]  post_clamped = (post_count > (DEPTH - 1)) ? (DEPTH - 1) : post_count;
+
+    assign armed     = (state == S_ARMED) || (state == S_POST);
+    assign triggered = (state == S_POST) || (state == S_DONE);
+    assign done      = (state == S_DONE);
+    assign n_valid   = count;
+    assign trig_idx  = (state == S_DONE) ? (count - 6'd1 - post_eff[5:0]) : 6'd0;
+
+    wire [PTR_W-1:0] oldest   = (count == DEPTH) ? wr_ptr : {PTR_W{1'b0}};
+    wire [PTR_W-1:0] rd_phys  = oldest + rd_index[PTR_W-1:0];
+    assign rd_data = (rd_index < count) ? mem[rd_phys] : 32'd0;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            state <= S_IDLE; wr_ptr <= {PTR_W{1'b0}}; count <= 6'd0;
+            post_left <= 8'd0; post_eff <= 8'd0; trig_seen <= 1'b0;
+            ps_cnt <= 16'd0; pulse_acc <= 4'd0; la_event <= 1'b0;
+        end else begin
+            la_event <= 1'b0;
+            if (armed && prescale != 0) ps_cnt <= ps_cnt + 16'd1;
+            if (clear) begin
+                state <= S_IDLE; trig_seen <= 1'b0; count <= 6'd0; wr_ptr <= {PTR_W{1'b0}};
+                pulse_acc <= 4'd0;
+            end else begin
+                case (state)
+                S_IDLE: begin
+                    pulse_acc <= 4'd0;
+                    if (arm) begin
+                        state <= S_ARMED; trig_seen <= 1'b0; count <= 6'd0;
+                        wr_ptr <= {PTR_W{1'b0}}; post_eff <= post_clamped;
+                        ps_cnt <= 16'd0;
+                    end
+                end
+                S_ARMED, S_POST: begin
+                    if (trig_hit && state == S_ARMED) trig_seen <= 1'b1;
+                    if (sample_tick) begin
+                        mem[wr_ptr] <= sample;
+                        wr_ptr      <= wr_ptr + {{(PTR_W-1){1'b0}}, 1'b1};
+                        if (count != DEPTH) count <= count + 6'd1;
+                        pulse_acc   <= 4'd0;
+                        if (state == S_ARMED) begin
+                            if (trig_now) begin
+                                trig_seen <= 1'b0;
+                                if (post_eff == 8'd0) begin state <= S_DONE; la_event <= 1'b1; end
+                                else begin state <= S_POST; post_left <= post_eff; end
+                            end
+                        end else begin
+                            post_left <= post_left - 8'd1;
+                            if (post_left == 8'd1) begin state <= S_DONE; la_event <= 1'b1; end
+                        end
+                    end else begin
+                        pulse_acc <= pulse_now;
+                    end
+                end
+                default: begin       // S_DONE: frozen; a new arm restarts the capture
+                    if (arm) begin
+                        state <= S_ARMED; trig_seen <= 1'b0; count <= 6'd0;
+                        wr_ptr <= {PTR_W{1'b0}}; post_eff <= post_clamped;
+                        ps_cnt <= 16'd0; pulse_acc <= 4'd0;
+                    end
+                end
+                endcase
+            end
+        end
+    end
+endmodule

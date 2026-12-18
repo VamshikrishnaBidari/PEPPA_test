@@ -111,7 +111,13 @@ module sequencer_phase3_12 #(
     // IRQ & Status interface
     input  wire [7:0]               irq_ext_clear,  // Host/partner clear mask for IRQ flags
     output reg  [7:0]               irq_flags,      // Active IRQ flags (0..7)
-    output wire [4:0]               mode_flags      // Active runtime MODE[4:0] flags
+    output wire [4:0]               mode_flags,     // Active runtime MODE[4:0] flags
+    output wire obs_tick, obs_commit, obs_armed, obs_frame_active, obs_frame_accept,
+    output wire obs_rx_accept, obs_descriptor_mode, obs_tx_starve, obs_rx_overflow,
+    output wire [7:0] obs_stalls,
+    output wire [4:0] obs_pc,
+    output wire [15:0] obs_instr,
+    output wire [NUM_PINS-1:0] obs_gpio_in
 );
 
     // -------------------------------------------------------------------------
@@ -315,6 +321,21 @@ module sequencer_phase3_12 #(
     wire [31:0] status_word  = {31'd0, ~crc_match_ok};
 
     assign mode_flags = reg_mode;
+    assign obs_tick = tick;
+    assign obs_commit = instr_execute_en;
+    assign obs_armed = run_armed;
+    assign obs_frame_active = frame_active;
+    assign obs_frame_accept = frame_accept;
+    assign obs_rx_accept = frame_accept && !dec_out_is_rpt;
+    assign obs_descriptor_mode = descriptor_mode;
+    assign obs_tx_starve = frame_abort && running_tick_ready && stream_tx && serial_osr_shift && osr_empty;
+    assign obs_rx_overflow = frame_abort && running_tick_ready && stream_rx && autopush_stall;
+    assign obs_stalls = frame_wait_rx ? 8'h80 : frame_stream_wait ? 8'h40 :
+                        {2'b00, autopush_stall, autopull_stall,
+                         irq_stall, push_stall, pull_stall, wait_stall};
+    assign obs_pc = pc;
+    assign obs_instr = raw_instr;
+    assign obs_gpio_in = pins_in_sync;
 
     // Effective Autopull / Autopush threshold (0 -> 32 bits)
     wire [5:0] eff_auto_thresh = (auto_thresh == 6'd0 || auto_thresh > 6'd32) ? 6'd32 : auto_thresh;
