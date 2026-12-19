@@ -30,7 +30,13 @@
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
       "+Checker.MagicDRC": "Project.CheckSRAMMagicDRC",
       "-Odb.RemovePDNObstructions": "Project.CheckCorrectedPDN",
-      "+OpenROAD.IRDropReport": "Project.CheckFinalPDN"
+      "+OpenROAD.IRDropReport": "Project.CheckFinalPDN",
+      "-OpenROAD.RepairDesignPostGPL": "Project.BufferSRAMOutputs",
+      "+OpenROAD.CTS": "Project.SplitClockBranches",
+      "+Project.SplitClockBranches": "Project.LegalizeClockBranches",
+      "+OpenROAD.RepairAntennas": "Project.SplitAntennaFanout",
+      "+Project.SplitAntennaFanout": "Project.PostAntennaRepair",
+      "+OpenROAD.ResizerTimingPostGRT": "Project.RecheckAntennas"
     }
   },
   "MACROS": {
@@ -92,8 +98,8 @@
   "RUN_POST_GRT_DESIGN_REPAIR": true,
   "RUN_POST_GRT_RESIZER_TIMING": true,
   "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 750,
-  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 15,
-  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 20,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
   "GRT_DESIGN_REPAIR_RUN_GRT": true,
   "GRT_RESIZER_RUN_GRT": true,
   "PL_RESIZER_ALLOW_SETUP_VIOS": false,
