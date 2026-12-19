@@ -27,7 +27,8 @@
   "meta": {
     "flow": "Classic",
     "substituting_steps": {
-      "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes"
+      "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
+      "+Checker.MagicDRC": "Project.CheckSRAMMagicDRC"
     }
   },
   "MACROS": {
@@ -75,5 +76,7 @@
   "FP_PDN_VOFFSET": 6.15,
   "RUN_IRDROP_REPORT": 1,
   "RUN_LVS": 1,
-  "KLAYOUT_DRC_RUNSET": "pdk_dir::libs.tech/klayout/tech/drc/ihp-sg13cmos5l.drc"
+  "KLAYOUT_DRC_RUNSET": "pdk_dir::libs.tech/klayout/tech/drc/ihp-sg13cmos5l.drc",
+  "ERROR_ON_MAGIC_DRC": 0,
+  "ERROR_ON_KLAYOUT_DRC": 1
 }
