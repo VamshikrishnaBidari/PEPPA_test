@@ -207,15 +207,18 @@ def do_clock(reader):
     print(f"PHASE4102_ECO_PASS mode=clock inserted={count} skipped={skipped}")
 
 
-# Archived slow-corner violations, all five drivers were still the _1
-# versions in both post-GRT and final DEF. Never blindly apply to a changed
-# netlist: verify instance, output net and pin signature first.
+# Archived slow-corner violations: original five plus two Phase 4.10.2
+# residual drivers, confirmed in the native post-GRT and final DEF.
+# Never blindly apply to a changed netlist: verify the instance, output net
+# and pin signature first.
 SLEW_TARGETS = (
     ("_30495_","_14375_","sg13cmos5l_nor3"),
     ("_38948_","_06739_","sg13cmos5l_nor2"),
     ("_31378_","_17076_","sg13cmos5l_nor4"),
     ("_32011_","_17607_","sg13cmos5l_nor4"),
     ("_22961_","_15561_","sg13cmos5l_nor4"),
+    ("_31871_","_17481_","sg13cmos5l_nor4"),
+    ("_39173_","_06896_","sg13cmos5l_nor3"),
 )
 
 
