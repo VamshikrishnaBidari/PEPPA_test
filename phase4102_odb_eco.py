@@ -267,7 +267,7 @@ def late_diode_risk(drv, net):
         return True
     if inst.getMaster().getName().startswith("sg13cmos5l_buf_"):
         a=inst.findITerm("A")
-        return bool(a and a.getNet() and a.getNet().getName()=="u_engine.csr_wdata[15]")
+        return bool(a and a.getNet() and a.getNet().getName() in ("u_engine.csr_wdata[15]", "_17205_"))
     return False
 
 
