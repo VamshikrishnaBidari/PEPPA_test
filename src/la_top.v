@@ -61,9 +61,10 @@ module la_top #(
         else if (arm || armed) vec_q <= use_aux ? aux_in : vec_n;
     end
 
-    wire hit;
+    wire hit, sample_tick;
+    wire [31:0] sample;
     la_trigger u_trig (
-        .clk(clk), .rst_n(rst_n), .armed(armed), .vec(vec_q), .mask(trig_mask), .value(trig_value),
+        .clk(clk), .rst_n(rst_n), .armed(armed), .arm(arm), .sample_tick(sample_tick), .vec(sample), .mask(trig_mask), .value(trig_value),
         .half_sel(cap_cfg[12]), .edge_mode(cap_cfg[15]), .force_trig(force_trig),
         .fault_en(cap_cfg[14]), .fault_trigger(fault_trigger), .hit(hit)
     );
@@ -75,7 +76,8 @@ module la_top #(
         .prescale(cap_cfg[11:8]), .post_count(cap_cfg[7:0]),
         .arm(arm), .clear(clear), .trig_hit(hit), .rd_index(rd_index), .rd_data(rd_data),
         .armed(armed), .triggered(triggered), .done(done),
-        .n_valid(n_valid), .trig_idx(trig_idx), .la_event(la_event)
+        .n_valid(n_valid), .trig_idx(trig_idx), .la_event(la_event),
+        .sample_tick(sample_tick), .sample(sample)
     );
 
     la_regs #(.DEPTH_INFO(DEPTH)) u_regs (

@@ -5,12 +5,12 @@
 //                     R: [0] armed
 //  01 LA_STATUS       R: [0] armed [1] triggered [2] done [3] aux source
 //                        [9:4] samples stored [15:10] trigger position in window
-//  02 LA_TRIGGER_MASK RW (0 = no compare trigger)
+//  02 LA_TRIGGER_MASK RW (0 = no compare trigger; compare stored samples only)
 //  03 LA_TRIGGER_VALUE RW
 //  04 LA_CAPTURE_CONFIG RW [7:0] post-trigger samples, [11:8] prescale (2^n clk),
 //                        [12] compare upper half, [13] aux source ({pc, instr}),
 //                        [14] trigger on interrupt-controller fault,
-//                        [15] edge mode (fire on rising edge of the match)
+//                        [15] edge mode (fire on rising edge of the sampled match)
 //  05 LA_READ_INDEX   RW [5:0] index (0 = oldest), [6] auto-increment after DATA_HI read
 //  06 LA_DATA_LO      R  sample[15:0]
 //  07 LA_DATA_HI      R  sample[31:16]

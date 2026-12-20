@@ -13,7 +13,8 @@ module p4_fifo #(parameter USE_SRAM=1) (
     input wire rx_pop, output wire [38:0] rx_head, output wire rx_empty,
     input wire rx_mark, rx_commit, rx_rollback, output wire rx_pending,
     output wire mem_en, mem_we, output wire [8:0] mem_addr,
-    output wire [31:0] mem_wdata, input wire [31:0] mem_rdata
+    output wire [31:0] mem_wdata, input wire [31:0] mem_rdata,
+    output wire rx_capacity_full, rx_input_busy
 );
     localparam TW = USE_SRAM ? 8 : 2;
     localparam RW = USE_SRAM ? 7 : 2;
@@ -29,7 +30,11 @@ module p4_fifo #(parameter USE_SRAM=1) (
     assign rx_pending = marked;
     wire t_busy, r_busy;
     assign tx_full = t_busy || (tw == {~tr[TW],tr[TW-1:0]});
-    assign rx_full = r_busy || (rw == {~rr[RW],rr[RW-1:0]});
+    // Keep rx_full as the ready/valid backpressure signal, but expose
+    // physical capacity separately from SRAM write-service backpressure.
+    assign rx_capacity_full = (rw == {~rr[RW],rr[RW-1:0]});
+    assign rx_input_busy = r_busy;
+    assign rx_full = rx_input_busy || rx_capacity_full;
     wire rb = rx_rollback && marked;
     wire tput = tx_push && !tx_full && !flush_tx;
     wire tget = tx_pop && !tx_empty && !flush_tx;
@@ -91,7 +96,6 @@ module p4_fifo #(parameter USE_SRAM=1) (
         reg [7:0] rstore;
         reg t_wait, r_wait, w_meta;
         assign t_busy = t_wait;
-        assign r_busy = r_wait;
         wire discard = rb && rw != published;
 
         // Two returned TX entries, including a reserved slot for each read
@@ -103,20 +107,31 @@ module p4_fifo #(parameter USE_SRAM=1) (
         assign tx_head = first;
         assign tx_empty = (filled == 0);
 
-        // RX reads go in order, DATA then META. Hold a complete head until POP.
-        reg [38:0] read_buf;
-        reg r_valid, r_meta, data_return, meta_return;
-        assign rx_head = read_buf;
-        assign rx_empty = !r_valid;
+        // RX DATA and META reads are assembled then added to a two-entry
+        // prefetch queue. Reserve a slot throughout a split read including
+        // the synchronous META return. A pop alone releases the SRAM slot.
+        // This keeps the next RX head ready when a continuous SPI burst pops
+        // the previous entry and requests its successor on that same edge.
+        reg [38:0] rfirst, rsecond;
+        reg [7:0] rfetch;
+        reg [1:0] rfilled;
+        reg r_meta, data_return, meta_return;
+        wire [1:0] rreserved = rfilled + {1'b0,meta_return};
+        assign rx_head = rfirst;
+        assign rx_empty = (rfilled == 0);
 
-        // Prioritize staged engine RX writes. The input stage cannot be
-        // reloaded until both rows have drained, leaving >=1 in 3 cycles
-        // for other work. Round-robin across the other three requesters.
+        // Prioritize staged RX writes. Reuse the same write stage on the
+        // metadata cycle when no other client is waiting; otherwise leave
+        // a service cycle for round-robin TX reads/writes and RX prefetch.
+        // A physical RX entry requires two SRAM writes, hence sustained
+        // one-entry-per-clock input is not supported by this single port.
         wire wr_rx = r_wait && !flush_rx && !discard;
         wire want_tf = !flush_tx && tfetch != tstore && reserved < 2;
         wire want_tw = !flush_tx && t_wait;
-        wire want_rf = !flush_rx && !r_valid && !meta_return &&
-                       published != rr && rstore != rr;
+        wire want_rf = !flush_rx && rfetch != published && rfetch != rstore &&
+                       (r_meta || rreserved < 2);
+        wire r_reload = wr_rx && w_meta && !(want_tf || want_tw || want_rf);
+        assign r_busy = r_wait && !r_reload;
         reg [1:0] turn;
         reg grant_tf, grant_tw, grant_rf;
         always @* begin
@@ -144,7 +159,7 @@ module p4_fifo #(parameter USE_SRAM=1) (
         assign mem_we = wr_rx || grant_tw;
         assign mem_en = mem_we || grant_tf || grant_rf;
         assign mem_addr = wr_rx ? {1'b1,rstore[6:0],w_meta} :
-                          grant_rf ? {1'b1,rr[6:0],r_meta} :
+                          grant_rf ? {1'b1,rfetch[6:0],r_meta} :
                           grant_tw ? {1'b0,tstore[7:0]} : {1'b0,tfetch[7:0]};
         assign mem_wdata = wr_rx ? (w_meta ? {25'd0,r_stage[38:32]} :
                                     r_stage[31:0]) : t_stage;
@@ -165,8 +180,15 @@ module p4_fifo #(parameter USE_SRAM=1) (
                 if (filled == 0 || tget) first <= mem_rdata;
                 else second <= mem_rdata;
             end
-            if (data_return) read_buf[31:0] <= mem_rdata;
-            if (meta_return) read_buf[38:32] <= mem_rdata[6:0];
+            // DATA staging reuses the unoccupied second slot. A split
+            // read reserves this slot, so DATA cannot clobber a valid second
+            // head. META either completes it in place or moves it to first.
+            if (data_return) rsecond[31:0] <= mem_rdata;
+            if (rget && rfilled == 2) rfirst <= rsecond;
+            if (meta_return) begin
+                if (rfilled == 0 || rget) rfirst <= {mem_rdata[6:0],rsecond[31:0]};
+                else rsecond[38:32] <= mem_rdata[6:0];
+            end
         end
 
         always @(posedge clk or negedge rst_n) begin
@@ -190,10 +212,10 @@ module p4_fifo #(parameter USE_SRAM=1) (
         always @(posedge clk or negedge rst_n) begin
             if (!rst_n) begin
                 rstore <= 0; r_wait <= 0; w_meta <= 0;
-                data_return <= 0; meta_return <= 0; r_meta <= 0; r_valid <= 0;
+                data_return <= 0; meta_return <= 0; r_meta <= 0; rfilled <= 0; rfetch <= 0;
             end else if (flush_rx) begin
                 rstore <= 0; r_wait <= 0; w_meta <= 0;
-                data_return <= 0; meta_return <= 0; r_meta <= 0; r_valid <= 0;
+                data_return <= 0; meta_return <= 0; r_meta <= 0; rfilled <= 0; rfetch <= 0;
             end else begin
                 if (discard) begin
                     // Keep any older, published head and reads in flight.
@@ -203,14 +225,16 @@ module p4_fifo #(parameter USE_SRAM=1) (
                     w_meta <= !w_meta;
                     if (w_meta) begin
                         rstore <= rstore + 1'b1;
-                        r_wait <= 0;
+                        r_wait <= rput;
                     end
                 end else if (rput) r_wait <= 1;
-                if (grant_rf) r_meta <= !r_meta;
+                if (grant_rf) begin
+                    r_meta <= !r_meta;
+                    if (r_meta) rfetch <= rfetch + 1'b1;
+                end
                 data_return <= grant_rf && !r_meta;
                 meta_return <= grant_rf && r_meta;
-                if (meta_return) r_valid <= 1;
-                else if (rget) r_valid <= 0;
+                rfilled <= rreserved - {1'b0,rget};
             end
         end
     end endgenerate

@@ -420,14 +420,29 @@ module sequencer_phase3_12 #(
     wire autopull_reload = ordinary_fifo ? (autopull_en && osr_finishing_now && !tx_fifo_empty && instr_execute_en)
                                         : frame_tx_reload;
     wire autopull_stall = (autopull_en || (stream_active && stream_tx)) && serial_osr_shift && osr_empty;
-    // RX words are committed only when the full threshold or the final
-    // logical bit is reached; never emit a redundant empty flush word.
+    // Auto-push applies to serial/parallel IN and OUT ISR. MOV ISR is
+    // an explicit register assignment, not a FIFO operation. An append is
+    // indivisible: publish the prior partial word before an append that
+    // would exceed 32 bits, then retry the instruction without retiring it.
     wire isr_serial_in = active_frame ? !active_frame_tx : ((dec_in_src == 3'b000 || dec_in_src == 3'b111) && dec_in_en);
+    wire isr_multi_in = !active_frame && ((dec_in_en && !isr_serial_in) || dec_out_to_isr);
     assign frame_last = active_frame ? cached_last : (stream_active && !legacy_hold);
-    wire isr_reaching_thr = isr_serial_in && (((isr_bits_pushed + 6'd1) >= eff_auto_thresh) ||
+    wire [5:0] serial_count = isr_bits_pushed + 6'd1;
+    wire [6:0] multi_count = {1'b0,isr_bits_pushed} + {1'b0,bit_count};
+    // Team fast path: when the next serial bit alone is below the
+    // threshold, publish the full old word AND retain that bit on one tick.
+    // Threshold1 needs two separate FIFO writes, so use preflush instead.
+    wire serial_restart = !active_frame && isr_serial_in && isr_full &&
+                          eff_auto_thresh != 6'd1;
+    wire preflush_needed = autopush_en && !active_frame &&
+                            ((isr_serial_in && isr_full && !serial_restart) ||
+                             (isr_multi_in && multi_count > 7'd32));
+    wire serial_reaching_thr = isr_serial_in && ((serial_count >= eff_auto_thresh) ||
                             (descriptor_mode && frame_active && frame_last));
-    wire autopush_fire = autopush_en && isr_reaching_thr && !rx_fifo_full;
-    wire autopush_stall = autopush_en && isr_reaching_thr && rx_fifo_full;
+    wire multi_reaching_thr = isr_multi_in && multi_count >= {1'b0,eff_auto_thresh};
+    wire isr_reaching_thr = serial_reaching_thr || multi_reaching_thr;
+    wire autopush_fire = autopush_en && isr_reaching_thr && !rx_fifo_full && !preflush_needed;
+    wire autopush_stall = autopush_en && ((isr_reaching_thr && rx_fifo_full) || preflush_needed);
 
     wire wait_stall = dec_wait_en && !wait_met;
     wire pull_stall = dec_pull_en && dec_fifo_block && tx_fifo_empty && (!dec_fifo_if_thresh || osr_empty);
@@ -615,16 +630,24 @@ module sequencer_phase3_12 #(
     wire explicit_push_clear = push_eligible && instr_execute_en && (!rx_fifo_full || !dec_fifo_block);
 
     assign tx_fifo_ren  = (pull_qual & instr_execute_en) || autopull_prime || autopull_reload;
-    assign rx_fifo_wen  = (push_qual || autopush_fire) & instr_execute_en;
-    // The autopush word follows the fixed one-bit serial shift path.
-    // The general-purpose ISR next-value logic is not on this output path.
-    wire rx_right = autopush_fire && isr_lsb;
-    wire rx_left = autopush_fire && isr_msb;
-    assign rx_fifo_data = ({32{rx_right}} & {phy_rx_bit,isr_value[31:1]}) |
-                          ({32{rx_left}} & {isr_value[30:0],phy_rx_bit}) |
-                          ({32{!autopush_fire}} & isr_value);
+    // A preflush never consumes a logical symbol or advances PC/OSR.
+    wire preflush_fire = preflush_needed && running_tick_ready && !rx_fifo_full &&
+                         !generic_stall && !frame_stream_wait && !frame_abort &&
+                         !frame_fault && !config_fault && !autopull_stall;
+    assign rx_fifo_wen = ((push_qual || autopush_fire) && instr_execute_en) || preflush_fire;
+    // Preserve the fixed serial bypass; the parallel preview is used only
+    // for native multi-bit operations.
+    wire rx_right = autopush_fire && isr_serial_in && isr_lsb && !serial_restart;
+    wire rx_left = autopush_fire && isr_serial_in && isr_msb && !serial_restart;
+    wire rx_multi = autopush_fire && isr_multi_in;
+    assign rx_fifo_data = ({32{rx_right}} & {phy_rx_bit,isr_shift_base[31:1]}) |
+                          ({32{rx_left}} & {isr_shift_base[30:0],phy_rx_bit}) |
+                          ({32{rx_multi}} & isr_next_value) |
+                          ({32{!autopush_fire || serial_restart}} & isr_value);
     assign rx_fifo_last = rx_fifo_wen && descriptor_mode && frame_active && frame_last;
-    assign rx_fifo_valid_bits = rx_fifo_wen ? (autopush_fire ? isr_bits_pushed + 6'd1 : isr_bits_pushed) : 6'd0;
+    assign rx_fifo_valid_bits = !rx_fifo_wen ? 6'd0 :
+                                (!autopush_fire || serial_restart) ? isr_bits_pushed :
+                                isr_multi_in ? multi_count[5:0] : serial_count;
 
     // -------------------------------------------------------------------------
     // 5. Multi-Bit OSR Field Extraction (`OUT X/Y/PC/NULL/ISR, cnt`)
@@ -720,7 +743,7 @@ module sequencer_phase3_12 #(
     // -------------------------------------------------------------------------
     // 8. Input Shift Register (ISR - 32b SIPO)
     // -------------------------------------------------------------------------
-    wire isr_multi_in = (dec_in_en && !isr_serial_in) || dec_out_to_isr;
+    wire [31:0] isr_shift_base;
 
     reg [31:0] isr_multi_data;
     always @(*) begin
@@ -747,7 +770,9 @@ module sequencer_phase3_12 #(
         .rst_n            (local_rst_n),
 
         .clear_en         (explicit_push_clear || frame_accept),
+        .preflush_en      (preflush_fire),
         .autopush_clear   (autopush_fire & instr_execute_en),
+        .autopush_restart (autopush_fire & instr_execute_en & serial_restart),
         .load_en          (dec_mov_to_isr & instr_execute_en),
         .load_data        (mov_result),
         .load_width       (6'd32),
@@ -764,6 +789,7 @@ module sequencer_phase3_12 #(
         .bits_pushed      (isr_bits_pushed),
         .isr_full         (isr_full),
         .isr_value        (isr_value),
+        .isr_shift_base   (isr_shift_base),
         .isr_next_value   (isr_next_value)
     );
 
@@ -888,7 +914,10 @@ module sequencer_phase3_12 #(
     wire [1:0] eff_sideset_idx = frame_control[2] ? route_config[5:4] : {sideset_pin_b1, sideset_pin_b0};
 
     wire [NUM_PINS-1:0] raw_pad_oe;
-    assign gpio_pads_oe = raw_pad_oe & effective_mask & {NUM_PINS{local_rst_n && effective_en && output_arm && !config_fault && !fault_request && !frame_abort}};
+    // Starvation releases OE at the registered abort edge, not one cycle
+    // before the last committed symbol completes. External disable/reset
+    // and invalid configuration still suppress OE immediately.
+    assign gpio_pads_oe = raw_pad_oe & effective_mask & {NUM_PINS{local_rst_n && effective_en && output_arm && !config_fault && !fault_request}};
     wire [NUM_PINS-1:0] all_pads_in = {gpio_pads_in_hi, gpio_pin_in};
 
     gpio_pad_mux_v4 #(

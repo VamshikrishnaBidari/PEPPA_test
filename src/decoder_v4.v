@@ -129,7 +129,8 @@ module decoder_v4 (
     assign jmp_cond       = sub_op;
     assign jmp_addr       = operand;
 
-    assign wait_event     = sub_op;
+    // ISA table 4: reserved WAIT events 5..7 alias WAIT PIN LOW.
+    assign wait_event     = (sub_op > 3'd4) ? 3'd0 : sub_op;
     assign wait_idx       = operand;
 
     assign in_src         = stream_instr ? 3'd7 : sub_op;
@@ -208,7 +209,7 @@ module decoder_v4 (
             // 001: WAIT <event>, <idx>
             // -----------------------------------------------------------------
             OP_WAIT: begin
-                wait_en = (sub_op <= 3'd4) && ((sub_op == 3'd4) ? (operand < 5'd8) : (operand < 5'd4));
+                wait_en = (sub_op == 3'd4) ? (operand < 5'd8) : (operand < 5'd4);
             end
 
             // -----------------------------------------------------------------

@@ -207,19 +207,9 @@ def do_clock(reader):
     print(f"PHASE4102_ECO_PASS mode=clock inserted={count} skipped={skipped}")
 
 
-# Archived slow-corner violations: original five plus two Phase 4.10.2
-# residual drivers, confirmed in the native post-GRT and final DEF.
-# Never blindly apply to a changed netlist: verify the instance, output net
-# and pin signature first.
-SLEW_TARGETS = (
-    ("_30495_","_14375_","sg13cmos5l_nor3"),
-    ("_38948_","_06739_","sg13cmos5l_nor2"),
-    ("_31378_","_17076_","sg13cmos5l_nor4"),
-    ("_32011_","_17607_","sg13cmos5l_nor4"),
-    ("_22961_","_15561_","sg13cmos5l_nor4"),
-    ("_31871_","_17481_","sg13cmos5l_nor4"),
-    ("_39173_","_06896_","sg13cmos5l_nor3"),
-)
+# The archived seven instance/net targets belong to the pre-RTL-fix
+# netlist. Re-enable only using fresh post-route reports for this RTL.
+SLEW_TARGETS = ()
 
 
 def pin_signature(master):
@@ -256,18 +246,11 @@ def upsize_slew_targets(reader):
 
 
 def late_diode_risk(drv, net):
-    """Reserve headroom for three confirmed late-DRT diode paths even if
-    they have not received their diode during the first antenna pass.
-    Match stable driver/net or CSR-source identity, not just a number.
-    """
+    """Retain the structurally guarded logical CSR hint, not old generated IDs."""
     inst=drv.getInst()
-    name=inst.getName();net_name=net.getName()
-    if (name,net_name) in (("_30495_","_14375_"),("_38948_","_06739_"),
-                            ("_40508_","u_engine.osr_value[25]")):
-        return True
     if inst.getMaster().getName().startswith("sg13cmos5l_buf_"):
         a=inst.findITerm("A")
-        return bool(a and a.getNet() and a.getNet().getName() in ("u_engine.csr_wdata[15]", "_17205_"))
+        return bool(a and a.getNet() and a.getNet().getName()=="u_engine.csr_wdata[15]")
     return False
 
 

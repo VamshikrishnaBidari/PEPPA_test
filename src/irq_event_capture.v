@@ -87,6 +87,27 @@ module irq_event_capture (
     wire        res_fault  = res_rise && (status_rec != 6'd0);
     wire        fault_now  = res_fault | cfg_rise | wd_timeout;
 
+    // LA sees the fault at its source even if no frame result will follow.
+    // Abort and PHY bits in the later frame result normally describe the same
+    // sticky source error. Do not retrigger an LA rearmed between the source
+    // edge and its result. Distinct result-only errors still trigger.
+    // Recovery's own disable-induced abort is not a new LA fault.
+    wire ff_la_rise = ff_rise && !fsm_disarm;
+    reg ff_la_seen;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) ff_la_seen <= 1'b0;
+        else if (!frame_fault) ff_la_seen <= 1'b0;
+        else if (ff_la_rise) ff_la_seen <= 1'b1;
+    end
+    wire [5:0] la_status = {
+        status_rec[5] & ~phy_error_d, status_rec[4],
+        status_rec[3] & ~fsm_disarm & ~ff_la_seen,
+        status_rec[2:1] & {2{~ff_la_seen}}, status_rec[0]
+    };
+    wire la_fault_now = cfg_rise | wd_timeout | ff_la_rise | phy_rise |
+                        (res_rise && (la_status != 6'd0));
+
+
     // Decode policy only once. Latch alongside the event to avoid changing
     // recovery policy after a host rewrites IRQ_FAULT_ACTIONS.
     function [1:0] stronger;
@@ -140,7 +161,7 @@ module irq_event_capture (
             ev_cfg_q    <= cfg_rise;
             ev_wd_q     <= wd_timeout;
             ev_good_q   <= res_rise && (result_status == 6'd0);
-            fault_event <= fault_now;
+            fault_event <= la_fault_now;
         end
     end
 endmodule

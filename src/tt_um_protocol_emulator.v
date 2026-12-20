@@ -106,6 +106,21 @@ module tt_um_protocol_emulator (
     wire [31:0] tx_head;
     wire [38:0] rx_head;
     wire tx_full,tx_empty,rx_full,rx_empty;
+    wire rx_capacity_full,rx_input_busy;
+    // Keep the cause across rollback, result ACK and automatic restart.
+    // A newly accepted frame starts with a fresh cause; true capacity takes
+    // precedence if both conditions were asserted at the failure edge.
+    reg rx_fault_capacity, rx_fault_service;
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n) begin
+            rx_fault_capacity <= 0; rx_fault_service <= 0;
+        end else if (rx_overflow) begin
+            rx_fault_capacity <= rx_capacity_full;
+            rx_fault_service <= !rx_capacity_full && rx_input_busy;
+        end else if (frame_accept) begin
+            rx_fault_capacity <= 0; rx_fault_service <= 0;
+        end
+    end
     wire [8:0] tx_count,rx_count;
     wire tx_access_ok = !recovery_busy && !recovery_hold;
     wire tx_stream_push = wr && fixed_burst && addr==7'h44 && fixed_tx_half && tx_access_ok && !tx_full;
@@ -125,7 +140,8 @@ module tt_um_protocol_emulator (
         .rx_push(engine_push),.rx_wdata({rx_last,rx_bits,engine_rx}),.rx_full(rx_full),.rx_count(rx_count),
         .rx_pop(rx_pop),.rx_head(rx_head),.rx_empty(rx_empty),
         .rx_mark(rx_accept && atomic_rx),.rx_commit(publish),.rx_rollback(rollback),.rx_pending(rx_pending),
-        .mem_en(mem_en),.mem_we(mem_we),.mem_addr(mem_addr),.mem_wdata(mem_wdata),.mem_rdata(mem_rdata));
+        .mem_en(mem_en),.mem_we(mem_we),.mem_addr(mem_addr),.mem_wdata(mem_wdata),.mem_rdata(mem_rdata),
+        .rx_capacity_full(rx_capacity_full),.rx_input_busy(rx_input_busy));
 `ifndef P4_FLOPS
     RM_IHPSG13_1P_512x32_c2_bm_bist u_sram (
         .A_CLK(clk),.A_MEN(mem_en),.A_WEN(mem_en & mem_we),.A_REN(mem_en & ~mem_we),
@@ -183,8 +199,13 @@ module tt_um_protocol_emulator (
     // word aborts the remaining burst; earlier accepted words stay committed.
     reg [15:0] read_value;
     reg [2:0] rd_error, wr_error;
+    // Published occupancy is not the same as prefetched-head validity.
+    // Wait for a registered head, within the SPI launch deadline; cancel on
+    // transaction abort, bridge error or RX flush. No speculative pop.
+    reg rx_hold, rx_rd_wait;
+    wire rd_go = (rd || rx_rd_wait) && !frame_end && !spi_err;
     always @* begin
-        rd_error=0; read_value=0;
+        rd_error=0; read_value=0; rx_hold=0;
         if (imem_sel) begin
             if (!imem_ready) rd_error=4;
             else read_value=imem_rdata;
@@ -198,12 +219,15 @@ module tt_um_protocol_emulator (
         end else if (!irq_sel) begin
             case(addr)
                 7'h40,7'h41,7'h42: begin
-                    if (rx_empty) rd_error=6;
+                    if (rx_empty) begin
+                        if (rx_count==0) rd_error=3'd6;
+                        else rx_hold=1;
+                    end
                     else if ((fixed_burst && fixed_rx_part==0)||(!fixed_burst&&addr==7'h40)) read_value=rx_head[15:0];
                     else if ((fixed_burst && fixed_rx_part==1)||(!fixed_burst&&addr==7'h41)) read_value=rx_head[31:16];
                     else read_value={9'b0,rx_head[38:32]};
                 end
-                7'h47:read_value={8'd0,(USE_SRAM!=0),rx_pending,tx_hi_valid,tx_lo_valid,rx_full,tx_empty,rx_empty,tx_full};
+                7'h47:read_value={4'd0,rx_fault_service,rx_fault_capacity,rx_capacity_full,rx_input_busy,(USE_SRAM!=0),rx_pending,tx_hi_valid,tx_lo_valid,rx_full,tx_empty,rx_empty,tx_full};
                 7'h48:read_value={14'd0,atomic_rx,host_enable};
                 7'h49:read_value={recovery_hold,recovery_busy,engine_enable,run_armed,rx_empty,tx_full,frame_fault,frame_busy,result_valid,
                                    rx_start_ready,!desc_valid,restart_ready,imem_ready,csr_ready,config_fault,phy_error};
@@ -230,7 +254,7 @@ module tt_um_protocol_emulator (
         end else if (irq_sel) begin
             if (!irq_wr_allow) wr_error=1;
         end else case(addr)
-            7'h43: if (wd!=1) wr_error=2; else if (rx_empty) wr_error=6;
+            7'h43: if (wd!=1) wr_error=2; else if (rx_empty) wr_error=(rx_count==0) ? 3'd6 : 3'd1;
             7'h44,7'h45: begin
                 if (!tx_access_ok) wr_error=1;
                 else if (fixed_burst && fixed_tx_half && tx_full) wr_error=5;
@@ -255,7 +279,7 @@ module tt_um_protocol_emulator (
                 ((addr==7'h44 && fixed_tx_half) || (addr==7'h40 && fixed_rx_part!=0));
     wire [2:0] new_error = spi_err ? spi_code :
         (wr && wr_error!=0) ? wr_error :
-        (rd && rd_error!=0) ? rd_error :
+        (rd_go && rd_error!=0) ? rd_error :
         (irq_wr_pending && irq_csr_err) ? 3'd2 :
         partial_entry && !frame_bus_failed ? 3'd3 : 3'd0;
     integer i;
@@ -266,13 +290,15 @@ module tt_um_protocol_emulator (
             tx_lo<=0; tx_hi<=0; tx_lo_valid<=0; tx_hi_valid<=0;
             fixed_tx_half<=0; fixed_rx_part<=0; frame_bus_failed<=0;
             last_error<=0; event_valid<=0; event_code<=0;
-            rdata<=0; rvalid<=0; bus_err<=0; irq_rd_pending<=0; irq_wr_pending<=0;
+            rdata<=0; rvalid<=0; bus_err<=0; rx_rd_wait<=0; irq_rd_pending<=0; irq_wr_pending<=0;
         end else begin
             rvalid<=0;
-            bus_err<= (wr && wr_error!=0) || (rd && rd_error!=0) || (irq_wr_pending && irq_csr_err);
+            bus_err<= (wr && wr_error!=0) || (rd_go && rd_error!=0) || (irq_wr_pending && irq_csr_err);
             irq_rd_pending<=rd && irq_sel;
             irq_wr_pending<=wr && irq_sel && irq_wr_allow;
-            if (rd && !irq_sel && rd_error==0) begin rdata<=read_value; rvalid<=1; end
+            rx_rd_wait <= rd_go && rx_hold && !flush_rx;
+            if (rd_go && !irq_sel && rd_error==0 && !rx_hold &&
+                !(rx_rd_wait && flush_rx)) begin rdata<=read_value; rvalid<=1; end
             if (irq_rd_pending) begin rdata<=irq_rdata; rvalid<=1; end
             event_valid<=new_error!=0;
             event_code<=new_error;

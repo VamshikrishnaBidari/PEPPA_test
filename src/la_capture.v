@@ -6,6 +6,8 @@
 // a one-cycle event is never lost to the prescaler.
 // Flow: IDLE --arm--> ARMED (ring fills) --trigger--> POST (post_count more
 // samples after the trigger sample) --> DONE (frozen, readable).
+// Compare observes exactly sample, at sample_tick. Asynchronous-to-sample
+// force/fault events set trig_seen and trigger on the next scheduled sample.
 // Readback index 0 is the oldest stored sample.
 // DEPTH must be a power of two (PTR_W = log2(DEPTH)), at most 32.
 // =============================================================================
@@ -31,7 +33,9 @@ module la_capture #(
     output wire        done,
     output wire [5:0]  n_valid,
     output wire [5:0]  trig_idx,
-    output reg         la_event
+    output reg         la_event,
+    output wire        sample_tick,
+    output wire [31:0] sample
 );
     localparam [1:0] S_IDLE = 2'd0, S_ARMED = 2'd1, S_POST = 2'd2, S_DONE = 2'd3;
     reg [1:0]       state;
@@ -45,9 +49,9 @@ module la_capture #(
     reg [3:0]       pulse_acc;
 
     wire [15:0] ps_mask    = (16'd1 << prescale) - 16'd1;
-    wire        sample_tick = ((ps_cnt & ps_mask) == ps_mask);
+    assign sample_tick = ((ps_cnt & ps_mask) == ps_mask);
     wire [3:0]  pulse_now  = (vec[31:28] & pulse_mask_hi) | pulse_acc;
-    wire [31:0] sample     = use_raw ? vec : {pulse_now | (vec[31:28] & ~pulse_mask_hi), vec[27:0]};
+    assign sample = use_raw ? vec : {pulse_now | (vec[31:28] & ~pulse_mask_hi), vec[27:0]};
     wire        trig_now   = trig_seen | trig_hit;
     wire [7:0]  post_clamped = (post_count > (DEPTH - 1)) ? (DEPTH - 1) : post_count;
 
@@ -77,7 +81,7 @@ module la_capture #(
                 S_IDLE: begin
                     pulse_acc <= 4'd0;
                     if (arm) begin
-                        state <= S_ARMED; trig_seen <= 1'b0; count <= 6'd0;
+                        state <= S_ARMED; trig_seen <= trig_hit; count <= 6'd0;
                         wr_ptr <= {PTR_W{1'b0}}; post_eff <= post_clamped;
                         ps_cnt <= 16'd0;
                     end
@@ -105,7 +109,7 @@ module la_capture #(
                 end
                 default: begin       // S_DONE: frozen; a new arm restarts the capture
                     if (arm) begin
-                        state <= S_ARMED; trig_seen <= 1'b0; count <= 6'd0;
+                        state <= S_ARMED; trig_seen <= trig_hit; count <= 6'd0;
                         wr_ptr <= {PTR_W{1'b0}}; post_eff <= post_clamped;
                         ps_cnt <= 16'd0; pulse_acc <= 4'd0;
                     end

@@ -126,6 +126,8 @@ module scratch_xy (
         next_y = reg_y;
 
         if (instr_execute_en) begin
+            // JMP tests the old flag; on retirement the decrement is
+            // unconditional, including 0 -> 32'hffff_ffff (modulo 2^32).
             // X priority updates
             if (set_to_x) begin
                 next_x = {27'd0, set_imm};
@@ -133,7 +135,7 @@ module scratch_xy (
                 next_x = mov_result;
             end else if (out_to_x) begin
                 next_x = osr_extracted_field;
-            end else if (x_dec_en && !x_is_zero) begin
+            end else if (x_dec_en) begin
                 next_x = reg_x - 32'd1;
             end
 
@@ -144,7 +146,7 @@ module scratch_xy (
                 next_y = mov_result;
             end else if (out_to_y) begin
                 next_y = osr_extracted_field;
-            end else if (y_dec_en && !y_is_zero) begin
+            end else if (y_dec_en) begin
                 next_y = reg_y - 32'd1;
             end
         end

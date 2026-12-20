@@ -87,20 +87,23 @@ module gpio_pad_mux_v4 #(
     reg [NUM_PINS-1:0] reg_out;
     reg [NUM_PINS-1:0] reg_oe;
     localparam AUX_PIN = (NUM_PINS >= 4) ? 3 : NUM_PINS-1;
-    wire aux_route_ok = (NUM_PINS >= 4) &&
-                        (out_pin_idx != 2'd3) &&
-                        (sideset_pin_idx != 2'd3) &&
+    // Pad 3 supports ordinary routing as well as an optional independent
+    // TMS function. Ordinary output and side-set ownership take precedence;
+    // input-only routing must remain high-Z. A TMS claim is independent of
+    // the ordinary direction register and lasts until a route conflicts.
+    reg aux_claimed;
+    wire aux_normal_drive = (out_pin_idx == 2'd3) || (sideset_pin_idx == 2'd3);
+    wire aux_route_ok = (NUM_PINS >= 4) && !aux_normal_drive &&
                         (in_pin_idx != 2'd3);
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             // Default Pin 0 (TX/SDA) HIGH and Output enabled; Pin 1 (SCK/SCL) LOW and Output enabled
             reg_out <= { {(NUM_PINS-1){1'b0}}, 1'b1 };
-            // TMS is high-impedance until its first retired SET. Legacy
-            // mode retains the exact original reset behavior.
             reg_oe  <= {NUM_PINS{1'b1}};
-            if (JTAG_TMS_ENABLE != 0 && NUM_PINS >= 4)
-                reg_oe[AUX_PIN] <= 1'b0;
+            // TMS is high-impedance until its first retired SET, while
+            // ordinary pad-3 output/side-set defaults match other pads.
+            aux_claimed <= 1'b0;
         end else begin
             if (instr_execute_en) begin
                 // Primary pin write (SET PINS, OUT PINS, MOV PINS)
@@ -117,9 +120,13 @@ module gpio_pad_mux_v4 #(
             // No route collisions with primary output, side-set, or input
             // are allowed when using dedicated TMS. Board mask/output arm
             // are still applied externally by the enclosing sequencer.
-            if (JTAG_TMS_ENABLE != 0 && aux_write_en && aux_route_ok) begin
-                reg_out[AUX_PIN] <= aux_write_val;
-                reg_oe[AUX_PIN]  <= 1'b1;
+            if (JTAG_TMS_ENABLE != 0 && NUM_PINS >= 4) begin
+                if (!aux_route_ok)
+                    aux_claimed <= 1'b0;
+                else if (aux_write_en) begin
+                    reg_out[AUX_PIN] <= aux_write_val;
+                    aux_claimed <= 1'b1;
+                end
             end
 
             // Side-set pin write takes effect on the instruction tick even if stalled
@@ -136,14 +143,14 @@ module gpio_pad_mux_v4 #(
     //   - When reg_out[i] == 0 and reg_oe[i] == 1 -> Drive LOW (pad_out=0, pad_oe=1)
     //   - When reg_out[i] == 1 or  reg_oe[i] == 0 -> Release High-Z (pad_out=0, pad_oe=0)
     assign pad_out = open_drain_en ? {NUM_PINS{1'b0}} : reg_out;
-    wire [NUM_PINS-1:0] electrical_oe =
-        open_drain_en ? (reg_oe & ~reg_out) : reg_oe;
-    // In a JTAG-enabled engine pad 3 is reserved for TMS. Disarm it
-    // immediately if routes are subsequently changed into conflict.
-    wire [NUM_PINS-1:0] aux_conflict_mask =
+    // Mask only the auxiliary claim on conflicting routes; do not mask
+    // ordinary output/side-set. A former TMS claim must not automatically
+    // reappear after routes are reassigned, nor drive an input-only pad.
+    wire [NUM_PINS-1:0] aux_bit_mask =
         {{(NUM_PINS-1){1'b0}}, 1'b1} << AUX_PIN;
-    assign pad_oe = (JTAG_TMS_ENABLE != 0 && NUM_PINS >= 4 && !aux_route_ok) ?
-                    (electrical_oe & ~aux_conflict_mask) : electrical_oe;
+    wire [NUM_PINS-1:0] direction_oe = (JTAG_TMS_ENABLE != 0 && NUM_PINS >= 4 && !aux_normal_drive) ?
+        ((reg_oe & ~aux_bit_mask) | (aux_bit_mask & {NUM_PINS{aux_route_ok && aux_claimed}})) : reg_oe;
+    assign pad_oe = open_drain_en ? (direction_oe & ~reg_out) : direction_oe;
 
     // -------------------------------------------------------------------------
     // 3. Two-Flip-Flop Input Synchronizer & Tick-Qualified Edge Detector
