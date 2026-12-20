@@ -1,0 +1,313 @@
+"""Project-local OpenDB ECOs, before legalization and timing/routing repair.
+No edits to PDK files or existing macro/power geometry.
+Invoked by the LibreLane OdbpyStep under the pinned CMOS5L flow.
+"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import click
+import odb
+from reader import click_odb
+from phase4102_policy import balanced_groups, centroid, distance, signal_move, macro_output_seed, clamp_seed
+
+MACRO = "RM_IHPSG13_1P_512x32_c2_bm_bist"
+BUF = "sg13cmos5l_buf_2"
+LIMIT = 8
+PREFIX = "p4102_"
+
+
+def require(condition, description):
+    if not condition:
+        raise click.ClickException(description)
+
+
+def rect(r):
+    return r.xMin(),r.yMin(),r.xMax(),r.yMax()
+
+
+def pname(p):
+    return p.getInst().getName()+"/"+p.getMTerm().getName()
+
+
+def center(p):
+    i=p.getInst()
+    a,b,c,d=rect(i.getBBox())
+    return (a+c)//2,(b+d)//2
+
+
+def io(p):
+    return p.getMTerm().getIoType()
+
+
+def same(p,q):
+    return pname(p)==pname(q)
+
+
+def parts(net):
+    """Only single-driver flat internal signal/clock nets; reject inouts."""
+    if net is None or list(net.getBTerms()):
+        return None
+    pins=list(net.getITerms())
+    drv=[p for p in pins if io(p)=="OUTPUT"]
+    loads=[p for p in pins if io(p)=="INPUT"]
+    if len(drv)!=1 or not loads or len(drv)+len(loads)!=len(pins):
+        return None
+    return drv[0],loads
+
+
+def find_master(reader, name):
+    masters=[m for lib in reader.db.getLibs() for m in lib.getMasters() if m.getName()==name]
+    require(len(masters)==1, f"Expected one cell master {name}")
+    return masters[0]
+
+
+def get_master(reader,name):
+    m=find_master(reader,name)
+    for pn,sig,di in (("A","SIGNAL","INPUT"),("X","SIGNAL","OUTPUT"),
+                      ("VDD","POWER",None),("VSS","GROUND",None)):
+        t=m.findMTerm(pn)
+        # Clock buffer masters still have SIGNAL terminals in the library.
+        require(t is not None and t.getSigType()==sig and (di is None or t.getIoType()==di),
+                f"Unexpected {name}.{pn} interface")
+    require(len([t for t in m.getMTerms() if t.getSigType() not in ("POWER","GROUND")])==2,
+            f"{name} is not a two-signal-pin buffer")
+    return m
+
+
+def check_plain_net(net, kind):
+    require(net.getSigType()==kind, f"Unexpected net type {net.getName()}")
+    require(not net.isSpecial() and net.getWire() is None,
+            f"Refusing to edit special/detailed-routed net {net.getName()}")
+
+
+def new_buffer(block, master, name, source, out_type, seed, moved, old_out,
+               preserve=False):
+    """Connect all terminals explicitly. Leave legal placement to native flow.
+    source may equal old_out (series) or be the original buffer input (clone).
+    """
+    require(not block.findInst(name) and not block.findNet(name+"_out"),
+            f"ECO instance/net already exists: {name}")
+    require(moved and all(p.getNet() is not None and p.getNet().getName()==old_out.getName()
+                          for p in moved), f"Missing original loads on {old_out.getName()}")
+    check_plain_net(old_out,out_type)
+    check_plain_net(source,out_type)
+    power=block.findNet("VPWR"); ground=block.findNet("VGND")
+    require(power is not None and ground is not None and power.getSigType()=="POWER"
+            and ground.getSigType()=="GROUND","Missing original supply nets")
+    seed=clamp_seed(seed,rect(block.getCoreArea()),master.getWidth(),master.getHeight())
+    make_inst=getattr(odb,"dbInst_create",None)
+    make_net=getattr(odb,"dbNet_create",None)
+    inst=(make_inst or odb.dbInst.create)(block,master,name)
+    net=(make_net or odb.dbNet.create)(block,name+"_out")
+    require(inst is not None and net is not None, "OpenDB allocation failed")
+    net.setSigType(out_type)
+    ndr=old_out.getNonDefaultRule()
+    if ndr is not None:
+        net.setNonDefaultRule(ndr)
+    for terminal,n in (("A",source),("X",net),("VDD",power),("VSS",ground)):
+        pin=inst.findITerm(terminal)
+        require(pin is not None, f"Missing {terminal} on {name}")
+        pin.connect(n)
+    for p in moved:
+        p.disconnect()
+        p.connect(net)
+    inst.setSourceType("TIMING")
+    inst.setLocation(*seed)
+    inst.setPlacementStatus("PLACED")
+    # Protect only the inserted cell from removal; not the loads, nets or
+    # neighboring gates. Native legalization may still move the cell.
+    if preserve:
+        inst.setDoNotTouch(True)
+    for p in moved:
+        require(p.getNet().getName()==net.getName(),"Load move did not take effect")
+    require(len(list(net.getITerms()))==len(moved)+1,"Wrong output connection count")
+    print(f"ECO added {name} source={source.getName()} target={net.getName()} moved={len(moved)} seed_dbu={seed}")
+
+
+def do_sram(reader):
+    block=reader.block
+    inst=block.findInst("u_sram")
+    require(inst is not None and inst.getMaster().getName()==MACRO and inst.getOrient()=="MX",
+            "Expected original FS SRAM")
+    master=get_master(reader,BUF)
+    macro=rect(inst.getBBox()); core=rect(block.getCoreArea())
+    plans=[]
+    # All used DOUT bits have the same 64 fF limit. Seven failed previously;
+    # other bits may become worst after routing changes. 32 modest buffers
+    # avoid chasing bit numbers and keep SRAM-side pin wires short.
+    for b in range(32):
+        pn=f"A_DOUT[{b}]"
+        pin=inst.findITerm(pn)
+        require(pin is not None and io(pin)=="OUTPUT", f"Missing SRAM pin {pn}")
+        net=pin.getNet()
+        require(net is not None, f"Unconnected used SRAM output {pn}")
+        p=parts(net)
+        require(p is not None and same(p[0],pin),f"Unsupported SRAM output {pn}")
+        check_plain_net(net,"SIGNAL")
+        # Use the original LEF pin geometry transformed for FS/MX orientation.
+        boxes=[box for mp in pin.getMTerm().getMPins() for box in mp.getGeometry()]
+        require(len(boxes)==1 and boxes[0].getTechLayer().getName()=="Metal2",
+                f"Unexpected SRAM pin shape {pn}")
+        x,y,z,w=rect(boxes[0]); a,b0,c,d=macro
+        physical=(a+x,d-w,a+z,d-y)
+        seed=macro_output_seed(macro,physical,core,master.getWidth(),master.getHeight())
+        plans.append((f"{PREFIX}sram_{b:02}",net,p[1],seed))
+    for name,net,loads,seed in plans:
+        new_buffer(block,master,name,net,"SIGNAL",seed,loads,net,preserve=True)
+        require(len(parts(net)[1])==1,"SRAM output is not isolated")
+    print(f"PHASE4102_ECO_PASS mode=sram inserted={len(plans)} skipped=0")
+
+
+def do_clock(reader):
+    block=reader.block
+    plans=[]; skipped=0; planned={}
+    # No names from the old synthesis netlist are assumed. Only clone an
+    # existing non-inverting CTS buffer whose loads are all CTS buffers;
+    # do not touch clock pins on flops, the root port or SRAM clock nets.
+    for net in sorted(block.getNets(),key=lambda n:n.getName()):
+        if net.getSigType()!="CLOCK":
+            continue
+        p=parts(net)
+        if not p or len(p[1])<=LIMIT:
+            continue
+        drv,loads=p
+        original=drv.getInst(); m=original.getMaster(); name=m.getName()
+        if not (original.getName().startswith("clkbuf_") and
+                name in ("sg13cmos5l_buf_2","sg13cmos5l_buf_4","sg13cmos5l_buf_8","sg13cmos5l_buf_16") and
+                all(x.getInst().getName().startswith("clkbuf_") and
+                    x.getMTerm().getName()=="A" and
+                    x.getInst().getMaster().getName().startswith("sg13cmos5l_buf_") for x in loads)):
+            print(f"ECO clock skip unsupported branch {net.getName()} fanout={len(loads)}")
+            skipped+=1; continue
+        src=original.findITerm("A").getNet()
+        upstream=parts(src)
+        groups=balanced_groups(loads,center,pname,LIMIT)
+        extra=len(groups)-1
+        if (src is None or src.getSigType()!="CLOCK" or not upstream or
+                len(upstream[1])+planned.get(src.getName(),0)+extra>LIMIT):
+            print(f"ECO clock skip no upstream fanout room {net.getName()}")
+            skipped+=1; continue
+        check_plain_net(net,"CLOCK");check_plain_net(src,"CLOCK")
+        get_master(reader,name)
+        planned[src.getName()]=planned.get(src.getName(),0)+extra
+        loc=center(drv)
+        groups.sort(key=lambda g:(distance(centroid([center(x) for x in g]),loc),tuple(pname(x) for x in g)))
+        # Keep nearest group on original driver. Clones share input, not
+        # a new series clock stage, and start at original driver location.
+        plans.append((original,net,src,groups,loc))
+    count=sum(len(groups)-1 for _,_,_,groups,_ in plans)
+    require(count<=16,"Unexpected clock topology; review before cloning >16 branches")
+    serial=0
+    for original,net,src,groups,loc in plans:
+        for group in groups[1:]:
+            name=f"clkbuf_{PREFIX}{serial:03}"
+            serial+=1
+            new_buffer(block,original.getMaster(),name,src,"CLOCK",loc,group,net)
+        require(len(parts(net)[1])<=LIMIT and len(parts(src)[1])<=LIMIT,"Clock fanout split invalid")
+    print(f"PHASE4102_ECO_PASS mode=clock inserted={count} skipped={skipped}")
+
+
+# Archived slow-corner violations: original five plus two Phase 4.10.2
+# residual drivers, confirmed in the native post-GRT and final DEF.
+# Never blindly apply to a changed netlist: verify the instance, output net
+# and pin signature first.
+SLEW_TARGETS = (
+    ("_30495_","_14375_","sg13cmos5l_nor3"),
+    ("_38948_","_06739_","sg13cmos5l_nor2"),
+    ("_31378_","_17076_","sg13cmos5l_nor4"),
+    ("_32011_","_17607_","sg13cmos5l_nor4"),
+    ("_22961_","_15561_","sg13cmos5l_nor4"),
+    ("_31871_","_17481_","sg13cmos5l_nor4"),
+    ("_39173_","_06896_","sg13cmos5l_nor3"),
+)
+
+
+def pin_signature(master):
+    return sorted((m.getName(),m.getIoType(),m.getSigType()) for m in master.getMTerms())
+
+
+def connections(inst):
+    return {p.getMTerm().getName():p.getNet().getName() if p.getNet() is not None else None
+            for p in inst.getITerms()}
+
+
+def upsize_slew_targets(reader):
+    block=reader.block; count=0
+    for inst_name,net_name,cell in SLEW_TARGETS:
+        inst=block.findInst(inst_name)
+        if not inst or inst.getMaster().getName()!=cell+"_1" or inst.isDoNotTouch():
+            print(f"ECO slew skip changed/already repaired driver {inst_name}")
+            continue
+        pin=inst.findITerm("Y")
+        if pin is None or not pin.getNet() or pin.getNet().getName()!=net_name:
+            print(f"ECO slew skip changed driver net {inst_name}")
+            continue
+        check_plain_net(pin.getNet(),"SIGNAL")
+        replacement=find_master(reader,cell+"_2")
+        require(pin_signature(inst.getMaster())==pin_signature(replacement),
+                f"Unexpected pin signature difference for {cell}")
+        old=connections(inst)
+        require(inst.swapMaster(replacement), f"Unable to upsize {inst_name}")
+        require(connections(inst)==old, f"Upsize changed connectivity of {inst_name}")
+        count+=1
+        print(f"ECO slew upsize {inst_name} on {net_name}: {cell}_1 -> {cell}_2")
+    print(f"PHASE4102_SLEW_UPSIZE count={count}")
+    return count
+
+
+def late_diode_risk(drv, net):
+    """Reserve headroom for three confirmed late-DRT diode paths even if
+    they have not received their diode during the first antenna pass.
+    Match stable driver/net or CSR-source identity, not just a number.
+    """
+    inst=drv.getInst()
+    name=inst.getName();net_name=net.getName()
+    if (name,net_name) in (("_30495_","_14375_"),("_38948_","_06739_"),
+                            ("_40508_","u_engine.osr_value[25]")):
+        return True
+    if inst.getMaster().getName().startswith("sg13cmos5l_buf_"):
+        a=inst.findITerm("A")
+        return bool(a and a.getNet() and a.getNet().getName() in ("u_engine.csr_wdata[15]", "_17205_"))
+    return False
+
+
+def do_antenna(reader):
+    block=reader.block; master=get_master(reader,BUF)
+    upsize_slew_targets(reader)
+    plans=[]; skipped=0
+    for net in sorted(block.getNets(),key=lambda n:n.getName()):
+        if net.getSigType()!="SIGNAL":
+            continue
+        p=parts(net)
+        if not p or len(p[1])<LIMIT:
+            continue
+        drv,loads=p
+        if not (any(x.getInst().getMaster().getName()=="sg13cmos5l_antennanp" for x in loads)
+                or late_diode_risk(drv,net)):
+            continue
+        # Also split an antenna-loaded 8-load net to reserve headroom for
+        # one late diode. No edits to other signals, reset, clocks, pads.
+        if (len(loads)>2*LIMIT-1 or drv.getInst().getMaster().isBlock()
+            or drv.getInst().getName().startswith(PREFIX+"sram_")):
+            print(f"ECO antenna skip unsupported {net.getName()} fanout={len(loads)}")
+            skipped+=1;continue
+        check_plain_net(net,"SIGNAL")
+        _,moved=signal_move(loads,center,pname,center(drv),LIMIT)
+        plans.append((net,moved,centroid([center(x) for x in moved])))
+    require(len(plans)<=64,"Unexpected antenna fanout population; inspect rather than blanket buffer")
+    for idx,(net,loads,seed) in enumerate(plans):
+        new_buffer(block,master,f"{PREFIX}ant_{idx:03}",net,"SIGNAL",seed,loads,net)
+        require(len(parts(net)[1])<=LIMIT,"Antenna split still overloaded")
+    print(f"PHASE4102_ECO_PASS mode=antenna inserted={len(plans)} skipped={skipped}")
+
+
+@click.command()
+@click.option("--mode", type=click.Choice(["sram","clock","antenna"]),required=True)
+@click_odb
+def main(reader,mode):
+    require(reader.block.getDefUnits()==1000,"Expected CMOS5L 1000 DBU/um")
+    {"sram":do_sram,"clock":do_clock,"antenna":do_antenna}[mode](reader)
+
+
+if __name__=="__main__":
+    main()

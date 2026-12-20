@@ -1,13 +1,13 @@
 {
   "//": "Only export pin area in LEF (without any connected nets)",
-  "PL_TARGET_DENSITY_PCT": 60,
+  "PL_TARGET_DENSITY_PCT": 55,
   "CLOCK_PERIOD": 25,
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
   "RUN_LINTER": 1,
   "LINTER_INCLUDE_PDK_MODELS": 1,
   "CLOCK_PORT": "clk",
-  "RUN_KLAYOUT_XOR": 0,
+  "RUN_KLAYOUT_XOR": 1,
   "RUN_KLAYOUT_DRC": 1,
   "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
   "TOP_MARGIN_MULT": 1,
@@ -15,7 +15,7 @@
   "LEFT_MARGIN_MULT": 6,
   "RIGHT_MARGIN_MULT": 6,
   "FP_SIZING": "absolute",
-  "GRT_ALLOW_CONGESTION": 1,
+  "GRT_ALLOW_CONGESTION": false,
   "IO_PIN_H_LENGTH": 2,
   "IO_PIN_V_LENGTH": 2,
   "PDN_VPITCH": 50.0,
@@ -28,7 +28,15 @@
     "flow": "Classic",
     "substituting_steps": {
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
-      "+Checker.MagicDRC": "Project.CheckSRAMMagicDRC"
+      "+Checker.MagicDRC": "Project.CheckSRAMMagicDRC",
+      "-Odb.RemovePDNObstructions": "Project.CheckCorrectedPDN",
+      "+OpenROAD.IRDropReport": "Project.CheckFinalPDN",
+      "-OpenROAD.RepairDesignPostGPL": "Project.BufferSRAMOutputs",
+      "+OpenROAD.CTS": "Project.SplitClockBranches",
+      "+Project.SplitClockBranches": "Project.LegalizeClockBranches",
+      "+OpenROAD.RepairAntennas": "Project.SplitAntennaFanout",
+      "+Project.SplitAntennaFanout": "Project.PostAntennaRepair",
+      "+OpenROAD.ResizerTimingPostGRT": "Project.RecheckAntennas"
     }
   },
   "MACROS": {
@@ -78,5 +86,24 @@
   "RUN_LVS": 1,
   "KLAYOUT_DRC_RUNSET": "pdk_dir::libs.tech/klayout/tech/drc/ihp-sg13cmos5l.drc",
   "ERROR_ON_MAGIC_DRC": 0,
-  "ERROR_ON_KLAYOUT_DRC": 1
+  "ERROR_ON_KLAYOUT_DRC": 1,
+  "PL_TIMING_DRIVEN": true,
+  "PL_ROUTABILITY_DRIVEN": true,
+  "GRT_ADJUSTMENT": 0.25,
+  "GRT_OVERFLOW_ITERS": 100,
+  "MAX_FANOUT_CONSTRAINT": 8,
+  "CTS_OBSTRUCTION_AWARE": true,
+  "RUN_POST_GPL_DESIGN_REPAIR": true,
+  "RUN_POST_CTS_RESIZER_TIMING": true,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 750,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
+  "GRT_DESIGN_REPAIR_RUN_GRT": true,
+  "GRT_RESIZER_RUN_GRT": true,
+  "PL_RESIZER_ALLOW_SETUP_VIOS": false,
+  "GRT_RESIZER_ALLOW_SETUP_VIOS": false,
+  "MAX_SLEW_VIOLATION_CORNERS": ["*"],
+  "MAX_CAP_VIOLATION_CORNERS": ["*"]
 }
