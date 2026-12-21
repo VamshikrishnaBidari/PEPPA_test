@@ -207,9 +207,48 @@ def do_clock(reader):
     print(f"PHASE4102_ECO_PASS mode=clock inserted={count} skipped={skipped}")
 
 
-# The archived seven instance/net targets belong to the pre-RTL-fix
-# netlist. Re-enable only using fresh post-route reports for this RTL.
-SLEW_TARGETS = ()
+# Phase 4.10.4 final DEF + all-corner checks.rpt, verified against step 52.
+SLEW_TARGETS = (
+    ('_26570_', '_16158_', 'sg13cmos5l_a221oi_1'),
+    ('_39656_', '_06984_', 'sg13cmos5l_a221oi_1'),
+    ('_35701_', '_03479_', 'sg13cmos5l_nor3_1'),
+    ('_39676_', '_07001_', 'sg13cmos5l_a221oi_1'),
+    ('_38225_', '_05700_', 'sg13cmos5l_a221oi_1'),
+    ('_33526_', '_18681_', 'sg13cmos5l_nor3_1'),
+    ('_36049_', '_03792_', 'sg13cmos5l_o21ai_1'),
+    ('_24656_', '_10347_', 'sg13cmos5l_nand4_1'),
+    ('_39762_', '_07079_', 'sg13cmos5l_a221oi_1'),
+    ('_27160_', '_11979_', 'sg13cmos5l_nor4_1'),
+    ('_33499_', '_18656_', 'sg13cmos5l_nor3_1'),
+    ('_38002_', '_05504_', 'sg13cmos5l_nor2_1'),
+    ('_25392_', '_16052_', 'sg13cmos5l_nor4_1'),
+    ('_37199_', '_04782_', 'sg13cmos5l_nor4_1'),
+    ('_39700_', '_07023_', 'sg13cmos5l_o21ai_1'),
+    ('_37956_', '_05462_', 'sg13cmos5l_o21ai_1'),
+    ('_33988_', '_19094_', 'sg13cmos5l_nor3_1'),
+    ('_38054_', '_05549_', 'sg13cmos5l_o21ai_1'),
+    ('_36114_', '_03850_', 'sg13cmos5l_o21ai_1'),
+    ('_37709_', '_05241_', 'sg13cmos5l_nor3_1'),
+    ('_24630_', '_10324_', 'sg13cmos5l_a221oi_1'),
+    ('_33532_', '_18686_', 'sg13cmos5l_nor2_1'),
+    ('_34092_', '_19183_', 'sg13cmos5l_nor2_1'),
+    ('_39349_', '_06707_', 'sg13cmos5l_o21ai_1'),
+    ('_23456_', '_09625_', 'sg13cmos5l_nor3_1'),
+)
+FANOUT_TARGETS = (
+    ('_41652_', 'Q', 'u_engine.crc_reg[21]', 'sg13cmos5l_dfrbpq_1', 4),
+    ('_33542_', 'Y', '_18695_', 'sg13cmos5l_nand2_1', 2),
+    ('_35389_', 'X', '_03257_', 'sg13cmos5l_a21o_1', 2),
+    ('_40203_', 'Q', 'tick', 'sg13cmos5l_dfrbpq_1', 2),
+    ('_41416_', 'Q', 'u_engine.isr_value[6]', 'sg13cmos5l_dfrbpq_1', 2),
+    ('_41643_', 'Q', 'u_engine.crc_reg[12]', 'sg13cmos5l_dfrbpq_1', 2),
+    ('_41644_', 'Q', 'u_engine.crc_reg[13]', 'sg13cmos5l_dfrbpq_1', 2),
+    ('place3171', 'X', 'net3171', 'sg13cmos5l_buf_1', 2),
+    ('place3301', 'X', 'net3301', 'sg13cmos5l_buf_1', 2),
+    ('place3369', 'X', 'net3369', 'sg13cmos5l_buf_1', 2),
+    ('place4224', 'X', 'net4224', 'sg13cmos5l_buf_1', 2),
+    ('place4425', 'X', 'net4425', 'sg13cmos5l_buf_1', 2),
+)
 
 
 def pin_signature(master):
@@ -221,28 +260,146 @@ def connections(inst):
             for p in inst.getITerms()}
 
 
+def normalize_net(name):
+    return name.replace(chr(92), "")
+
+
+def matched_driver(reader, inst_name, pin_name, net_name, master_name):
+    inst=reader.block.findInst(inst_name)
+    if not inst or inst.getMaster().getName()!=master_name or inst.isDoNotTouch():
+        return None
+    pin=inst.findITerm(pin_name)
+    if not pin or not pin.getNet() or normalize_net(pin.getNet().getName())!=normalize_net(net_name):
+        return None
+    net=pin.getNet()
+    p=parts(net)
+    if not p or not same(p[0],pin) or net.getSigType()!="SIGNAL":
+        return None
+    check_plain_net(net,"SIGNAL")
+    return net,pin,p[1]
+
+
 def upsize_slew_targets(reader):
-    block=reader.block; count=0
+    block=reader.block; count=0; buffered=0; skipped=0
+    master=get_master(reader,BUF)
     for inst_name,net_name,cell in SLEW_TARGETS:
-        inst=block.findInst(inst_name)
-        if not inst or inst.getMaster().getName()!=cell+"_1" or inst.isDoNotTouch():
+        match=matched_driver(reader,inst_name,"Y",net_name,cell)
+        if not match:
             print(f"ECO slew skip changed/already repaired driver {inst_name}")
-            continue
-        pin=inst.findITerm("Y")
-        if pin is None or not pin.getNet() or pin.getNet().getName()!=net_name:
-            print(f"ECO slew skip changed driver net {inst_name}")
-            continue
-        check_plain_net(pin.getNet(),"SIGNAL")
-        replacement=find_master(reader,cell+"_2")
-        require(pin_signature(inst.getMaster())==pin_signature(replacement),
-                f"Unexpected pin signature difference for {cell}")
-        old=connections(inst)
-        require(inst.swapMaster(replacement), f"Unable to upsize {inst_name}")
-        require(connections(inst)==old, f"Upsize changed connectivity of {inst_name}")
-        count+=1
-        print(f"ECO slew upsize {inst_name} on {net_name}: {cell}_1 -> {cell}_2")
+            skipped+=1; continue
+        net,drv,loads=match
+        inst=drv.getInst()
+        replacement_name=cell[:-1]+"2"
+        replacements=[m for lib in reader.db.getLibs() for m in lib.getMasters()
+                      if m.getName()==replacement_name]
+        require(len(replacements)<=1, f"Ambiguous {replacement_name}")
+        if replacements and pin_signature(inst.getMaster())==pin_signature(replacements[0]):
+            old=connections(inst)
+            require(inst.swapMaster(replacements[0]), f"Unable to upsize {inst_name}")
+            require(connections(inst)==old, f"Upsize changed connectivity of {inst_name}")
+            count+=1
+            print(f"ECO slew upsize {inst_name} on {net_name}: {cell} -> {replacement_name}")
+        else:
+            # Some complex gates have no stronger compatible master. Isolate
+            # their load with a small buffer, at most six sinks per new branch.
+            groups=balanced_groups(loads,center,pname,6)
+            require(len(groups)<=3, f"Unexpected slew load count on {net_name}")
+            for idx,group in enumerate(groups):
+                new_buffer(block,master,f"p4105_slew_{inst_name.strip('_')}_{idx}",
+                           net,"SIGNAL",centroid([center(x) for x in group]),group,net)
+                buffered+=1
+            print(f"ECO slew buffered {inst_name} on {net_name}: branches={len(groups)}")
     print(f"PHASE4102_SLEW_UPSIZE count={count}")
+    print(f"PHASE4105_SLEW_PASS upsized={count} buffered={buffered} skipped={skipped}")
     return count
+
+
+def fanout_partition(loads, position, key, driver, reserve):
+    # Reserve room for observed late diodes. The original driver also sees
+    # the new buffer inputs; include them in the fanout calculation.
+    n=len(loads)
+    cap=LIMIT-reserve
+    ordered=sorted(loads,key=lambda p:(distance(position(p),driver),key(p)))
+    for keep in range(min(n//2,cap-1),-1,-1):
+        moved=ordered[keep:]
+        if not moved:
+            continue
+        groups=balanced_groups(moved,position,key,6)
+        if keep+len(groups)<=cap:
+            return ordered[:keep],groups
+    raise ValueError("cannot reserve fanout headroom")
+
+
+def reserve_late_fanout(reader):
+    count=0; skipped=0; already=0
+    block=reader.block; master=get_master(reader,BUF)
+    for inst,pin,net_name,cell,reserve in FANOUT_TARGETS:
+        match=matched_driver(reader,inst,pin,net_name,cell)
+        if not match:
+            print(f"ECO fanout skip changed driver {inst} {net_name}")
+            skipped+=1; continue
+        net,drv,loads=match
+        if len(loads)<=LIMIT-reserve:
+            already+=1; continue
+        require(len(loads)<=15,f"Unexpected late fanout on {net_name}")
+        keep,groups=fanout_partition(loads,center,pname,center(drv),reserve)
+        for idx,group in enumerate(groups):
+            name=f"p4105_fan_{inst.strip('_')}_{idx}"
+            new_buffer(block,master,name,net,"SIGNAL",centroid([center(x) for x in group]),group,net,preserve=True)
+            count+=1
+        require(len(parts(net)[1])<=LIMIT-reserve,"Insufficient original-net fanout headroom")
+    print(f"PHASE4105_FANOUT_PASS inserted={count} already_safe={already} skipped={skipped}")
+
+
+def protect_final_antenna(reader):
+    # The final Metal3 violation was a single gate on a two-terminal net.
+    # A native diode is added before ordinary legalization/rerouting,
+    # not on detailed-routed geometry. Exact driver/sink identity required.
+    match=matched_driver(reader,"_31782_","X","_17114_","sg13cmos5l_and3_1")
+    if not match:
+        print("PHASE4105_ANTENNA_TARGET skipped=changed_driver"); return
+    net,drv,loads=match
+    sinks=[p for p in loads if pname(p)=="_31789_/A2" and
+           p.getInst().getMaster().getName()=="sg13cmos5l_a221oi_1"]
+    if len(sinks)!=1:
+        print("PHASE4105_ANTENNA_TARGET skipped=changed_sink"); return
+    diode_name="sg13cmos5l_antennanp"
+    if any(p.getInst().getMaster().getName()==diode_name for p in loads):
+        print("PHASE4105_ANTENNA_TARGET existing=1"); return
+    if len(loads)!=1:
+        print("PHASE4105_ANTENNA_TARGET skipped=changed_loads"); return
+    block=reader.block; master=find_master(reader,diode_name)
+    terminals=list(master.getMTerms())
+    signal=[t for t in terminals if t.getSigType() not in ("POWER","GROUND")]
+    require(len(signal)==1 and signal[0].getName()=="A" and
+            signal[0].getIoType()=="INPUT","Unexpected diode signal interface")
+    supply={"POWER":block.findNet("VPWR"),"GROUND":block.findNet("VGND")}
+    for kind,n in supply.items():
+        require(n is not None and n.getSigType()==kind,"Missing diode supply")
+    # Match the reference native diode's actual supply terminals; no
+    # assumption about which supply pins exist on this PDK diode master.
+    refs=[i for i in block.getInsts() if i.getMaster().getName()==diode_name]
+    require(refs,"No native diode available to validate supply mapping")
+    for t in terminals:
+        kind=t.getSigType()
+        if kind in supply:
+            rp=refs[0].findITerm(t.getName())
+            require(rp is not None and rp.getNet() is not None and
+                    rp.getNet().getName()==supply[kind].getName(),"Unexpected native diode supply")
+    name="p4105_target_diode"
+    require(not block.findInst(name),"Duplicate target diode")
+    create=getattr(odb,"dbInst_create",None) or odb.dbInst.create
+    inst=create(block,master,name)
+    require(inst is not None,"Diode allocation failed")
+    for t in terminals:
+        p=inst.findITerm(t.getName())
+        require(p is not None,"Missing diode terminal")
+        p.connect(net if t.getName()=="A" else supply[t.getSigType()])
+    inst.setLocation(*clamp_seed(center(sinks[0]),rect(block.getCoreArea()),master.getWidth(),master.getHeight()))
+    inst.setPlacementStatus("PLACED")
+    inst.setDoNotTouch(True)
+    require(inst.findITerm("A").getNet().getName()==net.getName(),"Diode connection failed")
+    print("PHASE4105_ANTENNA_TARGET inserted=1 net=_17114_")
 
 
 def late_diode_risk(drv, net):
@@ -256,7 +413,9 @@ def late_diode_risk(drv, net):
 
 def do_antenna(reader):
     block=reader.block; master=get_master(reader,BUF)
+    protect_final_antenna(reader)
     upsize_slew_targets(reader)
+    reserve_late_fanout(reader)
     plans=[]; skipped=0
     for net in sorted(block.getNets(),key=lambda n:n.getName()):
         if net.getSigType()!="SIGNAL":
