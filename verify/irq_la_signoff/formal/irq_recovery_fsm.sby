@@ -1,0 +1,25 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 16
+bmc: mode bmc
+bmc: depth 25
+cover: mode cover
+cover: depth 30
+
+[engines]
+smtbmc yices
+
+[script]
+prove: read -formal irq_recovery_fsm.v fv_irq_recovery_fsm.v
+bmc: read -formal -DBMC irq_recovery_fsm.v fv_irq_recovery_fsm.v
+cover: read -formal -DBMC irq_recovery_fsm.v fv_irq_recovery_fsm.v
+prep -top fv_irq_recovery_fsm -flatten
+
+[files]
+../../../src/irq_recovery_fsm.v
+fv_irq_recovery_fsm.v

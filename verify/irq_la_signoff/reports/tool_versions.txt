@@ -1,0 +1,174 @@
+Tool capture: OSS CAD Suite followed by project venv
+PATH=/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin:/home/prahlad/oss-cad-suite/bin:/home/prahlad/oss-cad-suite/py3bin:/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin:/home/prahlad/.config/Code/User/globalStorage/github.copilot-chat/debugCommand:/home/prahlad/.config/Code/User/globalStorage/github.copilot-chat/copilotCli:/home/prahlad/.local/bin:/home/prahlad/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin:/home/prahlad/Applications/magic/glnxa64/bin:/home/prahlad/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts:/home/prahlad/Applications/magic/glnxa64/bin
+VERILATOR_ROOT=/home/prahlad/oss-cad-suite/share/verilator
+VIRTUAL_ENV=/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv
+
+[verilator]
+Executable: /home/prahlad/oss-cad-suite/bin/verilator
+Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+
+[yosys]
+Executable: /home/prahlad/oss-cad-suite/bin/yosys
+Yosys 0.72+51 (git sha1 8721d6128, Release, Clang /usr/bin/clang++ 21.1.8)
+
+[sby]
+Executable: /home/prahlad/oss-cad-suite/bin/sby
+SBY v0.72
+
+[iverilog]
+Executable: /home/prahlad/oss-cad-suite/bin/iverilog
+Icarus Verilog version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)
+
+Copyright (c) 2000-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+Icarus Verilog Preprocessor version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)
+
+Copyright (c) 1999-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+Icarus Verilog Parser/Elaborator version 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)
+
+Copyright (c) 1998-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+ FLAGS DLL vvp.tgt
+vvp.tgt: Icarus Verilog VVP Code Generator 14.0 (devel) (s20260301-1708-geb2f75a2a-dirty)
+
+Copyright (c) 2001-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+[yosys-abc]
+Executable: /home/prahlad/oss-cad-suite/bin/yosys-abc
+======== ABC command line "version; quit"
+UC Berkeley, ABC 1.01 (compiled Dec 22 2026 07:04:59)
+
+[z3]
+Executable: /home/prahlad/oss-cad-suite/bin/z3
+Z3 version 4.15.5 - 64 bit
+
+[cvc5]
+Executable: /home/prahlad/oss-cad-suite/bin/cvc5
+This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]
+compiled with GCC version 15.2.0
+on Jul 28 2026 14:05:41
+
+Copyright (c) 2009-2022 by the authors and their institutional
+affiliations listed at https://cvc5.github.io/people.html
+
+cvc5 is open-source and is covered by the BSD license (modified).
+
+THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
+USE AT YOUR OWN RISK.
+
+cvc5 incorporates code from ANTLR3 (http://www.antlr.org).
+See licenses/antlr3-LICENSE for copyright and licensing information.
+
+This version of cvc5 is linked against the following non-(L)GPL'ed
+third party libraries.
+
+  CaDiCaL - Simplified Satisfiability Solver
+  See https://github.com/arminbiere/cadical for copyright information.
+
+  SymFPU - The Symbolic Floating Point Unit
+  See https://github.com/martin-cs/symfpu/tree/cvc5 for copyright information.
+
+This version of cvc5 is linked against the following third party
+libraries covered by the LGPLv3 license.
+See licenses/lgpl-3.0.txt for more information.
+
+  GMP - Gnu Multi Precision Arithmetic Library
+  See http://gmplib.org for copyright information.
+
+  LibPoly polynomial library
+  See https://github.com/SRI-CSL/libpoly for copyright and
+  licensing information.
+
+cvc5 is statically linked against these libraries. To recompile
+this version of cvc5 with different versions of these libraries
+follow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md
+
+See the file COPYING (distributed with the source code, and with
+all binaries) for the full cvc5 copyright, licensing, and (lack of)
+warranty information.
+
+[boolector]
+Executable: /home/prahlad/oss-cad-suite/bin/boolector
+3.2.4
+
+[bitwuzla]
+Executable: /home/prahlad/oss-cad-suite/bin/bitwuzla
+0.9.1
+
+[yices-smt2]
+Executable: /home/prahlad/oss-cad-suite/bin/yices-smt2
+Yices 2.8.0
+Copyright (c) 2026, SRI International.
+Linked with GMP 6.3.0
+Copyright Free Software Foundation, Inc.
+Build date: 2026-12-22
+Platform: x86_64-pc-linux-gnu (release)
+Revision: 0cffbbf06c7cba159847768e5c1fb945ea97f6c2
+Includes components from the Free Software Foundation and others.
+See the NOTICES file for those components, the terms that apply to
+them, and where to find the copies of the GNU Lesser General Public
+License and the GNU General Public License distributed with Yices.
+
+[python-cocotb]
+Executable: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+Python 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+cocotb 2.1.0
+
+CAPTURE: OK

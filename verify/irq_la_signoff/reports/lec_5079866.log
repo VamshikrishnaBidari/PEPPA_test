@@ -1,0 +1,88 @@
+=== Netlist comparison vs 5079866: sequencer_phase3_12 ===
+--- stat diff (empty = identical wire/cell counts) ---
+--- netlist diff ---
+NETLIST DIFF LINES: 4051
+--- /tmp/tmp.IcloVprgfP/gold_sequencer_phase3_12.v	2026-12-24 14:12:55.622296087 +0300
++++ /tmp/tmp.IcloVprgfP/gate_sequencer_phase3_12.v	2026-12-24 14:12:56.136321131 +0300
+@@ -308,10 +308,10 @@
+   wire _0147_;
+   wire _0148_;
+   wire _0149_;
+-  wire [31:0] _0150_;
+-  wire [31:0] _0151_;
+-  wire [31:0] _0152_;
+-  wire [31:0] _0153_;
++  wire _0150_;
++  wire _0151_;
++  wire _0152_;
++  wire _0153_;
+   wire _0154_;
+   wire _0155_;
+   wire _0156_;
+@@ -319,76 +319,76 @@
+   wire _0158_;
+   wire _0159_;
+   wire _0160_;
+-  wire [31:0] _0161_;
+-  wire [31:0] _0162_;
+-  wire [5:0] _0163_;
+-  wire [5:0] _0164_;
++  wire _0161_;
++  wire _0162_;
++  wire _0163_;
++  wire _0164_;
+   wire _0165_;
+-  wire [5:0] _0166_;
++  wire _0166_;
+   wire _0167_;
+   wire _0168_;
+   wire _0169_;
+   wire _0170_;
+-  wire [31:0] _0171_;
+-  wire [31:0] _0172_;
+-  wire [5:0] _0173_;
++  wire _0171_;
+=== Netlist comparison vs 5079866: tt_um_protocol_emulator ===
+--- stat diff (empty = identical wire/cell counts) ---
+--- netlist diff ---
+NETLIST DIFF LINES: 8949
+--- /tmp/tmp.IcloVprgfP/gold_tt_um_protocol_emulator.v	2026-12-24 14:12:57.032364965 +0300
++++ /tmp/tmp.IcloVprgfP/gate_tt_um_protocol_emulator.v	2026-12-24 14:12:57.982411673 +0300
+@@ -84,7 +84,7 @@
+   wire _0064_;
+   wire _0065_;
+   wire _0066_;
+-  wire _0067_;
++  wire [2:0] _0067_;
+   wire _0068_;
+   wire _0069_;
+   wire _0070_;
+@@ -94,12 +94,12 @@
+   wire _0074_;
+   wire _0075_;
+   wire _0076_;
+-  wire [2:0] _0077_;
++  wire _0077_;
+   wire _0078_;
+   wire _0079_;
+-  wire [2:0] _0080_;
++  wire _0080_;
+   wire _0081_;
+-  wire [1:0] _0082_;
++  wire _0082_;
+   wire _0083_;
+   wire _0084_;
+   wire _0085_;
+@@ -108,19 +108,19 @@
+   wire _0088_;
+   wire _0089_;
+   wire _0090_;
+-  wire _0091_;
++  wire [2:0] _0091_;
+   wire _0092_;
+   wire _0093_;
+-  wire _0094_;
++  wire [2:0] _0094_;
+   wire _0095_;
+-  wire _0096_;
++  wire [1:0] _0096_;

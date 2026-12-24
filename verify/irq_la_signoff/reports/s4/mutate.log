@@ -1,0 +1,40 @@
+S4 BASELINE (M00 unmutated) : PASS (0/17 failed)
+S4 M01 irq_interface.v      | S2:KILLED   (13/17 failed (csr_register_access_and_readback)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M02 irq_interface.v      | S2:KILLED   (1/17 failed (csr_register_access_and_readback)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M03 irq_interface.v      | S2:KILLED   (14/17 failed (csr_register_access_and_readback)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M04 irq_controller.v     | S2:KILLED   (1/17 failed (watermark_hysteresis)        ) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M05 irq_controller.v     | S2:KILLED   (2/17 failed (irq_mask_pending_clear_and_pin)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M06 irq_controller.v     | S2:KILLED   (1/17 failed (manual_disarm_action_three_hold_and_recover_now)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M07 irq_controller.v     | S2:KILLED   (1/17 failed (irq_mask_pending_clear_and_pin)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M08 irq_regs.v           | S2:KILLED   (1/17 failed (csr_register_access_and_readback)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M09 irq_regs.v           | S2:KILLED   (1/17 failed (csr_register_access_and_readback)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M10 irq_regs.v           | S2:KILLED   (2/17 failed (config_fault_locks_without_restart_and_release_clears_hold)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M11 irq_watchdog.v       | S2:KILLED   (1/17 failed (watchdog_counts_engine_ticks_and_honors_ignore_mask)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M12 irq_watchdog.v       | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M13 irq_watchdog.v       | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M14 irq_watchdog.v       | S2:KILLED   (1/17 failed (watchdog_counts_engine_ticks_and_honors_ignore_mask)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M15 irq_event_capture.v  | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M16 irq_event_capture.v  | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M17 irq_event_capture.v  | S2:KILLED   (1/17 failed (tier_one_abort_promotes_to_restart)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M18 irq_event_capture.v  | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M19 irq_recovery_fsm.v   | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M20 irq_recovery_fsm.v   | S2:KILLED   (1/17 failed (config_fault_locks_without_restart_and_release_clears_hold)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M21 irq_recovery_fsm.v   | S2:KILLED   (1/17 failed (zero_retry_limit_locks_without_restart)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M22 irq_recovery_fsm.v   | S2:KILLED   (2/17 failed (tier_one_recovery_rolls_back_before_ack)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M23 irq_recovery_fsm.v   | S2:KILLED   (4/17 failed (config_fault_locks_without_restart_and_release_clears_hold)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M24 la_top.v             | S2:KILLED   (1/17 failed (la_force_capture_readback_and_auto_increment)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M25 la_top.v             | S2:KILLED   (1/17 failed (la_force_capture_readback_and_auto_increment)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M26 la_regs.v            | S2:KILLED   (1/17 failed (csr_register_access_and_readback)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M27 la_regs.v            | S2:KILLED   (1/17 failed (la_force_capture_readback_and_auto_increment)) | S3:N/A      (not_in_s3_scope ) => KILLED
+S4 M28 la_trigger.v         | S2:KILLED   (1/17 failed (la_masked_compare_selects_low_and_upper_halves)) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M29 la_trigger.v         | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M30 la_trigger.v         | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M31 la_capture.v         | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M32 la_capture.v         | S2:SURVIVED (0/17 failed                               ) | S3:KILLED   (bmc_cex         ) => KILLED
+S4 M33 la_capture.v         | S2:KILLED   (1/17 failed (la_force_capture_readback_and_auto_increment)) | S3:KILLED   (bmc_cex         ) => KILLED
+--------------------------------------------------------------------------------
+S4 S2 KILL SCORE       : 23/33 (69.7%)
+S4 S3 KILL SCORE       : 19/19 (100.0%) [5 formal modules]
+S4 COMBINED KILL SCORE : 33/33 (100.0%)
+S4 COMBINED SURVIVORS  : 0 | HARNESS ERRORS: 0 | TIME: 44.9s
+S4 MUTATION: OK

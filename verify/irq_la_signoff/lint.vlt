@@ -1,0 +1,14 @@
+`verilator_config
+
+// Analyzer captures the four protocol GPIOs only.
+lint_off -rule UNUSEDSIGNAL -file "*/irq_interface.v" -match "*gpio_*"
+
+// These threshold fields are not consumed by control logic; their writes read back.
+lint_off -rule UNUSEDSIGNAL -file "*/irq_controller.v" -match "*tx_thr*"
+lint_off -rule UNUSEDSIGNAL -file "*/irq_controller.v" -match "*rx_thr*"
+
+// Retry fields outside [4:0] and [15:8] are retained but unused by control logic.
+lint_off -rule UNUSEDSIGNAL -file "*/irq_controller.v" -match "*retry_cfg*"
+
+// Only sticky causes use this clear vector here; source levels and result ACK clear elsewhere.
+lint_off -rule UNUSEDSIGNAL -file "*/irq_event_capture.v" -match "*clr_pending*"

@@ -1,0 +1,106 @@
+
+=== Verilator executable/version ===
+/home/prahlad/oss-cad-suite/bin/verilator
+Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+
+=== Verilator -Wall: irq_interface ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.217 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.060 s (elab=0.015, cvt=0.026, bld=0.000); cpu 0.037 s on 1 threads; allocated 23.387 MB
+LINT OK: irq_interface
+
+=== Verilator -Wall: irq_controller ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.173 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.024 s (elab=0.004, cvt=0.009, bld=0.000); cpu 0.022 s on 1 threads; allocated 23.156 MB
+LINT OK: irq_controller
+
+=== Verilator -Wall: irq_regs ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.053 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.014 s (elab=0.002, cvt=0.003, bld=0.000); cpu 0.013 s on 1 threads; allocated 22.656 MB
+LINT OK: irq_regs
+
+=== Verilator -Wall: irq_event_capture ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.066 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.002, cvt=0.004, bld=0.000); cpu 0.014 s on 1 threads; allocated 22.629 MB
+LINT OK: irq_event_capture
+
+=== Verilator -Wall: irq_recovery_fsm ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.075 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.020 s (elab=0.002, cvt=0.004, bld=0.000); cpu 0.018 s on 1 threads; allocated 22.727 MB
+LINT OK: irq_recovery_fsm
+
+=== Verilator -Wall: irq_watchdog ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.033 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.015 s (elab=0.002, cvt=0.002, bld=0.000); cpu 0.013 s on 1 threads; allocated 22.652 MB
+LINT OK: irq_watchdog
+
+=== Verilator -Wall: la_top ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.088 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.022 s (elab=0.003, cvt=0.005, bld=0.000); cpu 0.021 s on 1 threads; allocated 22.797 MB
+LINT OK: la_top
+
+=== Verilator -Wall: la_regs ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.047 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.002, cvt=0.003, bld=0.000); cpu 0.015 s on 1 threads; allocated 22.598 MB
+LINT OK: la_regs
+
+=== Verilator -Wall: la_capture ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.048 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.015 s (elab=0.002, cvt=0.003, bld=0.000); cpu 0.013 s on 1 threads; allocated 22.668 MB
+LINT OK: la_capture
+
+=== Verilator -Wall: la_trigger ===
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
+- Verilator: Built from 0.456 MB sources in 12 modules, into 0.031 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.017 s (elab=0.002, cvt=0.003, bld=0.000); cpu 0.016 s on 1 threads; allocated 22.652 MB
+LINT OK: la_trigger
+
+=== Yosys synth -flatten/check: irq_interface ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: irq_interface
+
+=== Yosys synth -flatten/check: irq_controller ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: irq_controller
+
+=== Yosys synth -flatten/check: irq_regs ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: irq_regs
+
+=== Yosys synth -flatten/check: irq_event_capture ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: irq_event_capture
+
+=== Yosys synth -flatten/check: irq_recovery_fsm ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: irq_recovery_fsm
+
+=== Yosys synth -flatten/check: irq_watchdog ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: irq_watchdog
+
+=== Yosys synth -flatten/check: la_top ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: la_top
+
+=== Yosys synth -flatten/check: la_regs ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: la_regs
+
+=== Yosys synth -flatten/check: la_capture ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: la_capture
+
+=== Yosys synth -flatten/check: la_trigger ===
+Found and reported 0 problems.
+SYNTH FLATTEN CHECK OK: la_trigger
+
+S1 LINT: OK; all module checks completed without tool-reported issues.

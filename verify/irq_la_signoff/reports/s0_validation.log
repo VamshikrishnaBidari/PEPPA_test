@@ -1,0 +1,5 @@
+S0 SOURCE: docs/INTERFACE.md present
+S0 REQUIREMENTS: 33 unique IRQ/LA clauses
+S0 CLASSIFICATION: 27 MATCH, 6 SPEC-SILENT, 0 confirmed MISMATCH
+S0 TRACEABILITY: both matrices match the comparison and contain separate behavioral status
+S0 RESULT: STATIC REVIEW COMPLETE; no runtime behavior is claimed
