@@ -320,6 +320,11 @@ module sequencer_phase3_12 #(
     wire        crc_match_ok;
     wire [31:0] status_word  = {31'd0, ~crc_match_ok};
 
+    wire running_tick_ready;
+    wire serial_osr_shift, frame_stream_wait, autopull_stall, autopush_stall;
+    wire irq_stall, push_stall, pull_stall, wait_stall;
+    wire [31:0] isr_shift_base;
+
     assign mode_flags = reg_mode;
     assign obs_tick = tick;
     assign obs_commit = instr_execute_en;
@@ -351,7 +356,6 @@ module sequencer_phase3_12 #(
     //  2. Zero-cycle reload (`autopull_reload`): OSR is shifting its final bit (`osr_bits_left == 1`).
     //     The current 8th/Nth bit goes out to the pin on this clock edge while OSR simultaneously
     //     reloads the next word from the TX FIFO in 0 extra cycles!
-    wire running_tick_ready;
     // Literal header/data use the same instruction memory read port.
     isa_extension_v4 #(.IMEM_DEPTH(IMEM_DEPTH)) u_extension (
         .clk(clk), .rst_n(local_rst_n), .raw_word(raw_instr), .pc(pc),
@@ -400,11 +404,11 @@ module sequencer_phase3_12 #(
     // During hardware CRC insertion the OSR is held. If the preceding word
     // ended exactly at the CRC boundary, normal zero-cycle autopull has
     // already prefetched its successor for transparent post-CRC streaming.
-    wire serial_osr_shift = (active_frame ? active_frame_tx : dec_osr_shift_en) && !stream_append;
+    assign serial_osr_shift = (active_frame ? active_frame_tx : dec_osr_shift_en) && !stream_append;
     wire osr_finishing_now  = serial_osr_shift && (osr_bits_left == 6'd1);
     // In descriptor mode the final load is shortened to the actual source
     // bit count. No padding or next-frame data may leak across the boundary.
-    wire frame_stream_wait = descriptor_mode && stream_selected && (!frame_active || frame_wait_rx);
+    assign frame_stream_wait = descriptor_mode && stream_selected && (!frame_active || frame_wait_rx);
     assign frame_load_bits = frame_tx_unloaded < {10'd0,eff_auto_thresh}
                            ? frame_tx_unloaded[5:0] : eff_auto_thresh;
     wire descriptor_tx = active_frame && active_frame_tx;
@@ -419,7 +423,7 @@ module sequencer_phase3_12 #(
                                        : frame_tx_prime;
     wire autopull_reload = ordinary_fifo ? (autopull_en && osr_finishing_now && !tx_fifo_empty && instr_execute_en)
                                         : frame_tx_reload;
-    wire autopull_stall = (autopull_en || (stream_active && stream_tx)) && serial_osr_shift && osr_empty;
+    assign autopull_stall = (autopull_en || (stream_active && stream_tx)) && serial_osr_shift && osr_empty;
     // Auto-push applies to serial/parallel IN and OUT ISR. MOV ISR is
     // an explicit register assignment, not a FIFO operation. An append is
     // indivisible: publish the prior partial word before an append that
@@ -442,18 +446,18 @@ module sequencer_phase3_12 #(
     wire multi_reaching_thr = isr_multi_in && multi_count >= {1'b0,eff_auto_thresh};
     wire isr_reaching_thr = serial_reaching_thr || multi_reaching_thr;
     wire autopush_fire = autopush_en && isr_reaching_thr && !rx_fifo_full && !preflush_needed;
-    wire autopush_stall = autopush_en && ((isr_reaching_thr && rx_fifo_full) || preflush_needed);
+    assign autopush_stall = autopush_en && ((isr_reaching_thr && rx_fifo_full) || preflush_needed);
 
-    wire wait_stall = dec_wait_en && !wait_met;
-    wire pull_stall = dec_pull_en && dec_fifo_block && tx_fifo_empty && (!dec_fifo_if_thresh || osr_empty);
+    assign wait_stall = dec_wait_en && !wait_met;
+    assign pull_stall = dec_pull_en && dec_fifo_block && tx_fifo_empty && (!dec_fifo_if_thresh || osr_empty);
     wire push_eligible = dec_push_en && (!dec_fifo_if_thresh || (isr_bits_pushed >= bit_count));
-    wire push_stall = push_eligible && dec_fifo_block && rx_fifo_full;
+    assign push_stall = push_eligible && dec_fifo_block && rx_fifo_full;
     // IRQ WAIT is issued once, and retires only after external acknowledgement.
     reg irq_wait_pending;
     reg [2:0] irq_wait_id;
     wire irq_wait_instr = dec_irq_en && (dec_irq_mode == 3'b001);
     wire irq_wait_issue = irq_wait_instr && !irq_wait_pending && running_tick_ready;
-    wire irq_stall = irq_wait_instr && (!irq_wait_pending || irq_flags[irq_wait_id]);
+    assign irq_stall = irq_wait_instr && (!irq_wait_pending || irq_flags[irq_wait_id]);
 
     // Active descriptor streams do not execute generic WAIT/PUSH/PULL/IRQ.
     // Retain the common no-starvation and PHY retirement conditions.
@@ -743,8 +747,6 @@ module sequencer_phase3_12 #(
     // -------------------------------------------------------------------------
     // 8. Input Shift Register (ISR - 32b SIPO)
     // -------------------------------------------------------------------------
-    wire [31:0] isr_shift_base;
-
     reg [31:0] isr_multi_data;
     always @(*) begin
         if (dec_out_to_isr) begin
