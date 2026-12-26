@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+reports/s1/yosys/
+reports/s2/*_build/
+reports/s2/*.xml
+reports/s3/*_prove/
+reports/s3/*_bmc/
+reports/s3/*_cover/
+reports/s3/*_prove.log
+reports/s3/*_bmc.log
+reports/s3/*_cover.log

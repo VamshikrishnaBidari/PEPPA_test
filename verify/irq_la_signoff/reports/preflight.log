@@ -1,0 +1,14 @@
+Preflight after OSS source, project venv activation, and hash -r
+AVAILABLE: verilator
+AVAILABLE: yosys
+AVAILABLE: sby
+AVAILABLE: iverilog
+AVAILABLE: yosys-abc
+AVAILABLE: z3
+AVAILABLE: cvc5
+AVAILABLE: boolector
+AVAILABLE: bitwuzla
+AVAILABLE: yices-smt2
+AVAILABLE: python-cocotb
+CONFIGURATION OK: VERILATOR_ROOT matches the OSS CAD Suite executable.
+PREFLIGHT: OK; all required versions available.

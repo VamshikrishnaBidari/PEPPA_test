@@ -34,12 +34,14 @@ module tt_um_protocol_emulator (
         .bus_fixed(fixed_burst),.bus_rd_done(rd_done),.frame_end(frame_end),.spi_err(spi_err),.spi_err_code(spi_code));
     assign uo_out = {4'b0,(spi_miso & miso_oe & ena & reset_n),1'b0,(irq_out & ena & reset_n),1'b0};
     wire [3:0] pad_out, pad_oe, pad_sync;
+    reg [3:0] od_mask;
+    wire run_armed;
     assign uio_out = {4'b0,pad_out & ~od_mask};
     assign uio_oe = {4'b0,pad_oe & (~od_mask | ~pad_out) & {4{ena & rst_n & reset_n & run_armed}}};
 
     reg host_enable, atomic_rx;
-    reg [3:0] board_mask, od_mask;
-    wire engine_enable, run_armed, restart_ready, csr_ready, imem_ready, csr_error;
+    reg [3:0] board_mask;
+    wire engine_enable, restart_ready, csr_ready, imem_ready, csr_error;
     wire phy_error, config_fault, frame_fault, frame_busy, result_valid, rx_start_ready;
     wire [5:0] result_status, rx_bits;
     wire [15:0] result_bits, csr_rdata, imem_rdata;

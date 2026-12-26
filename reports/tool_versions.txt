@@ -1,0 +1,16 @@
+Tool version capture
+Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+sby: NOT INSTALLED
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import cocotb; print(cocotb.__version__)
+    ^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'cocotb'
+Solver versions
+z3: NOT INSTALLED
+cvc5: NOT INSTALLED
+boolector: NOT INSTALLED
+bitwuzla: NOT INSTALLED
+yices-smt2: NOT INSTALLED
+abc: NOT INSTALLED

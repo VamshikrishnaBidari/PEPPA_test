@@ -1,0 +1,25 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 16
+bmc: mode bmc
+bmc: depth 20
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+prove: read -formal irq_watchdog.v fv_irq_watchdog.v
+bmc: read -formal -DBMC irq_watchdog.v fv_irq_watchdog.v
+cover: read -formal -DBMC irq_watchdog.v fv_irq_watchdog.v
+prep -top fv_irq_watchdog -flatten
+
+[files]
+../../../src/irq_watchdog.v
+fv_irq_watchdog.v

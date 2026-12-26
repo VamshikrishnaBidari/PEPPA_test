@@ -1,0 +1,143 @@
+make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/sim'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/reports/s2/results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/reports/s2/results.xml
+COCOTB_TEST_MODULES=test_irq_la COCOTB_TESTCASE=  COCOTB_TOPLEVEL=irq_interface TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/reports/s2/sim_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798121370
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_irq_la.csr_register_access_and_readback (1/17)
+   746.00ns INFO     cocotb.regression                  test_irq_la.csr_register_access_and_readback passed
+   746.00ns INFO     cocotb.regression                  running test_irq_la.irq_mask_pending_clear_and_pin (2/17)
+  1532.00ns INFO     cocotb.regression                  test_irq_la.irq_mask_pending_clear_and_pin passed
+  1532.00ns INFO     cocotb.regression                  running test_irq_la.sticky_irq_sources_clear_at_their_sources (3/17)
+  1883.00ns INFO     cocotb.regression                  test_irq_la.sticky_irq_sources_clear_at_their_sources passed
+  1883.00ns INFO     cocotb.regression                  running test_irq_la.watermark_hysteresis (4/17)
+  2199.00ns INFO     cocotb.regression                  test_irq_la.watermark_hysteresis passed
+  2199.00ns INFO     cocotb.regression                  running test_irq_la.watchdog_counts_engine_ticks_and_honors_ignore_mask (5/17)
+  2625.00ns INFO     cocotb.regression                  test_irq_la.watchdog_counts_engine_ticks_and_honors_ignore_mask passed
+  2625.00ns INFO     cocotb.regression                  running test_irq_la.tier_one_recovery_rolls_back_before_ack (6/17)
+  3031.01ns INFO     cocotb.regression                  test_irq_la.tier_one_recovery_rolls_back_before_ack passed
+  3031.01ns INFO     cocotb.regression                  running test_irq_la.tier_one_abort_promotes_to_restart (7/17)
+  3162.01ns INFO     cocotb.regression                  test_irq_la.tier_one_abort_promotes_to_restart passed
+  3162.01ns INFO     cocotb.regression                  running test_irq_la.la_force_capture_readback_and_auto_increment (8/17)
+  3738.01ns INFO     cocotb.regression                  test_irq_la.la_force_capture_readback_and_auto_increment passed
+  3738.01ns INFO     cocotb.regression                  running test_irq_la.la_sample_matches_documented_vector_layout (9/17)
+  3934.01ns INFO     cocotb.regression                  test_irq_la.la_sample_matches_documented_vector_layout passed
+  3934.01ns INFO     cocotb.regression                  running test_irq_la.report_only_action_does_not_issue_recovery (10/17)
+  4105.01ns INFO     cocotb.regression                  test_irq_la.report_only_action_does_not_issue_recovery passed
+  4105.01ns INFO     cocotb.regression                  running test_irq_la.tier_two_recovery_command_order (11/17)
+  4446.01ns INFO     cocotb.regression                  test_irq_la.tier_two_recovery_command_order passed
+  4446.01ns INFO     cocotb.regression                  running test_irq_la.config_fault_locks_without_restart_and_release_clears_hold (12/17)
+  4722.01ns INFO     cocotb.regression                  test_irq_la.config_fault_locks_without_restart_and_release_clears_hold passed
+  4722.01ns INFO     cocotb.regression                  running test_irq_la.zero_retry_limit_locks_without_restart (13/17)
+  4978.01ns INFO     cocotb.regression                  test_irq_la.zero_retry_limit_locks_without_restart passed
+  4978.01ns INFO     cocotb.regression                  running test_irq_la.recovery_wait_timeout_locks_out (14/17)
+  6144.01ns INFO     cocotb.regression                  test_irq_la.recovery_wait_timeout_locks_out passed
+  6144.01ns INFO     cocotb.regression                  running test_irq_la.manual_disarm_action_three_hold_and_recover_now (15/17)
+  6695.01ns INFO     cocotb.regression                  test_irq_la.manual_disarm_action_three_hold_and_recover_now passed
+  6695.01ns INFO     cocotb.regression                  running test_irq_la.la_fault_trigger_waits_for_sample_and_capture_freezes (16/17)
+  6991.02ns INFO     cocotb.regression                  test_irq_la.la_fault_trigger_waits_for_sample_and_capture_freezes passed
+  6991.02ns INFO     cocotb.regression                  running test_irq_la.la_masked_compare_selects_low_and_upper_halves (17/17)
+  7387.02ns INFO     cocotb.regression                  test_irq_la.la_masked_compare_selects_low_and_upper_halves passed
+  7387.02ns INFO     cocotb.regression                  ********************************************************************************************************************************
+                                                        ** TEST                                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************
+                                                        ** test_irq_la.csr_register_access_and_readback                             PASS         746.00           0.00     203324.71  **
+                                                        ** test_irq_la.irq_mask_pending_clear_and_pin                               PASS         786.00           0.00     279888.51  **
+                                                        ** test_irq_la.sticky_irq_sources_clear_at_their_sources                    PASS         351.00           0.00     268525.18  **
+                                                        ** test_irq_la.watermark_hysteresis                                         PASS         316.00           0.00     272743.67  **
+                                                        ** test_irq_la.watchdog_counts_engine_ticks_and_honors_ignore_mask          PASS         426.00           0.00     294574.44  **
+                                                        ** test_irq_la.tier_one_recovery_rolls_back_before_ack                      PASS         406.00           0.00     269563.61  **
+                                                        ** test_irq_la.tier_one_abort_promotes_to_restart                           PASS         131.00           0.00     253065.28  **
+                                                        ** test_irq_la.la_force_capture_readback_and_auto_increment                 PASS         576.00           0.00     269796.43  **
+                                                        ** test_irq_la.la_sample_matches_documented_vector_layout                   PASS         196.00           0.00     248972.99  **
+                                                        ** test_irq_la.report_only_action_does_not_issue_recovery                   PASS         171.00           0.00     283812.25  **
+                                                        ** test_irq_la.tier_two_recovery_command_order                              PASS         341.00           0.00     277425.69  **
+                                                        ** test_irq_la.config_fault_locks_without_restart_and_release_clears_hold   PASS         276.00           0.00     277402.55  **
+                                                        ** test_irq_la.zero_retry_limit_locks_without_restart                       PASS         256.00           0.00     267085.94  **
+                                                        ** test_irq_la.recovery_wait_timeout_locks_out                              PASS        1166.00           0.00     405732.87  **
+                                                        ** test_irq_la.manual_disarm_action_three_hold_and_recover_now              PASS         551.00           0.00     278362.40  **
+                                                        ** test_irq_la.la_fault_trigger_waits_for_sample_and_capture_freezes        PASS         296.00           0.00     289707.84  **
+                                                        ** test_irq_la.la_masked_compare_selects_low_and_upper_halves               PASS         396.00           0.00     282853.51  **
+                                                        ********************************************************************************************************************************
+                                                        ** TESTS=17 PASS=17 FAIL=0 SKIP=0                                                       7387.02           0.03     257123.46  **
+                                                        ********************************************************************************************************************************
+make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/sim'
+make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/sim/fifo'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/reports/s2/fifo_results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/reports/s2/fifo_results.xml
+COCOTB_TEST_MODULES=test_p4_fifo COCOTB_TESTCASE=  COCOTB_TOPLEVEL=p4_fifo TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/reports/s2/fifo_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798121371
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_p4_fifo.atomic_rx_commit_and_rollback (1/2)
+   101.00ns INFO     cocotb.regression                  test_p4_fifo.atomic_rx_commit_and_rollback passed
+   101.00ns INFO     cocotb.regression                  running test_p4_fifo.atomic_rx_capacity_commit_and_order (2/2)
+   257.00ns INFO     cocotb.regression                  test_p4_fifo.atomic_rx_capacity_commit_and_order passed
+   257.00ns INFO     cocotb.regression                  **********************************************************************************************************
+                                                        ** TEST                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************************
+                                                        ** test_p4_fifo.atomic_rx_commit_and_rollback         PASS         101.00           0.00     105860.81  **
+                                                        ** test_p4_fifo.atomic_rx_capacity_commit_and_order   PASS         156.00           0.00     239689.51  **
+                                                        **********************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                    257.00           0.00     127456.57  **
+                                                        **********************************************************************************************************
+make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/sim/fifo'
+make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/sim/top'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/reports/s2/top_results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/reports/s2/top_results.xml
+COCOTB_TEST_MODULES=test_top_rtl COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/reports/s2/top_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798121372
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_top_rtl.recovery_busy_mux_and_policy_write_gate (1/1)
+197600.00ns INFO     cocotb.regression                  test_top_rtl.recovery_busy_mux_and_policy_write_gate passed
+197600.00ns INFO     cocotb.regression                  **************************************************************************************************************
+                                                        ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************
+                                                        ** test_top_rtl.recovery_busy_mux_and_policy_write_gate   PASS      197600.00           0.24     806558.65  **
+                                                        **************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                     197600.00           0.25     805138.19  **
+                                                        **************************************************************************************************************
+make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/irq_la_signoff/sim/top'
+make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798121373
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.spi_to_engine (1/1)
+1178200.00ns INFO     cocotb.regression                  test.spi_to_engine passed
+1178200.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.spi_to_engine             PASS     1178200.00           1.38     855928.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0            1178200.00           1.38     855703.06  **
+                                                        **************************************************************************************
+make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test'
