@@ -57,19 +57,18 @@ module isr_v5 #(
     wire [WIDTH-1:0] masked_multi = multi_shift_data & cnt_mask;
     wire [6:0] count_sum = {1'b0, bit_count} + {1'b0, multi_shift_cnt};
 
-    // For 0 <= count <= WIDTH, right shifting this concatenation and
-    // taking its low word is exactly the original pair of variable shifts.
-    // The low count bits of multi_shift_data naturally fill the high end.
-    wire [2*WIDTH-1:0] right_window =
-                        {multi_shift_data, shift_base} >> multi_shift_cnt;
-    // Only the low word represents the ISR; the upper shifted-out window
-    // is intentionally not consumed.
-    wire [WIDTH-1:0] unused_window_high = right_window[2*WIDTH-1:WIDTH];
-    wire [WIDTH-1:0] multi_right =
-                        multi_shift_cnt > WIDTH_COUNT ?
-                        {WIDTH{1'b0}} : right_window[WIDTH-1:0];
+    // full_multi handles all counts >= 32 (and WIDTH==32), so the
+    // !full_multi branch strictly uses multi_shift_cnt[4:0] (0..31).
+    // Bit 31 of multi_shift_data is unreachable for shifts <= 31, yielding a
+    // 63-bit, 5-stage barrel shift instead of a 64-bit, 6-stage shift.
+    wire [4:0] multi_shamt = multi_shift_cnt[4:0];
+    wire [(2*WIDTH)-2:0] right_window =
+                        {multi_shift_data[WIDTH-2:0], shift_base} >> multi_shamt;
+    // Upper shifted-out window bits are intentionally not consumed.
+    wire [WIDTH-2:0] unused_window_high = right_window[(2*WIDTH)-2:WIDTH];
+    wire [WIDTH-1:0] multi_right = right_window[WIDTH-1:0];
     wire [WIDTH-1:0] multi_left =
-                        (shift_base << multi_shift_cnt) | masked_multi;
+                        (shift_base << multi_shamt) | masked_multi;
 
     // Decode priority once, then distribute operation-qualified directions.
     wire clear = clear_en || autopush_clear;
@@ -78,13 +77,15 @@ module isr_v5 #(
     wire do_multi = !clear && !load_en && multi_shift_en;
     wire do_serial = !clear && !load_en && !multi_shift_en && shift_en;
     wire full_multi = multi_shift_cnt >= 6'd32;
+    wire [WIDTH-1:0] multi_muxed =
+        ({WIDTH{full_multi}} & masked_multi) |
+        ({WIDTH{!full_multi && dir_lsb}} & multi_right) |
+        ({WIDTH{!full_multi && dir_msb}} & multi_left);
     wire [WIDTH-1:0] serial_right = {bit_in, shift_base[WIDTH-1:1]};
     wire [WIDTH-1:0] serial_left = {shift_base[WIDTH-2:0], bit_in};
     wire [WIDTH-1:0] next_word =
         ({WIDTH{do_load}} & load_data) |
-        ({WIDTH{do_multi && full_multi}} & masked_multi) |
-        ({WIDTH{do_multi && !full_multi && dir_lsb}} & multi_right) |
-        ({WIDTH{do_multi && !full_multi && dir_msb}} & multi_left) |
+        ({WIDTH{do_multi}} & multi_muxed) |
         ({WIDTH{do_serial && dir_lsb}} & serial_right) |
         ({WIDTH{do_serial && dir_msb}} & serial_left) |
         ({WIDTH{restart}} & {dir_lsb & bit_in, {(WIDTH-2){1'b0}}, dir_msb & bit_in});
@@ -93,9 +94,7 @@ module isr_v5 #(
     wire preview_multi = multi_shift_en;
     wire preview_serial = !multi_shift_en && shift_en;
     assign isr_next_value =
-        ({WIDTH{preview_multi && full_multi}} & masked_multi) |
-        ({WIDTH{preview_multi && !full_multi && dir_lsb}} & multi_right) |
-        ({WIDTH{preview_multi && !full_multi && dir_msb}} & multi_left) |
+        ({WIDTH{preview_multi}} & multi_muxed) |
         ({WIDTH{preview_serial && dir_lsb}} & serial_right) |
         ({WIDTH{preview_serial && dir_msb}} & serial_left) |
         ({WIDTH{!preview_multi && !preview_serial}} & isr_reg);

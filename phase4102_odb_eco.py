@@ -196,7 +196,7 @@ def do_clock(reader):
         # a new series clock stage, and start at original driver location.
         plans.append((original,net,src,groups,loc))
     count=sum(len(groups)-1 for _,_,_,groups,_ in plans)
-    require(count<=16,"Unexpected clock topology; review before cloning >16 branches")
+    require(count<=32,"Unexpected clock topology; review before cloning >32 branches")
     serial=0
     for original,net,src,groups,loc in plans:
         for group in groups[1:]:
@@ -207,48 +207,9 @@ def do_clock(reader):
     print(f"PHASE4102_ECO_PASS mode=clock inserted={count} skipped={skipped}")
 
 
-# Phase 4.10.4 final DEF + all-corner checks.rpt, verified against step 52.
-SLEW_TARGETS = (
-    ('_26570_', '_16158_', 'sg13cmos5l_a221oi_1'),
-    ('_39656_', '_06984_', 'sg13cmos5l_a221oi_1'),
-    ('_35701_', '_03479_', 'sg13cmos5l_nor3_1'),
-    ('_39676_', '_07001_', 'sg13cmos5l_a221oi_1'),
-    ('_38225_', '_05700_', 'sg13cmos5l_a221oi_1'),
-    ('_33526_', '_18681_', 'sg13cmos5l_nor3_1'),
-    ('_36049_', '_03792_', 'sg13cmos5l_o21ai_1'),
-    ('_24656_', '_10347_', 'sg13cmos5l_nand4_1'),
-    ('_39762_', '_07079_', 'sg13cmos5l_a221oi_1'),
-    ('_27160_', '_11979_', 'sg13cmos5l_nor4_1'),
-    ('_33499_', '_18656_', 'sg13cmos5l_nor3_1'),
-    ('_38002_', '_05504_', 'sg13cmos5l_nor2_1'),
-    ('_25392_', '_16052_', 'sg13cmos5l_nor4_1'),
-    ('_37199_', '_04782_', 'sg13cmos5l_nor4_1'),
-    ('_39700_', '_07023_', 'sg13cmos5l_o21ai_1'),
-    ('_37956_', '_05462_', 'sg13cmos5l_o21ai_1'),
-    ('_33988_', '_19094_', 'sg13cmos5l_nor3_1'),
-    ('_38054_', '_05549_', 'sg13cmos5l_o21ai_1'),
-    ('_36114_', '_03850_', 'sg13cmos5l_o21ai_1'),
-    ('_37709_', '_05241_', 'sg13cmos5l_nor3_1'),
-    ('_24630_', '_10324_', 'sg13cmos5l_a221oi_1'),
-    ('_33532_', '_18686_', 'sg13cmos5l_nor2_1'),
-    ('_34092_', '_19183_', 'sg13cmos5l_nor2_1'),
-    ('_39349_', '_06707_', 'sg13cmos5l_o21ai_1'),
-    ('_23456_', '_09625_', 'sg13cmos5l_nor3_1'),
-)
-FANOUT_TARGETS = (
-    ('_41652_', 'Q', 'u_engine.crc_reg[21]', 'sg13cmos5l_dfrbpq_1', 4),
-    ('_33542_', 'Y', '_18695_', 'sg13cmos5l_nand2_1', 2),
-    ('_35389_', 'X', '_03257_', 'sg13cmos5l_a21o_1', 2),
-    ('_40203_', 'Q', 'tick', 'sg13cmos5l_dfrbpq_1', 2),
-    ('_41416_', 'Q', 'u_engine.isr_value[6]', 'sg13cmos5l_dfrbpq_1', 2),
-    ('_41643_', 'Q', 'u_engine.crc_reg[12]', 'sg13cmos5l_dfrbpq_1', 2),
-    ('_41644_', 'Q', 'u_engine.crc_reg[13]', 'sg13cmos5l_dfrbpq_1', 2),
-    ('place3171', 'X', 'net3171', 'sg13cmos5l_buf_1', 2),
-    ('place3301', 'X', 'net3301', 'sg13cmos5l_buf_1', 2),
-    ('place3369', 'X', 'net3369', 'sg13cmos5l_buf_1', 2),
-    ('place4224', 'X', 'net4224', 'sg13cmos5l_buf_1', 2),
-    ('place4425', 'X', 'net4425', 'sg13cmos5l_buf_1', 2),
-)
+# Phase 4.10.4 hardcoded single-engine targets cleared for Dual-Engine Run 1.
+SLEW_TARGETS = ()
+FANOUT_TARGETS = ()
 
 
 def pin_signature(master):
@@ -352,54 +313,8 @@ def reserve_late_fanout(reader):
 
 
 def protect_final_antenna(reader):
-    # The final Metal3 violation was a single gate on a two-terminal net.
-    # A native diode is added before ordinary legalization/rerouting,
-    # not on detailed-routed geometry. Exact driver/sink identity required.
-    match=matched_driver(reader,"_31782_","X","_17114_","sg13cmos5l_and3_1")
-    if not match:
-        print("PHASE4105_ANTENNA_TARGET skipped=changed_driver"); return
-    net,drv,loads=match
-    sinks=[p for p in loads if pname(p)=="_31789_/A2" and
-           p.getInst().getMaster().getName()=="sg13cmos5l_a221oi_1"]
-    if len(sinks)!=1:
-        print("PHASE4105_ANTENNA_TARGET skipped=changed_sink"); return
-    diode_name="sg13cmos5l_antennanp"
-    if any(p.getInst().getMaster().getName()==diode_name for p in loads):
-        print("PHASE4105_ANTENNA_TARGET existing=1"); return
-    if len(loads)!=1:
-        print("PHASE4105_ANTENNA_TARGET skipped=changed_loads"); return
-    block=reader.block; master=find_master(reader,diode_name)
-    terminals=list(master.getMTerms())
-    signal=[t for t in terminals if t.getSigType() not in ("POWER","GROUND")]
-    require(len(signal)==1 and signal[0].getName()=="A" and
-            signal[0].getIoType()=="INPUT","Unexpected diode signal interface")
-    supply={"POWER":block.findNet("VPWR"),"GROUND":block.findNet("VGND")}
-    for kind,n in supply.items():
-        require(n is not None and n.getSigType()==kind,"Missing diode supply")
-    # Match the reference native diode's actual supply terminals; no
-    # assumption about which supply pins exist on this PDK diode master.
-    refs=[i for i in block.getInsts() if i.getMaster().getName()==diode_name]
-    require(refs,"No native diode available to validate supply mapping")
-    for t in terminals:
-        kind=t.getSigType()
-        if kind in supply:
-            rp=refs[0].findITerm(t.getName())
-            require(rp is not None and rp.getNet() is not None and
-                    rp.getNet().getName()==supply[kind].getName(),"Unexpected native diode supply")
-    name="p4105_target_diode"
-    require(not block.findInst(name),"Duplicate target diode")
-    create=getattr(odb,"dbInst_create",None) or odb.dbInst.create
-    inst=create(block,master,name)
-    require(inst is not None,"Diode allocation failed")
-    for t in terminals:
-        p=inst.findITerm(t.getName())
-        require(p is not None,"Missing diode terminal")
-        p.connect(net if t.getName()=="A" else supply[t.getSigType()])
-    inst.setLocation(*clamp_seed(center(sinks[0]),rect(block.getCoreArea()),master.getWidth(),master.getHeight()))
-    inst.setPlacementStatus("PLACED")
-    inst.setDoNotTouch(True)
-    require(inst.findITerm("A").getNet().getName()==net.getName(),"Diode connection failed")
-    print("PHASE4105_ANTENNA_TARGET inserted=1 net=_17114_")
+    print("PHASE4105_ANTENNA_TARGET skipped=dual_engine_run1")
+    return
 
 
 def late_diode_risk(drv, net):
@@ -436,7 +351,7 @@ def do_antenna(reader):
         check_plain_net(net,"SIGNAL")
         _,moved=signal_move(loads,center,pname,center(drv),LIMIT)
         plans.append((net,moved,centroid([center(x) for x in moved])))
-    require(len(plans)<=64,"Unexpected antenna fanout population; inspect rather than blanket buffer")
+    require(len(plans)<=128,"Unexpected antenna fanout population; inspect rather than blanket buffer")
     for idx,(net,loads,seed) in enumerate(plans):
         new_buffer(block,master,f"{PREFIX}ant_{idx:03}",net,"SIGNAL",seed,loads,net)
         require(len(parts(net)[1])<=LIMIT,"Antenna split still overloaded")

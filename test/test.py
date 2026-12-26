@@ -42,7 +42,7 @@ async def spi_to_engine(dut):
     await delay(500); dut.rst_n.value=1; await delay(500)
     assert int(dut.uio_oe.value)==0
     s=SPI(dut)
-    assert await s.read(0x4f)==[0x401]
+    assert await s.read(0x4f)==[0x402]
     words=[0x0428,0x0700,0x03e8,0x0701]+[0x07c0]*28
     await s.write(0,*words)
     assert await s.read(0,32)==words
@@ -62,7 +62,7 @@ async def spi_to_engine(dut):
     await s.write(0x48,0)
     assert int(dut.uio_oe.value)==0
     await s.write(0x4e,2)
-    await s.write(0x70,1)
+    await s.write(0x73,1)
     assert await s.read(0x4d)==[2]
     await s.write(0x21,0x4000)
     assert (int(dut.uo_out.value)>>1)&1

@@ -1,6 +1,7 @@
 `timescale 1ns/1ps
 // Phase 4 update of the team's host_spi_ctrl_v2. Mode 0, MSB first.
-// Header: read[31], addr[30:24], mode[23:22], zero[21:16], words-1[15:0].
+// Header: read[31], addr[30:24], mode[23:22], quad[21], eng[20], zero[19:16], words-1[15:0].
+// quad=1: header and dummy stay single-wire; data moves on io[3:0], high nibble first.
 // 00 one 16-bit word, 01 FIFO burst, 10 increment, 11 reserved.
 // Reads insert 8 dummy clocks ONCE, then contiguous data. No SCLK domain logic.
 // 40 MHz core: allow >=10 core periods per SCLK half and >=4 periods CS
@@ -9,8 +10,12 @@ module host_spi_ctrl_v2 (
     input  wire clk, rst_n,
     input  wire spi_cs_n, spi_sclk, spi_mosi,
     output reg  spi_miso, spi_miso_oe,
+    input  wire [3:0] spi_io_in,
+    output reg  [3:0] spi_io_out,
+    output reg  spi_io_oe,
     output reg  bus_wr_en, bus_rd_en,
     output reg  [6:0] bus_addr,
+    output reg        bus_eng,
     output reg  [15:0] bus_wdata,
     input  wire [15:0] bus_rdata,
     input  wire bus_rvalid,
@@ -34,6 +39,16 @@ module host_spi_ctrl_v2 (
             mosi_sync <= {mosi_sync[0],spi_mosi};
         end
     end
+    (* ASYNC_REG="TRUE" *) reg [3:0] io_meta, io_sync;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            io_meta <= 4'd0;
+            io_sync <= 4'd0;
+        end else begin
+            io_meta <= spi_io_in;
+            io_sync <= io_meta;
+        end
+    end
     wire cs_fall = cs_sync[2] && !cs_sync[1];
     wire rise = !sclk_sync[2] && sclk_sync[1];
     wire fall = sclk_sync[2] && !sclk_sync[1];
@@ -42,13 +57,15 @@ module host_spi_ctrl_v2 (
     reg [2:0] state;
     reg [4:0] bit_idx;
     reg [15:0] words_rem;
-    reg is_read, bad_header, advance, waiting;
+    reg is_read, bad_header, advance, waiting, quad;
     reg [1:0] mode;
     assign bus_fixed = mode == 2'b01;
 
     // Use one shift register for both header halves, writes and read payload.
     // The decoder consumes bus_wdata only on a registered bus_wr_en.
     wire [15:0] shifted = {bus_wdata[14:0],mosi_sync[1]};
+    wire [15:0] data_in = quad ? {bus_wdata[11:0],io_sync} : shifted;
+    wire word_last = quad ? bit_idx==5'd3 : bit_idx==5'd15;
     wire wrong_fifo = shifted[15] ? shifted[14:8]!=7'h40 : shifted[14:8]!=7'h44;
     wire wraps = (|shifted[15:7]) || (shifted[6:0] > ~bus_addr);
     wire first_bit_late = (state == DATA) && is_read && fall && waiting && !bus_rvalid;
@@ -58,12 +75,16 @@ module host_spi_ctrl_v2 (
             bit_idx <= 0;
             words_rem <= 0;
             bus_addr <= 0;
+            bus_eng <= 0;
             bus_wdata <= 0;
             bus_rd_en <= 0;
             bus_wr_en <= 0;
             bus_rd_done <= 0;
             spi_miso <= 0;
             spi_miso_oe <= 0;
+            spi_io_out <= 0;
+            spi_io_oe <= 0;
+            quad <= 0;
             is_read <= 0;
             bad_header <= 0;
             advance <= 0;
@@ -92,6 +113,7 @@ module host_spi_ctrl_v2 (
                 frame_end <= 1;
                 spi_miso <= 0;
                 spi_miso_oe <= 0;
+                spi_io_oe <= 0;
                 waiting <= 0;
                 if (!bus_err && state != DONE && state != FAILED) begin
                     spi_err <= 1;
@@ -103,6 +125,7 @@ module host_spi_ctrl_v2 (
                 state <= FAILED;
                 spi_miso <= 0;
                 spi_miso_oe <= 0;
+                spi_io_oe <= 0;
                 waiting <= 0;
                 if (!bus_err) begin
                     spi_err <= 1;
@@ -121,7 +144,9 @@ module host_spi_ctrl_v2 (
                             is_read <= shifted[15];
                             bus_addr <= shifted[14:8];
                             mode <= shifted[7:6];
-                            bad_header <= (|shifted[5:0]) || shifted[7:6]==2'b11 ||
+                            quad <= shifted[5];
+                            bus_eng <= shifted[4];
+                            bad_header <= (|shifted[3:0]) || shifted[7:6]==2'b11 ||
                                           (shifted[7:6]==2'b01 && wrong_fifo);
                         end
                         if (bit_idx == 31) begin
@@ -152,7 +177,16 @@ module host_spi_ctrl_v2 (
                             bus_rd_en <= is_read;
                             waiting <= is_read;
                         end
-                        if (fall && is_read) begin
+                        if (fall && is_read && quad) begin
+                            spi_io_oe <= 1;
+                            if (waiting && bus_rvalid) begin
+                                spi_io_out <= bus_rdata[15:12];
+                                bus_wdata <= {bus_rdata[11:0],4'd0};
+                            end else begin
+                                spi_io_out <= bus_wdata[15:12];
+                                bus_wdata <= {bus_wdata[11:0],4'd0};
+                            end
+                        end else if (fall && is_read) begin
                             spi_miso_oe <= 1;
                             if (waiting && bus_rvalid) begin
                                 spi_miso <= bus_rdata[15];
@@ -163,8 +197,8 @@ module host_spi_ctrl_v2 (
                             end
                         end
                         if (rise) begin
-                            if (!is_read) bus_wdata <= shifted;
-                            if (bit_idx==15) begin
+                            if (!is_read) bus_wdata <= data_in;
+                            if (word_last) begin
                                 bus_wr_en <= !is_read;
                                 bus_rd_done <= is_read;
                                 bit_idx <= 0;
@@ -180,6 +214,7 @@ module host_spi_ctrl_v2 (
                         if (fall) begin
                             spi_miso <= 0;
                             spi_miso_oe <= 0;
+                            spi_io_oe <= 0;
                         end
                         if (rise) begin
                             spi_err <= 1;

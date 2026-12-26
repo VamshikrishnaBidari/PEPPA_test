@@ -11,7 +11,7 @@ module isa_extension_v4 #(parameter integer IMEM_DEPTH=5) (
     input wire [15:0] raw_word,
     input wire [4:0] pc, wrap_bottom, wrap_top,
     input wire [15:0] stream_length,
-    input wire tick_ready, commit,
+    input wire tick_ready, commit, trap_take,
     output wire [15:0] decode_word,
     output wire literal_header, stream_instr,
     output reg literal_pending,
@@ -29,8 +29,7 @@ module isa_extension_v4 #(parameter integer IMEM_DEPTH=5) (
     wire bad_header = header && (pc==((5'd1 << IMEM_DEPTH)-5'd1) || pc==wrap_top ||
                                   (pc+5'd1)==wrap_bottom || raw_word[4]);
     wire bad_literal = literal_pending &&
-        ((config_address==5'd12 && raw_word[15]) ||
-         (config_address==5'd13 && |raw_word[15:10]) ||
+        ((config_address==5'd13 && |raw_word[15:10]) ||
          (config_address==5'd14 && raw_word==0));
     assign fault_request = bad_header || bad_literal ||
                            (stream_opcode && stream_length==0);
@@ -48,8 +47,11 @@ module isa_extension_v4 #(parameter integer IMEM_DEPTH=5) (
             literal_pending <= 0; config_address <= 0;
             modifiers <= 0; fault <= 0;
         end else begin
-            if (tick_ready && fault_request) fault <= 1;
-            if (commit && !fault && !fault_request) begin
+            if (trap_take && !fault) begin
+                literal_pending <= 0;
+            end else begin
+                if (tick_ready && fault_request) fault <= 1;
+                if (commit && !fault && !fault_request) begin
                 if (literal_pending)
                     literal_pending <= 0;
                 else if (literal_header) begin
@@ -57,6 +59,7 @@ module isa_extension_v4 #(parameter integer IMEM_DEPTH=5) (
                     config_address <= raw_word[4:0];
                     modifiers <= raw_word[15:11];
                 end
+            end
             end
         end
     end

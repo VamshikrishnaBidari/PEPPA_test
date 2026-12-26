@@ -107,10 +107,13 @@ module sequencer_phase3_12 #(
     input  wire [NUM_PINS-1:1]      gpio_pads_in_hi,
     output wire [NUM_PINS-1:0]      gpio_pads_out,
     output wire [NUM_PINS-1:0]      gpio_pads_oe,
+    output wire [NUM_PINS-1:0]      gpio_pin_written,
 
     // IRQ & Status interface
     input  wire [7:0]               irq_ext_clear,  // Host/partner clear mask for IRQ flags
     output reg  [7:0]               irq_flags,      // Active IRQ flags (0..7)
+    output wire [3:0]               irq_set_pulse,  // 1-cycle strobe on IRQ SET bits 4..7
+    input  wire [3:0]               irq_ext_set,    // 1-cycle external pulse setting irq_flags[7:4]
     output wire [4:0]               mode_flags,     // Active runtime MODE[4:0] flags
     output wire obs_tick, obs_commit, obs_armed, obs_frame_active, obs_frame_accept,
     output wire obs_rx_accept, obs_descriptor_mode, obs_tx_starve, obs_rx_overflow,
@@ -129,7 +132,9 @@ module sequencer_phase3_12 #(
     wire [15:0] stream_length, stream_crc_start, stream_crc_end, stream_stuff_end;
     wire [15:0] stream_encode_end, stream_append_start;
     wire [31:0] crc_poly, stream_crc_xor, crc_residue;
-    wire [14:0] phy_config;
+    wire [15:0] phy_config;
+    wire phy_resync;
+    wire [2:0] phy_resync_ticks;
     wire [9:0] link_config;
     wire [15:0] clk_div_int, clk_div_frac;
     wire [15:0] cfg_length, cfg_crc_start, cfg_crc_end, cfg_stuff_end, cfg_encode_end, cfg_append_start;
@@ -137,7 +142,8 @@ module sequencer_phase3_12 #(
     wire [15:0] frame_gap, frame_tx_unloaded;
     wire [31:0] frame_seed;
     wire [3:0] frame_control;
-    wire [9:0] wrap_config, route_config;
+    wire [9:0] wrap_config;
+    wire [13:0] route_config;
     wire [4:0] effective_wrap_bottom = frame_control[2] ? wrap_config[4:0] : wrap_bottom;
     wire [4:0] effective_wrap_top = frame_control[2] ? wrap_config[9:5] : wrap_top;
     wire [1:0] effective_out_idx = frame_control[2] ? route_config[1:0] : out_pin_idx;
@@ -161,21 +167,30 @@ module sequencer_phase3_12 #(
     end
     assign csr_ready = rst_n && !run_armed && !seq_en && !restart_pulse && !engine_restart;
     assign imem_ready=csr_ready;
-    wire csr_invalid = csr_address>21 ||
-                       (csr_address==12 && csr_wdata[15]) ||
+    wire csr_invalid = csr_address>23 ||
+                       (csr_address==22 && |csr_wdata[15:9]) ||
+                       (csr_address==23 && (|csr_wdata[15:10] || (csr_wdata[4:0] >> IMEM_DEPTH)!=0 || (csr_wdata[9:5] >> IMEM_DEPTH)!=0)) ||
                        (csr_address==13 && |csr_wdata[15:10]) ||
                        (csr_address==14 && csr_wdata==0) ||
                        (csr_address==16 && (|csr_wdata[15:4] || (csr_wdata[3] && !csr_wdata[0]))) ||
                        (csr_address==20 && (|csr_wdata[15:10] || csr_wdata[4:0]>csr_wdata[9:5] || (csr_wdata[9:5] >> IMEM_DEPTH)!=0)) ||
-                       (csr_address==21 && |csr_wdata[15:10]);
+                       (csr_address==21 && |csr_wdata[15:14]);
     assign csr_error = csr_valid && csr_ready && csr_invalid;
     wire csr_write = csr_valid && csr_ready && !csr_invalid;
+    // In descriptor mode, u_stream is disabled while !frame_active and all
+    // five legacy_* window/hold outputs are overridden by frame_lifecycle_v5's
+    // cached_* flags while active_frame==1. Only stream_length (active check)
+    // and append_start[4:0] (append_bit offset) are consumed from descriptor.
     assign stream_length = descriptor_mode ? frame_length : cfg_length;
-    assign stream_crc_start = descriptor_mode ? frame_crc_start : cfg_crc_start;
-    assign stream_crc_end = descriptor_mode ? frame_crc_end : cfg_crc_end;
-    assign stream_stuff_end = descriptor_mode ? frame_stuff_end : cfg_stuff_end;
-    assign stream_encode_end = descriptor_mode ? frame_encode_end : cfg_encode_end;
-    assign stream_append_start = descriptor_mode ? frame_append_start : cfg_append_start;
+    assign stream_crc_start = cfg_crc_start;
+    assign stream_crc_end = cfg_crc_end;
+    assign stream_stuff_end = cfg_stuff_end;
+    assign stream_encode_end = cfg_encode_end;
+    assign stream_append_start = {cfg_append_start[15:5],
+                                  descriptor_mode ? frame_append_start[4:0] : cfg_append_start[4:0]};
+    wire _unused_desc_stream = &{1'b0, frame_crc_start, frame_crc_end,
+                                 frame_stuff_end, frame_encode_end,
+                                 frame_append_start[15:5]};
     assign frame_busy = frame_active || result_pending;
     wire [5:0] crc_width = phy_config[5:0];
     wire crc_reflected = phy_config[6];
@@ -321,10 +336,18 @@ module sequencer_phase3_12 #(
     wire [31:0] status_word  = {31'd0, ~crc_match_ok};
 
     wire running_tick_ready;
-    wire serial_osr_shift, frame_stream_wait, autopull_stall, autopush_stall;
-    wire irq_stall, push_stall, pull_stall, wait_stall;
+    wire serial_osr_shift;
+    wire frame_stream_wait;
+    wire autopull_stall;
+    wire autopush_stall;
+    wire wait_stall;
+    wire pull_stall;
+    wire push_stall;
+    wire irq_stall;
     wire [31:0] isr_shift_base;
-
+    wire trap_pending, trap_type, trap_take;
+    wire [8:0] bus_filter_trap_cfg;
+    wire [9:0] bus_trap_pc;
     assign mode_flags = reg_mode;
     assign obs_tick = tick;
     assign obs_commit = instr_execute_en;
@@ -360,7 +383,7 @@ module sequencer_phase3_12 #(
     isa_extension_v4 #(.IMEM_DEPTH(IMEM_DEPTH)) u_extension (
         .clk(clk), .rst_n(local_rst_n), .raw_word(raw_instr), .pc(pc),
         .wrap_bottom(effective_wrap_bottom), .wrap_top(effective_wrap_top), .stream_length(descriptor_mode ? 16'd1 : stream_length),
-        .tick_ready(running_tick_ready), .commit(instr_execute_en),
+        .tick_ready(running_tick_ready && !trap_pending), .commit(instr_execute_en), .trap_take(trap_take),
         .decode_word(instr), .literal_header(literal_header), .stream_instr(stream_instr),
         .literal_pending(literal_pending), .config_write(config_write),
         .config_address(config_address), .fault_request(fault_request), .fault(extension_fault)
@@ -375,7 +398,8 @@ module sequencer_phase3_12 #(
         .phy_config(phy_config), .link_config(link_config),
         .osr_lsb(osr_lsb), .osr_msb(osr_msb), .isr_lsb(isr_lsb), .isr_msb(isr_msb), .dir_msb(dir_msb), .div_int(clk_div_int), .div_frac(clk_div_frac),
         .frame_seed(frame_seed), .gap_ticks(frame_gap), .frame_control(frame_control),
-        .wrap_config(wrap_config), .route_config(route_config)
+        .wrap_config(wrap_config), .route_config(route_config),
+        .bus_filter_trap_cfg(bus_filter_trap_cfg), .bus_trap_pc(bus_trap_pc)
     );
     wire stream_active, stream_hold, stream_crc_window, stream_stuff_window;
     wire stream_encode_window, stream_append, stream_append_bit;
@@ -419,7 +443,7 @@ module sequencer_phase3_12 #(
     assign frame_tx_reload = descriptor_tx && effective_en && osr_finishing_now && frame_tx_unloaded!=0 &&
                              !tx_fifo_empty && instr_execute_en;
     wire ordinary_fifo = !descriptor_mode || !stream_selected;
-    wire autopull_prime = ordinary_fifo ? (autopull_en && serial_osr_shift && osr_empty && !tx_fifo_empty && running_tick_ready)
+    wire autopull_prime = ordinary_fifo ? (autopull_en && serial_osr_shift && osr_empty && !tx_fifo_empty && running_tick_ready && !trap_pending)
                                        : frame_tx_prime;
     wire autopull_reload = ordinary_fifo ? (autopull_en && osr_finishing_now && !tx_fifo_empty && instr_execute_en)
                                         : frame_tx_reload;
@@ -521,7 +545,10 @@ module sequencer_phase3_12 #(
         .reset_encoding(frame_accept || (instr_execute_en && dec_set_to_mode && (dec_set_imm[3:2] != reg_mode[3:2]))),
         .error_clear((phy_error_clear && (!descriptor_mode || !frame_active)) || frame_accept), .commit_ready(phy_commit),
         .tx_write(phy_tx_write), .tx_level(phy_tx_level),
-        .rx_bit(phy_rx_bit), .error_sticky(phy_error)
+        .rx_bit(phy_rx_bit), .error_sticky(phy_error),
+        .tick(tick && effective_en),
+        .resync_en(phy_config[15] && frame_active && stream_rx),
+        .resync(phy_resync), .resync_ticks(phy_resync_ticks)
     );
 
     // One CRC step per committed logical bit, never on physical overhead.
@@ -635,7 +662,7 @@ module sequencer_phase3_12 #(
 
     assign tx_fifo_ren  = (pull_qual & instr_execute_en) || autopull_prime || autopull_reload;
     // A preflush never consumes a logical symbol or advances PC/OSR.
-    wire preflush_fire = preflush_needed && running_tick_ready && !rx_fifo_full &&
+    wire preflush_fire = preflush_needed && running_tick_ready && !trap_pending && !rx_fifo_full &&
                          !generic_stall && !frame_stream_wait && !frame_abort &&
                          !frame_fault && !config_fault && !autopull_stall;
     assign rx_fifo_wen = ((push_qual || autopush_fire) && instr_execute_en) || preflush_fire;
@@ -747,6 +774,7 @@ module sequencer_phase3_12 #(
     // -------------------------------------------------------------------------
     // 8. Input Shift Register (ISR - 32b SIPO)
     // -------------------------------------------------------------------------
+
     reg [31:0] isr_multi_data;
     always @(*) begin
         if (dec_out_to_isr) begin
@@ -820,10 +848,17 @@ module sequencer_phase3_12 #(
         .instr_stall      (instr_stall),
 
         .instr_delay      (execution_delay),
+        .resync           (phy_resync),
+        .resync_value     (phy_resync_ticks),
         .wrap_bottom      (effective_wrap_bottom),
         .wrap_top         (effective_wrap_top),
         .literal_header (literal_header),
         .stream_hold (stream_hold),
+        .trap_pending(trap_pending),
+        .trap_type   (trap_type),
+        .trap_pc0    (bus_trap_pc[4:0]),
+        .trap_pc1    (bus_trap_pc[9:5]),
+        .trap_take   (trap_take),
 
         .jmp_en           (dec_jmp_en),
         .jmp_cond         (dec_jmp_cond),
@@ -858,18 +893,21 @@ module sequencer_phase3_12 #(
     // -------------------------------------------------------------------------
     // 11. IRQ Flags (CRC state lives in u_crc)
     // -------------------------------------------------------------------------
+    assign irq_set_pulse = (instr_execute_en && dec_irq_en && (dec_irq_mode == 3'b000) && dec_irq_id[2] && !dec_irq_id[3] && !dec_irq_id[4])
+                         ? (4'b0001 << dec_irq_id[1:0]) : 4'b0000;
+
     always @(posedge clk or negedge local_rst_n) begin
         if (!local_rst_n) begin
             irq_flags <= 8'd0;
             irq_wait_pending <= 1'b0;
             irq_wait_id <= 3'd0;
         end else begin
-            irq_flags <= irq_flags & ~irq_ext_clear;
+            irq_flags <= (irq_flags | {irq_ext_set, 4'b0000}) & ~irq_ext_clear;
             if (irq_wait_issue) begin
                 irq_flags[dec_irq_id[2:0]] <= 1'b1;
                 irq_wait_pending <= 1'b1;
                 irq_wait_id <= dec_irq_id[2:0];
-            end else if (irq_wait_instr && instr_execute_en) begin
+            end else if (trap_take || (irq_wait_instr && instr_execute_en)) begin
                 irq_wait_pending <= 1'b0;
             end
 
@@ -929,7 +967,7 @@ module sequencer_phase3_12 #(
         .rst_n            (local_rst_n),
         .tick             (tick),
         .instr_execute_en (instr_execute_en || phy_tx_write),
-        .sideset_tick_en  (running_tick_ready),
+        .sideset_tick_en  (running_tick_ready && !trap_pending),
 
         .open_drain_en    (reg_mode[4]),
 
@@ -951,12 +989,27 @@ module sequencer_phase3_12 #(
         .wait_pin_idx     (dec_wait_idx[1:0]),
         .wait_pin_met     (wait_pin_met),
 
+        .in_deglitch_mode (bus_filter_trap_cfg[1:0]),
+        .trap_en          (run_armed ? bus_filter_trap_cfg[3:2] : 2'b00),
+        .trap_pin_a       (bus_filter_trap_cfg[5:4]),
+        .trap_pin_b       (bus_filter_trap_cfg[7:6]),
+        .trap_pin_b_pol   (bus_filter_trap_cfg[8]),
+        .trap_ack         (trap_take),
+        .trap_pending     (trap_pending),
+        .trap_type        (trap_type),
+
         .in_pin_sync      (in_pin_sync),
         .pins_in_sync     (pins_in_sync),
 
+        // Idle-level preset: raise selected outputs on the edge that arms the
+        // engine, so enabling the drivers cannot emit a low pulse.
+        .preset_strobe    (seq_start && effective_en && !run_armed),
+        .preset_high      (frame_control[2] ? route_config[13:10] : {NUM_PINS{1'b0}}),
+
         .pad_in           (all_pads_in),
         .pad_out          (gpio_pads_out),
-        .pad_oe           (raw_pad_oe)
+        .pad_oe           (raw_pad_oe),
+        .pin_written      (gpio_pin_written)
     );
 
     // Map legacy single-pin outputs to Pin 0 (Data) and Pin 1 (Side-Set Clock)

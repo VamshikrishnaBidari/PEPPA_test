@@ -22,15 +22,26 @@ module osr_field_v5 (
         assign msb_mask[k] = bits_left <= 6'd32 && bits_left > (31-k);
     end endgenerate
     wire [31:0] lsb_field = osr_value & valid_mask & field_mask;
-    wire [31:0] msb_field = (osr_value & msb_mask) >> (bit_count >= 6'd32 ? 6'd0 : 6'd32-bit_count);
+    wire [4:0] msb_shift = 5'd0 - bit_count[4:0];
+    wire [31:0] msb_field = (bit_count == 6'd0) ? 32'd0
+                                                : ((osr_value & msb_mask) >> msb_shift);
     // Select AFTER the two independent direction-specific barrel paths.
     // This trades some combinational area for removal of the direction
     // select -> barrel -> direction select dependency.
     assign extracted_field = ({32{dir_lsb}} & lsb_field) |
                              ({32{dir_msb}} & msb_field);
-    assign rem_width = bits_left > bit_count ? bits_left - bit_count : 6'd0;
-    wire [31:0] rem_r = osr_value >> bit_count;
-    wire [31:0] rem_l = (osr_value << bit_count) >> (6'd32-rem_width);
-    assign rem_data = ({32{dir_lsb && rem_width != 0}} & rem_r) |
-                      ({32{dir_msb && rem_width != 0}} & rem_l);
+    wire has_rem = bits_left > bit_count;
+    assign rem_width = has_rem ? (bits_left - bit_count) : 6'd0;
+    wire [31:0] rem_r = osr_value >> bit_count[4:0];
+    // For all 0 <= bit_count < bits_left <= 32, masking top bit_count bits
+    // then right-shifting by (32 - bits_left) equals (osr_value << bit_count)
+    // >> (32 - rem_width) using one barrel shifter decoupled from bit_count.
+    wire [31:0] rem_l_mask;
+    generate for(k=0;k<32;k=k+1) begin : g_rem_l_mask
+        assign rem_l_mask[k] = {1'b0, bit_count[4:0]} < (6'd32 - k[5:0]);
+    end endgenerate
+    wire [4:0] rem_l_shift = 5'd0 - bits_left[4:0];
+    wire [31:0] rem_l = (osr_value & rem_l_mask) >> rem_l_shift;
+    assign rem_data = ({32{dir_lsb && has_rem && (bit_count < 6'd32)}} & rem_r) |
+                      ({32{dir_msb && has_rem && (bits_left <= 6'd32)}} & rem_l);
 endmodule

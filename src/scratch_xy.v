@@ -166,8 +166,17 @@ module scratch_xy (
         end else begin
             reg_x     <= next_x;
             reg_y     <= next_y;
-            x_is_zero <= (next_x == 32'd0);
-            y_is_zero <= (next_y == 32'd0);
+            if (instr_execute_en) begin
+                if (set_to_x)      x_is_zero <= (set_imm == 5'd0);
+                else if (mov_to_x) x_is_zero <= (mov_result == 32'd0);
+                else if (out_to_x) x_is_zero <= (osr_extracted_field == 32'd0);
+                else if (x_dec_en) x_is_zero <= (reg_x == 32'd1);
+
+                if (set_to_y)      y_is_zero <= (set_imm == 5'd0);
+                else if (mov_to_y) y_is_zero <= (mov_result == 32'd0);
+                else if (out_to_y) y_is_zero <= (osr_extracted_field == 32'd0);
+                else if (y_dec_en) y_is_zero <= (reg_y == 32'd1);
+            end
             x_neq_y   <= (next_x != next_y);
 
             if (instr_execute_en && set_to_mode) begin

@@ -56,7 +56,15 @@ module pc_control_v3 (
     // Stream holds explicitly rather than synthesizing a fake wrap range.
     input wire literal_header,
     input wire stream_hold,
+    // Registered dual-pin bus trap (zero comb path from external pads)
+    input wire trap_pending,
+    input wire trap_type,
+    input wire [4:0] trap_pc0,
+    input wire [4:0] trap_pc1,
+    output wire trap_take,
     // Decoded branch & repeat controls
+    input  wire        resync,            // RX edge: restart the delay count
+    input  wire [2:0]  resync_value,
     input  wire        jmp_en,
     input  wire [2:0]  jmp_cond,
     input  wire [4:0]  jmp_addr,
@@ -97,8 +105,9 @@ module pc_control_v3 (
     reg       rpt_active;
     reg [5:0] rpt_remaining;
 
+    assign trap_take        = running && tick && trap_pending;
     assign tick_ready       = running && tick && (delay_counter == 3'd0);
-    assign instr_execute_en = tick_ready && !instr_stall;
+    assign instr_execute_en = tick_ready && !instr_stall && !trap_pending;
 
     // True when the OSR is currently empty OR is shifting out its final bit right now
     wire osr_done_now = osr_empty || (osr_shift_en && (osr_bits_left == 6'd1));
@@ -145,6 +154,8 @@ module pc_control_v3 (
         next_pc = pc;
         if (seq_start && !running)
             next_pc = 5'd0;
+        else if (trap_take)
+            next_pc = trap_type ? trap_pc1 : trap_pc0;
         else if (instr_execute_en) begin
             if (literal_header)
                 next_pc = pc + 5'd1;
@@ -185,7 +196,13 @@ module pc_control_v3 (
                 rpt_active    <= 1'b0;
                 rpt_remaining <= 6'd0;
             end else if (running && tick) begin
-                if (delay_counter != 3'd0)
+                if (trap_take) begin
+                    delay_counter <= 3'd0;
+                    rpt_active    <= 1'b0;
+                    rpt_remaining <= 6'd0;
+                end else if (resync)
+                    delay_counter <= resync_value;
+                else if (delay_counter != 3'd0)
                     delay_counter <= delay_counter - 3'd1;
                 else if (!instr_stall) begin
                     delay_counter <= instr_delay;

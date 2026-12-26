@@ -71,14 +71,30 @@ module gpio_pad_mux_v4 #(
     input  wire [1:0]            wait_pin_idx,
     output reg                   wait_pin_met,
 
+    // Configurable digital input spike/deglitch filter (00=bypass, 01=2, 10=3, 11=4 samples)
+    input  wire [1:0]            in_deglitch_mode,
+    // Generic dual-pin edge-while-level trap (evaluated on every sysclk)
+    input  wire [1:0]            trap_en,          // [0]: pin_a fall, [1]: pin_a rise
+    input  wire [1:0]            trap_pin_a,
+    input  wire [1:0]            trap_pin_b,
+    input  wire                  trap_pin_b_pol,   // 1: require pin_b==1, 0: pin_b==0
+    input  wire                  trap_ack,
+    output reg                   trap_pending,
+    output reg                   trap_type,        // 0: ev0 (fall), 1: ev1 (rise)
+
     // Synchronized input outputs to Sequencer Datapath (IN, JMP PIN, MOV)
     output wire                  in_pin_sync,      // Synchronized bit from `in_pin_idx`
     output wire [NUM_PINS-1:0]   pins_in_sync,     // All synchronized input pins
 
+    // Output registers selected by preset_high are set when preset_strobe is high.
+    input  wire                  preset_strobe,
+    input  wire [NUM_PINS-1:0]   preset_high,
+
     // Physical Pad Interface (connects to ASIC I/O pad cells)
     input  wire [NUM_PINS-1:0]   pad_in,
     output wire [NUM_PINS-1:0]   pad_out,
-    output wire [NUM_PINS-1:0]   pad_oe
+    output wire [NUM_PINS-1:0]   pad_oe,
+    output wire [NUM_PINS-1:0]   pin_written
 );
 
     // -------------------------------------------------------------------------
@@ -86,6 +102,8 @@ module gpio_pad_mux_v4 #(
     // -------------------------------------------------------------------------
     reg [NUM_PINS-1:0] reg_out;
     reg [NUM_PINS-1:0] reg_oe;
+    reg [NUM_PINS-1:0] pin_written_q;
+    assign pin_written = pin_written_q;
     localparam AUX_PIN = (NUM_PINS >= 4) ? 3 : NUM_PINS-1;
     // Pad 3 supports ordinary routing as well as an optional independent
     // TMS function. Ordinary output and side-set ownership take precedence;
@@ -104,11 +122,17 @@ module gpio_pad_mux_v4 #(
             // TMS is high-impedance until its first retired SET, while
             // ordinary pad-3 output/side-set defaults match other pads.
             aux_claimed <= 1'b0;
+            pin_written_q <= {NUM_PINS{1'b0}};
         end else begin
+            // Listed first so any instruction write in the same cycle wins.
+            if (preset_strobe)
+                reg_out <= reg_out | preset_high;
+
             if (instr_execute_en) begin
                 // Primary pin write (SET PINS, OUT PINS, MOV PINS)
                 if (pin_write_en) begin
                     reg_out[out_pin_idx] <= pin_write_val;
+                    pin_written_q[out_pin_idx] <= 1'b1;
                 end
 
                 // Primary pin direction write (SET PINDIRS, OUT PINDIRS, MOV PINDIRS)
@@ -125,6 +149,7 @@ module gpio_pad_mux_v4 #(
                     aux_claimed <= 1'b0;
                 else if (aux_write_en) begin
                     reg_out[AUX_PIN] <= aux_write_val;
+                    pin_written_q[AUX_PIN] <= 1'b1;
                     aux_claimed <= 1'b1;
                 end
             end
@@ -132,6 +157,7 @@ module gpio_pad_mux_v4 #(
             // Side-set pin write takes effect on the instruction tick even if stalled
             if ((instr_execute_en || sideset_tick_en) && sideset_en) begin
                 reg_out[sideset_pin_idx] <= sideset_val;
+                pin_written_q[sideset_pin_idx] <= 1'b1;
             end
         end
     end
@@ -150,36 +176,82 @@ module gpio_pad_mux_v4 #(
         {{(NUM_PINS-1){1'b0}}, 1'b1} << AUX_PIN;
     wire [NUM_PINS-1:0] direction_oe = (JTAG_TMS_ENABLE != 0 && NUM_PINS >= 4 && !aux_normal_drive) ?
         ((reg_oe & ~aux_bit_mask) | (aux_bit_mask & {NUM_PINS{aux_route_ok && aux_claimed}})) : reg_oe;
-    assign pad_oe = open_drain_en ? (direction_oe & ~reg_out) : direction_oe;
+    // In open-drain mode keep pins Hi-Z until microcode explicitly writes
+    // them, preventing reset default reg_out=4'b0001 from pulling SCL low.
+    assign pad_oe = open_drain_en ? (direction_oe & ~reg_out & pin_written_q) : direction_oe;
 
     // -------------------------------------------------------------------------
     // 3. Two-Flip-Flop Input Synchronizer & Tick-Qualified Edge Detector
     // -------------------------------------------------------------------------
     reg [NUM_PINS-1:0] sync_ff1;
     reg [NUM_PINS-1:0] sync_ff2;
+    reg [NUM_PINS-1:0] filt_h1, filt_h2, filt_h3, filt_in;
+    reg [NUM_PINS-1:0] prev_eff_in;
     reg [NUM_PINS-1:0] prev_tick_in;
+    wire [NUM_PINS-1:0] eff_in = (in_deglitch_mode == 2'b00) ? sync_ff2 : filt_in;
 
+    // Dual-pin edge-while-level detector on filtered inputs (every sysclk)
+    wire trap_a_curr = eff_in[trap_pin_a];
+    wire trap_a_prev = prev_eff_in[trap_pin_a];
+    wire trap_b_ok   = (eff_in[trap_pin_b] == trap_pin_b_pol);
+    wire trap_ev0_hit = trap_en[0] && trap_a_prev && !trap_a_curr && trap_b_ok;
+    wire trap_ev1_hit = trap_en[1] && !trap_a_prev && trap_a_curr && trap_b_ok;
+
+    wire [NUM_PINS-1:0] f_all1 =
+        (in_deglitch_mode == 2'b01) ? (sync_ff2 & filt_h1) :
+        (in_deglitch_mode == 2'b10) ? (sync_ff2 & filt_h1 & filt_h2) :
+        (in_deglitch_mode == 2'b11) ? (sync_ff2 & filt_h1 & filt_h2 & filt_h3) :
+        sync_ff2;
+    wire [NUM_PINS-1:0] f_all0 =
+        (in_deglitch_mode == 2'b01) ? ~(sync_ff2 | filt_h1) :
+        (in_deglitch_mode == 2'b10) ? ~(sync_ff2 | filt_h1 | filt_h2) :
+        (in_deglitch_mode == 2'b11) ? ~(sync_ff2 | filt_h1 | filt_h2 | filt_h3) :
+        ~sync_ff2;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             sync_ff1     <= {NUM_PINS{1'b1}};
             sync_ff2     <= {NUM_PINS{1'b1}};
+            filt_h1      <= {NUM_PINS{1'b1}};
+            filt_h2      <= {NUM_PINS{1'b1}};
+            filt_h3      <= {NUM_PINS{1'b1}};
+            filt_in      <= {NUM_PINS{1'b1}};
+            prev_eff_in  <= {NUM_PINS{1'b1}};
             prev_tick_in <= {NUM_PINS{1'b1}};
+            trap_pending <= 1'b0;
+            trap_type    <= 1'b0;
         end else begin
             sync_ff1 <= pad_in;
             sync_ff2 <= sync_ff1;
+            filt_h1  <= sync_ff2;
+            filt_h2  <= filt_h1;
+            filt_h3  <= filt_h2;
+            filt_in <= (filt_in & ~f_all0) | f_all1;
+            prev_eff_in <= eff_in;
             if (tick) begin
-                prev_tick_in <= sync_ff2;
+                prev_tick_in <= eff_in;
+            end
+            if (trap_en == 2'b00) begin
+                trap_pending <= 1'b0;
+                trap_type    <= 1'b0;
+            end else if (trap_ev0_hit) begin
+                trap_pending <= 1'b1;
+                trap_type    <= 1'b0;
+            end else if (trap_ev1_hit) begin
+                trap_pending <= 1'b1;
+                trap_type    <= 1'b1;
+            end else if (trap_ack) begin
+                trap_pending <= 1'b0;
             end
         end
     end
 
-    assign pins_in_sync = sync_ff2;
-    assign in_pin_sync  = sync_ff2[in_pin_idx];
+    assign pins_in_sync = eff_in;
+    assign in_pin_sync  = eff_in[in_pin_idx];
 
     // -------------------------------------------------------------------------
     // 4. Per-Pin WAIT Condition Evaluator (Level & Edge)
     // -------------------------------------------------------------------------
-    wire sel_wait_curr = sync_ff2[wait_pin_idx];
+    wire sel_wait_curr = eff_in[wait_pin_idx];
     wire sel_wait_prev = prev_tick_in[wait_pin_idx];
 
     wire sel_fall_edge = (sel_wait_prev == 1'b1) && (sel_wait_curr == 1'b0);

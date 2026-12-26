@@ -12,13 +12,16 @@ module frame_config_v4 (
     output reg [15:0] length, crc_start, crc_end, stuff_end, encode_end,
     output wire [15:0] append_start,
     output reg [31:0] crc_poly, crc_xor, crc_residue, frame_seed,
-    output reg [14:0] phy_config,
+    output reg [15:0] phy_config,
     output reg [9:0] link_config,
     output wire osr_lsb, osr_msb, isr_lsb, isr_msb,
     output reg dir_msb,
     output reg [15:0] div_int, div_frac, gap_ticks,
     output reg [3:0] frame_control,
-    output reg [9:0] wrap_config, route_config
+    output reg [9:0] wrap_config,
+    output reg [13:0] route_config,  // [13:10]: pins preset high at engine start
+    output reg [8:0] bus_filter_trap_cfg,
+    output reg [9:0] bus_trap_pc
 );
     // Distinct one-hot encodings of {direction, auto mode}. These are
     // deliberately not identical flop copies (which opt_merge can collapse).
@@ -51,7 +54,8 @@ module frame_config_v4 (
             crc_poly <= 0; crc_xor <= 0; crc_residue <= 0;
             phy_config <= 0; link_config <= 0; div_int <= 1; div_frac <= 0;
             frame_seed <= 0; gap_ticks <= 0; frame_control <= 0;
-            wrap_config <= 10'h3e0; route_config <= 10'h010;
+            wrap_config <= 10'h3e0; route_config <= 14'h0010;
+            bus_filter_trap_cfg <= 9'd0; bus_trap_pc <= 10'd0;
         end else if (write_en) begin
             case (address)
                 0: length <= data;
@@ -66,7 +70,7 @@ module frame_config_v4 (
                 9: crc_xor[31:16] <= data;
                 10: crc_residue[15:0] <= data;
                 11: crc_residue[31:16] <= data;
-                12: phy_config <= data[14:0];
+                12: phy_config <= data;
                 13: link_config <= data[9:0];
                 14: div_int <= data;
                 15: div_frac <= data;
@@ -75,7 +79,9 @@ module frame_config_v4 (
                 18: frame_seed[15:0] <= data;
                 19: frame_seed[31:16] <= data;
                 20: wrap_config <= data[9:0];
-                21: route_config <= data[9:0];
+                21: route_config <= data[13:0];
+                22: bus_filter_trap_cfg <= data[8:0];
+                23: bus_trap_pc <= data[9:0];
                 default: begin end
             endcase
         end
@@ -94,7 +100,7 @@ module frame_config_v4 (
             9: read_data=crc_xor[31:16];
             10: read_data=crc_residue[15:0];
             11: read_data=crc_residue[31:16];
-            12: read_data={1'b0,phy_config};
+            12: read_data=phy_config;
             13: read_data={6'd0,link_config};
             14: read_data=div_int;
             15: read_data=div_frac;
@@ -103,7 +109,9 @@ module frame_config_v4 (
             18: read_data=frame_seed[15:0];
             19: read_data=frame_seed[31:16];
             20: read_data={6'd0,wrap_config};
-            21: read_data={6'd0,route_config};
+            21: read_data={2'd0,route_config};
+            22: read_data={7'd0,bus_filter_trap_cfg};
+            23: read_data={6'd0,bus_trap_pc};
             default: read_data=0;
         endcase
     end

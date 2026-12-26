@@ -34,6 +34,10 @@ module phy_accel (
     input wire manchester_invert,
     input wire reset_stuff, reset_encoding, // SET MODE transition strobes
     input wire error_clear,
+    input wire tick,            // every engine tick, including delay ticks
+    input wire resync_en,       // re-align RX sampling on line transitions
+    output wire resync,
+    output wire [2:0] resync_ticks,
     output wire commit_ready,
     output wire tx_write,
     output wire tx_level,
@@ -50,8 +54,43 @@ module phy_accel (
     wire active = tx_req || rx_req;
     wire manchester = (encoding == 2'b10);
     wire nrzi = (encoding == 2'b01);
-    wire symbol_step = active && attempt && (extra_delay == 0);
-    wire symbol_done = !manchester || half_pending;
+    // A transition marks a symbol edge: restart the wait so that the next sample
+    // lands near the middle of the symbol. Nothing is sampled on the edge tick.
+    reg rx_seen;
+    wire line_edge = tick && rx_pin != rx_seen;
+    assign resync = resync_en && line_edge && rx_req && nrzi && delay_ticks != 0;
+    assign resync_ticks = delay_ticks >> 1;
+
+    // Manchester RX with resync decodes from the mid-bit transition itself
+    // (four ticks per bit): the level after it is the bit. A small phase tracker
+    // (eighth-tick units, 32 = one bit) says where the next mid-bit transition
+    // is expected, so that sampling quantisation and edge jitter are averaged
+    // out. Edges far from it are bit-boundary edges and are ignored.
+    wire track = resync_en && rx_req && manchester;
+    reg [4:0] phase;            // offset from the expected mid-bit transition
+    reg [2:0] since_mid;        // ticks since the last decoded bit, saturating
+    reg locked;
+    wire [4:0] advanced = phase + 5'd8;
+    wire in_window = advanced <= 5'd8 || advanced >= 5'd24;   // within one tick
+    // Two mid-bit transitions are never closer than three ticks.
+    wire mid_edge = line_edge && (!locked || (in_window && since_mid >= 3'd3));
+    // Pull the estimate a quarter of the way toward this edge (rounded). Errors
+    // too small to move it are counted, so that a steady clock difference still
+    // gets corrected while random jitter averages out.
+    wire signed [5:0] error = $signed({advanced[4], advanced});
+    wire signed [5:0] quarter = (error + 6'sd2) >>> 2;
+    reg signed [5:0] residual;
+    wire small_err = (quarter == 6'sd0) && (error != 6'sd0);
+    wire push_up = small_err && !error[5] && residual == 6'sd23;
+    wire push_down = small_err && error[5] && residual == -6'sd23;
+    wire signed [5:0] adjust = push_up ? 6'sd1 : push_down ? -6'sd1 : quarter;
+    wire [4:0] corrected = advanced - adjust[4:0];
+    // No mid-bit transition for 1.5 bit times is a code violation. Keep taking
+    // bits so that the frame still ends, flagged, instead of hanging.
+    wire lost = locked && tick && since_mid >= 3'd6 && !mid_edge;
+    wire symbol_step = active && attempt && !resync &&
+                       (track ? (mid_edge || lost) : (extra_delay == 0));
+    wire symbol_done = track || !manchester || half_pending;
 
     // For Manchester, only the second half is a logical bit boundary.
     wire tx_logical = stuff_pending ? expected_stuff : tx_bit;
@@ -81,9 +120,26 @@ module phy_accel (
             tx_prev_level <= 1; rx_prev_level <= 1;
             half_pending <= 0; first_level <= 0;
             stuff_pending <= 0; expected_stuff <= 0; held_bit <= 0;
-            extra_delay <= 0; error_sticky <= 0;
+            extra_delay <= 0; error_sticky <= 0; rx_seen <= 1;
+            since_mid <= 0; locked <= 0; phase <= 0; residual <= 0;
         end else begin
             if (error_clear) error_sticky <= 0;
+            if (tick) rx_seen <= rx_pin;
+            if (tick) begin
+                phase <= advanced;
+                if (since_mid != 3'd7) since_mid <= since_mid + 3'd1;
+            end
+            if (track && symbol_step) begin
+                since_mid <= 3'd1; locked <= 1;
+                if (!locked) phase <= 5'd0;
+                else if (mid_edge) phase <= corrected;
+                if (!locked || quarter != 6'sd0 || push_up || push_down)
+                    residual <= 6'sd0;
+                else if (mid_edge && small_err)
+                    residual <= error[5] ? residual - 6'sd1 : residual + 6'sd1;
+                if (lost) error_sticky <= 1;
+            end
+            if (!rx_req) locked <= 0;
             // Firmware toggles modes only at instruction boundaries. Reset only
             // the affected histories; switching CRC alone must not break stuffing.
             if (reset_stuff) begin
@@ -97,6 +153,8 @@ module phy_accel (
             end
             if (tick_ready && extra_delay != 0)
                 extra_delay <= extra_delay - 3'd1;
+            if (resync)
+                extra_delay <= 3'd0;
 
             if (symbol_step) begin
                 if (!symbol_done) begin
@@ -107,7 +165,7 @@ module phy_accel (
                     half_pending <= 0;
                     if (tx_req) tx_prev_level <= tx_level;
                     if (rx_req) rx_prev_level <= rx_pin;
-                    if (rx_req && manchester && first_level == rx_pin)
+                    if (rx_req && manchester && !track && first_level == rx_pin)
                         error_sticky <= 1; // Invalid Manchester; deterministic second-half decode.
 
                     if (stuff_pending) begin
