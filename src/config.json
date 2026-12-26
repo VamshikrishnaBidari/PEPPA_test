@@ -33,10 +33,7 @@
       "+OpenROAD.IRDropReport": "Project.CheckFinalPDN",
       "-OpenROAD.RepairDesignPostGPL": "Project.BufferSRAMOutputs",
       "+OpenROAD.CTS": "Project.SplitClockBranches",
-      "+Project.SplitClockBranches": "Project.LegalizeClockBranches",
-      "+OpenROAD.RepairAntennas": "Project.SplitAntennaFanout",
-      "+Project.SplitAntennaFanout": "Project.PostAntennaRepair",
-      "+OpenROAD.ResizerTimingPostGRT": "Project.RecheckAntennas"
+      "+Project.SplitClockBranches": "Project.LegalizeClockBranches"
     }
   },
   "MACROS": {
@@ -104,7 +101,11 @@
   "GRT_RESIZER_RUN_GRT": true,
   "PL_RESIZER_ALLOW_SETUP_VIOS": false,
   "GRT_RESIZER_ALLOW_SETUP_VIOS": false,
-  "MAX_SLEW_VIOLATION_CORNERS": ["*"],
-  "MAX_CAP_VIOLATION_CORNERS": ["*"],
+  "MAX_SLEW_VIOLATION_CORNERS": [
+    "*"
+  ],
+  "MAX_CAP_VIOLATION_CORNERS": [
+    "*"
+  ],
   "DRT_ANTENNA_REPAIR_ITERS": 5
 }
