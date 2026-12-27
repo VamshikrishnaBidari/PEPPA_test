@@ -70,17 +70,18 @@ module clk_divider #(
 
     // Generate a tick whenever the accumulator reaches/exceeds
     // the programmed divisor.
-    wire fire = (acc_sum >= divisor);
+    wire [ACC_W:0] diff = {1'b0,acc_sum} - {1'b0,divisor};
+    wire fire = !diff[ACC_W];
 
     // Preserve the remainder after the divisor is crossed.
-    wire [ACC_W-1:0] acc_sub = acc_sum - divisor;
+    wire [ACC_W-1:0] acc_sub = diff[ACC_W-1:0];
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             acc  <= {ACC_W{1'b0}};
             tick <= 1'b0;
         end
-        else if (!en || divisor < step) begin
+        else if (!en || div_int == 16'd0) begin
             acc  <= {ACC_W{1'b0}};
             tick <= 1'b0;
         end

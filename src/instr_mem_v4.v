@@ -23,7 +23,9 @@ module instr_mem_v4 #(
     input wire [15:0] load_data,
     output wire [15:0] readback
 );
+    /* verilator lint_off MULTIDRIVEN */
     reg [15:0] mem [0:(1<<ADDR_WIDTH)-1];
+    /* verilator lint_on MULTIDRIVEN */
     initial if (INIT_FILE != "") $readmemh(INIT_FILE, mem);
 
     wire [ADDR_WIDTH-1:0] read_address =
@@ -35,18 +37,34 @@ module instr_mem_v4 #(
     // port is intentionally unavailable while armed or running.
     assign readback = host_access ? read_data : 16'd0;
 
-    always @(posedge clk) begin
-        if (host_access && load_en)
-            mem[load_addr] <= load_data;
-    end
+    genvar w;
+    generate
+        for (w = 0; w < (1 << ADDR_WIDTH); w = w + 1) begin : g_imem_cg
+            wire gclk_w;
+            cg_cell u_cg_w (
+                .clk  (clk),
+                .en   (host_access && load_en && (load_addr == w[ADDR_WIDTH-1:0])),
+                .gclk (gclk_w)
+            );
+            always @(posedge gclk_w) begin
+                mem[w] <= load_data;
+            end
+        end
+    endgenerate
 
-    always @(posedge clk or negedge rst_n) begin
+    wire gclk_fetch;
+    cg_cell u_cg_fetch (
+        .clk  (clk),
+        .en   (fetch_en && !host_access),
+        .gclk (gclk_fetch)
+    );
+    always @(posedge gclk_fetch or negedge rst_n) begin
         if (!rst_n) begin
             // Reserved SET no-op; fetching PC 0 on start replaces this word
             // before an instruction can be executed.
             instr_out <= 16'h07c0;
             addr_fault <= 1'b0;
-        end else if (fetch_en && !host_access) begin
+        end else begin
             if (addr_in_range && !addr_fault)
                 instr_out <= read_data;
             else begin

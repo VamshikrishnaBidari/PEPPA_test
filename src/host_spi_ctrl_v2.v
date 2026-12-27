@@ -69,14 +69,45 @@ module host_spi_ctrl_v2 (
     wire wrong_fifo = shifted[15] ? shifted[14:8]!=7'h40 : shifted[14:8]!=7'h44;
     wire wraps = (|shifted[15:7]) || (shifted[6:0] > ~bus_addr);
     wire first_bit_late = (state == DATA) && is_read && fall && waiting && !bus_rvalid;
+    wire active_spi = (state != IDLE) && !cs_sync[1] && !(bus_err || first_bit_late);
+    wire wrem_en = active_spi && (
+        (state == HEADER && rise && bit_idx == 31 && !(bad_header || (mode==2'b10 && wraps))) ||
+        (state == DATA   && rise && word_last && words_rem != 0));
+    wire wdata_en = active_spi && (
+        (waiting && bus_rvalid) ||
+        (state == HEADER && rise) ||
+        (state == DATA && ((fall && is_read) || (rise && !is_read))));
+    wire g_wrem, g_wdata;
+    cg_cell u_cg_wrem  (.clk(clk), .en(wrem_en),  .gclk(g_wrem));
+    cg_cell u_cg_wdata (.clk(clk), .en(wdata_en), .gclk(g_wdata));
+    always @(posedge g_wrem or negedge rst_n) begin
+        if (!rst_n) words_rem <= 16'd0;
+        else if (state == HEADER) words_rem <= (mode==0) ? 16'd0 : shifted;
+        else words_rem <= words_rem - 1'b1;
+    end
+    always @(posedge g_wdata or negedge rst_n) begin
+        if (!rst_n) bus_wdata <= 16'd0;
+        else if (waiting && bus_rvalid) begin
+            if (state == DATA && fall && is_read && quad) bus_wdata <= {bus_rdata[11:0],4'd0};
+            else if (state == DATA && fall && is_read)    bus_wdata <= {bus_rdata[14:0],1'b0};
+            else                                          bus_wdata <= bus_rdata;
+        end else if (state == HEADER) begin
+            bus_wdata <= shifted;
+        end else if (state == DATA && fall && is_read && quad) begin
+            bus_wdata <= {bus_wdata[11:0],4'd0};
+        end else if (state == DATA && fall && is_read) begin
+            bus_wdata <= {bus_wdata[14:0],1'b0};
+        end else begin
+            bus_wdata <= data_in;
+        end
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state <= IDLE;
             bit_idx <= 0;
-            words_rem <= 0;
             bus_addr <= 0;
             bus_eng <= 0;
-            bus_wdata <= 0;
             bus_rd_en <= 0;
             bus_wr_en <= 0;
             bus_rd_done <= 0;
@@ -134,11 +165,9 @@ module host_spi_ctrl_v2 (
             end else begin
                 if (waiting && bus_rvalid) begin
                     waiting <= 0;
-                    bus_wdata <= bus_rdata;
                 end
                 case (state)
                     HEADER: if (rise) begin
-                        bus_wdata <= shifted;
                         bit_idx <= bit_idx + 1'b1;
                         if (bit_idx == 15) begin
                             is_read <= shifted[15];
@@ -155,7 +184,7 @@ module host_spi_ctrl_v2 (
                                 spi_err <= 1;
                                 spi_err_code <= 3'd2;
                             end else begin
-                                words_rem <= (mode==0) ? 16'd0 : shifted;
+
                                 state <= is_read ? DUMMY : DATA;
                                 bus_rd_en <= is_read;
                                 waiting <= is_read;
@@ -181,30 +210,25 @@ module host_spi_ctrl_v2 (
                             spi_io_oe <= 1;
                             if (waiting && bus_rvalid) begin
                                 spi_io_out <= bus_rdata[15:12];
-                                bus_wdata <= {bus_rdata[11:0],4'd0};
                             end else begin
                                 spi_io_out <= bus_wdata[15:12];
-                                bus_wdata <= {bus_wdata[11:0],4'd0};
                             end
                         end else if (fall && is_read) begin
                             spi_miso_oe <= 1;
                             if (waiting && bus_rvalid) begin
                                 spi_miso <= bus_rdata[15];
-                                bus_wdata <= {bus_rdata[14:0],1'b0};
                             end else begin
                                 spi_miso <= bus_wdata[15];
-                                bus_wdata <= {bus_wdata[14:0],1'b0};
                             end
                         end
                         if (rise) begin
-                            if (!is_read) bus_wdata <= data_in;
                             if (word_last) begin
                                 bus_wr_en <= !is_read;
                                 bus_rd_done <= is_read;
                                 bit_idx <= 0;
                                 if (words_rem==0) state <= DONE;
                                 else begin
-                                    words_rem <= words_rem - 1'b1;
+
                                     advance <= 1;
                                 end
                             end else bit_idx <= bit_idx + 1'b1;

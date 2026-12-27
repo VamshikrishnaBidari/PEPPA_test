@@ -56,9 +56,11 @@ module la_top #(
 
     wire        armed, triggered, done;
     reg [31:0] vec_q;
-    always @(posedge clk or negedge rst_n) begin
+    wire gclk_vec;
+    cg_cell u_cg_vec (.clk(clk), .en(arm || armed), .gclk(gclk_vec));
+    always @(posedge gclk_vec or negedge rst_n) begin
         if (!rst_n) vec_q <= 32'd0;
-        else if (arm || armed) vec_q <= use_aux ? aux_in : vec_n;
+        else vec_q <= use_aux ? aux_in : vec_n;
     end
 
     wire hit, sample_tick;

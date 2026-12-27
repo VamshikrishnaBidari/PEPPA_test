@@ -62,12 +62,14 @@ module frame_stream_v5 (
     assign append_bit = (dir_lsb && crc_final[offset]) ||
                         (dir_msb && crc_final[msb_offset]);
 
-    always @(posedge clk or negedge rst_n) begin
+    wire gclk_idx;
+    cg_cell u_cg_idx (.clk(clk), .en(!active || commit), .gclk(gclk_idx));
+    always @(posedge gclk_idx or negedge rst_n) begin
         if (!rst_n)
             index <= 16'd0;
         else if (!active)
             index <= 16'd0;
-        else if (commit)
+        else
             index <= hold_pc ? index + 16'd1 : 16'd0;
     end
 endmodule

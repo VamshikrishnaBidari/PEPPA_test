@@ -36,12 +36,7 @@ module osr_v6 #(
     // dependency of (1 << width)-1. Since the mask is monotonic, bit i is
     // valid iff the valid width exceeds i. It needs no variable subtractor.
     wire [WIDTH-1:0] load_mask;
-    genvar i;
-    generate
-        for (i = 0; i < WIDTH; i = i + 1) begin : g_load_mask
-            assign load_mask[i] = valid_load_width > i;
-        end
-    endgenerate
+    assign load_mask = ~({WIDTH{1'b1}} << valid_load_width);
 
     wire [WIDTH-1:0] load_lsb = load_data & load_mask;
     // For MSB-first, the left shift itself discards invalid high bits.
@@ -66,14 +61,17 @@ module osr_v6 #(
     assign shift_empty = bits_left == 0;
     assign osr_value = osr_reg;
 
+    wire gclk_osr;
+    cg_cell u_cg_osr (.clk(clk), .en(frame_clear || do_load || do_shift), .gclk(gclk_osr));
+    always @(posedge gclk_osr or negedge rst_n) begin
+        if (!rst_n) osr_reg <= {WIDTH{1'b0}};
+        else        osr_reg <= next_word;
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            osr_reg <= {WIDTH{1'b0}};
             bits_left <= 6'd0;
         end else begin
-            // All data terms are zero on frame_clear. No alignment work is
-            // on the clear path; hold is retained when no operation is selected.
-            if (frame_clear || do_load || do_shift) osr_reg <= next_word;
             if (frame_clear) bits_left <= 6'd0;
             else if (do_load) bits_left <= valid_load_width;
             else if (do_shift) bits_left <= bits_left - 6'd1;

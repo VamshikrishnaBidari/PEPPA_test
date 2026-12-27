@@ -90,37 +90,82 @@ module frame_lifecycle_v5 (
     // Allow initial TX priming to wait for data; never pause a launched frame.
     assign abort_now = active && (!enabled ||
                        (wire_started && tx_starve) || (!wait_rx && rx_overflow));
-    always @(posedge clk or negedge rst_n) begin
+    // Clock-gated snapshot/result/counter groups (exact priority preserved).
+    wire snap_en   = prepare; // note: prepare already implies eligible && !prep_valid
+    wire txunl_en  = snap_en || (active && load_word);
+    wire gap_en    = (tick && gap_left!=0) || (active && !abort_now && logical_commit && last_bit);
+    wire rbits_en  = take || (active && (abort_now || (logical_commit && last_bit)));
+    wire rcrc_en   = pending_result || take;
+    wire gclk_snap, gclk_txunl, gclk_gap, gclk_rbits, gclk_rcrc;
+    cg_cell u_cg_snap  (.clk(clk), .en(snap_en),  .gclk(gclk_snap));
+    cg_cell u_cg_txunl (.clk(clk), .en(txunl_en), .gclk(gclk_txunl));
+    cg_cell u_cg_gap   (.clk(clk), .en(gap_en),   .gclk(gclk_gap));
+    cg_cell u_cg_rbits (.clk(clk), .en(rbits_en), .gclk(gclk_rbits));
+    cg_cell u_cg_rcrc  (.clk(clk), .en(rcrc_en),  .gclk(gclk_rcrc));
+
+    always @(posedge gclk_snap or negedge rst_n) begin
         if (!rst_n) begin
             length<=0; crc_start<=0; crc_end<=0; stuff_end<=0; encode_end<=0; append_start<=0;
-            active<=0; tx_unloaded<=0; pending_result<=0; wire_started<=0;
+        end else begin
+            length<=desc_length; crc_start<=desc_crc_start;
+            crc_end<=end_crc; stuff_end<=end_stuff; encode_end<=end_encode;
+            append_start<=start_append;
+        end
+    end
+    always @(posedge gclk_txunl or negedge rst_n) begin
+        if (!rst_n) tx_unloaded <= 16'd0;
+        else begin
+            if (snap_en)
+                tx_unloaded <= tx ? (append_tx ? desc_length-{10'd0,width} : desc_length) : 16'd0;
+            if (active && load_word)
+                tx_unloaded <= tx_unloaded - {10'd0,load_bits};
+        end
+    end
+    always @(posedge gclk_gap or negedge rst_n) begin
+        if (!rst_n) gap_left <= 16'd0;
+        else begin
+            if (tick && gap_left!=0) gap_left <= gap_left - 1'b1;
+            if (active && !abort_now && logical_commit && last_bit) gap_left <= gap_ticks;
+        end
+    end
+    always @(posedge gclk_rbits or negedge rst_n) begin
+        if (!rst_n) result_bits <= 16'd0;
+        else begin
+            if (take) result_bits <= 16'd0;
+            if (active) begin
+                if (abort_now) result_bits <= stream_index;
+                else if (logical_commit && last_bit) result_bits <= length;
+            end
+        end
+    end
+    always @(posedge gclk_rcrc or negedge rst_n) begin
+        if (!rst_n) result_crc <= 32'd0;
+        else begin
+            if (pending_result) result_crc <= crc_value;
+            if (take) result_crc <= 32'd0;
+        end
+    end
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            active<=0; pending_result<=0; wire_started<=0;
             prep_valid<=0; prep_invalid<=0; prep_fixed<=0;
-            rx_released<=0; frame_tx<=0; frame_crc<=0; gap_left<=0;
-            fault<=0; result_valid<=0; result_status<=0; result_bits<=0; result_crc<=0;
+            rx_released<=0; frame_tx<=0; frame_crc<=0;
+            fault<=0; result_valid<=0; result_status<=0;
             frame_crc_window<=0; frame_stuff_window<=0; frame_encode_window<=0;
             frame_append<=0; frame_last<=0; append_enabled<=0; append_last_low<=0;
         end else begin
-            if (tick && gap_left!=0) gap_left<=gap_left-1'b1;
             if (result_valid && result_ready) result_valid<=0;
-            // Capture one clock AFTER final commit so CRC and PHY flags include
-            // the last logical bit / last overhead symbol.
             if (pending_result) begin
-                pending_result<=0; result_valid<=1; result_crc<=crc_value;
+                pending_result<=0; result_valid<=1;
                 result_status[4]<=!frame_tx && frame_crc && !crc_match;
                 result_status[5]<=phy_error;
             end
-            // Reuse the active context flops as the prepared context. They
-            // have no execution effect while active==0. Capture the entire
-            // normalized descriptor and all launch-dependent validation at
-            // the same edge; no live descriptor path enters accept.
             if (!eligible || (prep_valid && !prep_fixed && !desc_valid))
                 prep_valid<=0;
             else if (prepare) begin
                 prep_valid<=1; prep_invalid<=invalid; prep_fixed<=fixed_frame;
-                length<=desc_length; crc_start<=desc_crc_start;
-                crc_end<=end_crc; stuff_end<=end_stuff; encode_end<=end_encode;
-                append_start<=start_append; frame_tx<=tx; frame_crc<=crc_on;
-                tx_unloaded<=tx ? (append_tx ? desc_length-{10'd0,width} : desc_length) : 16'd0;
+                frame_tx<=tx; frame_crc<=crc_on;
                 frame_crc_window <= desc_crc_start==0 && end_crc!=0;
                 frame_stuff_window <= end_stuff!=0;
                 frame_encode_window <= end_encode!=0;
@@ -129,14 +174,10 @@ module frame_lifecycle_v5 (
                 frame_append <= append_tx && start_append==0;
                 frame_last <= desc_length==16'd1;
             end
-            // Launch on the actual handshake, not the preparation edge.
-            // accept is combinational from registered context; the datapath
-            // initializes on this SAME edge as active is set. No extra
-            // initialization-strobe cycle and no active-stream bubble.
             if (take) begin
                 prep_valid<=0;
                 wire_started<=0; rx_released<=0;
-                result_status<=0; result_bits<=0; result_crc<=0;
+                result_status<=0;
                 if (prep_invalid) begin
                     result_status<=6'b000001; result_valid<=1;
                 end else begin
@@ -144,10 +185,6 @@ module frame_lifecycle_v5 (
                 end
             end
             if (active) begin
-                // Half-open intervals [start,end): when advancing into a
-                // boundary, equality is sufficient because valid descriptors
-                // are monotonic and stream_index advances exactly one bit.
-                // Testing the end first also handles empty CRC intervals.
                 if (abort_now || (logical_commit && last_bit)) begin
                     frame_crc_window<=0; frame_stuff_window<=0; frame_encode_window<=0;
                     frame_append<=0; frame_last<=0;
@@ -165,20 +202,13 @@ module frame_lifecycle_v5 (
                 end
                 if (rx_start_ready && rx_start) rx_released<=1;
                 if (symbol_attempt) wire_started<=1;
-                if (load_word) tx_unloaded<=tx_unloaded-{10'd0,load_bits};
                 if (abort_now) begin
                     active<=0; fault<=1; pending_result<=1;
-                    result_bits<=stream_index;
                     result_status[1]<=wire_started && tx_starve;
                     result_status[2]<=!wait_rx && rx_overflow;
                     result_status[3]<=!enabled;
                 end else if (logical_commit && last_bit) begin
-                    // The stream's proven terminal condition is index==length-1.
-                    // Latch length directly, avoiding a second 16-bit increment.
-                    active<=0; pending_result<=1; result_bits<=length;
-                    // Countdown starts on last symbol edge; gap_ticks
-                    // counts full idle ticks AFTER the last symbol period.
-                    gap_left<=gap_ticks;
+                    active<=0; pending_result<=1;
                 end
             end
         end
