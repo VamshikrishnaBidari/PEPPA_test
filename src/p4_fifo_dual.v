@@ -150,7 +150,9 @@ module p4_fifo_dual #(parameter USE_SRAM=1) (
 
         reg [31:0] tfirst0, tsecond0, tfirst1, tsecond1;
         reg [1:0]  tfilled0, tfilled1;
+        /* verilator lint_off MULTIDRIVEN */
         reg [38:0] rfirst0, rsecond0, rfirst1, rsecond1;
+        /* verilator lint_on MULTIDRIVEN */
         reg [1:0]  rfilled0, rfilled1;
 
         // 1-cycle registered read-return router
@@ -299,36 +301,43 @@ module p4_fifo_dual #(parameter USE_SRAM=1) (
             end
         end
 
-        // Data storage (never reset; validity tokens reset)
-        always @(posedge clk) begin
-            if (tput0) t_stage0 <= tx_wdata0;
-            if (rput0) r_stage0 <= rx_wdata0;
-            if (tget0 && tfilled0 == 2) tfirst0 <= tsecond0;
-            if (t_ret0 && !flush_tx0) begin
-                if (tfilled0 == 0 || tget0) tfirst0 <= mem_rdata;
-                else tsecond0 <= mem_rdata;
-            end
-            if (r_data_ret0 && !flush_rx0) rsecond0[31:0] <= mem_rdata;
-            if (rget0 && rfilled0 == 2) rfirst0 <= rsecond0;
-            if (r_meta_ret0 && !flush_rx0) begin
-                if (rfilled0 == 0 || rget0) rfirst0 <= {mem_rdata[6:0], rsecond0[31:0]};
-                else rsecond0[38:32] <= mem_rdata[6:0];
-            end
+        // Data storage (never reset; validity tokens reset), clock-gated per buffer
+        wire gc_ts0, gc_rs0, gc_tf0, gc_t20, gc_rf0, gc_rd0, gc_rm0;
+        wire gc_ts1, gc_rs1, gc_tf1, gc_t21, gc_rf1, gc_rd1, gc_rm1;
+        wire tf0_from_ret = t_ret0 && !flush_tx0 && (tfilled0 == 0 || tget0);
+        wire tf1_from_ret = t_ret1 && !flush_tx1 && (tfilled1 == 0 || tget1);
+        wire rf0_from_ret = r_meta_ret0 && !flush_rx0 && (rfilled0 == 0 || rget0);
+        wire rf1_from_ret = r_meta_ret1 && !flush_rx1 && (rfilled1 == 0 || rget1);
+        cg_cell u_cg_ts0 (.clk(clk), .en(tput0),                                  .gclk(gc_ts0));
+        cg_cell u_cg_rs0 (.clk(clk), .en(rput0),                                  .gclk(gc_rs0));
+        cg_cell u_cg_tf0 (.clk(clk), .en((tget0 && tfilled0 == 2) || tf0_from_ret), .gclk(gc_tf0));
+        cg_cell u_cg_t20 (.clk(clk), .en(t_ret0 && !flush_tx0 && !tf0_from_ret),  .gclk(gc_t20));
+        cg_cell u_cg_rf0 (.clk(clk), .en((rget0 && rfilled0 == 2) || rf0_from_ret), .gclk(gc_rf0));
+        cg_cell u_cg_rd0 (.clk(clk), .en(r_data_ret0 && !flush_rx0),              .gclk(gc_rd0));
+        cg_cell u_cg_rm0 (.clk(clk), .en(r_meta_ret0 && !flush_rx0 && !rf0_from_ret), .gclk(gc_rm0));
+        cg_cell u_cg_ts1 (.clk(clk), .en(tput1),                                  .gclk(gc_ts1));
+        cg_cell u_cg_rs1 (.clk(clk), .en(rput1),                                  .gclk(gc_rs1));
+        cg_cell u_cg_tf1 (.clk(clk), .en((tget1 && tfilled1 == 2) || tf1_from_ret), .gclk(gc_tf1));
+        cg_cell u_cg_t21 (.clk(clk), .en(t_ret1 && !flush_tx1 && !tf1_from_ret),  .gclk(gc_t21));
+        cg_cell u_cg_rf1 (.clk(clk), .en((rget1 && rfilled1 == 2) || rf1_from_ret), .gclk(gc_rf1));
+        cg_cell u_cg_rd1 (.clk(clk), .en(r_data_ret1 && !flush_rx1),              .gclk(gc_rd1));
+        cg_cell u_cg_rm1 (.clk(clk), .en(r_meta_ret1 && !flush_rx1 && !rf1_from_ret), .gclk(gc_rm1));
 
-            if (tput1) t_stage1 <= tx_wdata1;
-            if (rput1) r_stage1 <= rx_wdata1;
-            if (tget1 && tfilled1 == 2) tfirst1 <= tsecond1;
-            if (t_ret1 && !flush_tx1) begin
-                if (tfilled1 == 0 || tget1) tfirst1 <= mem_rdata;
-                else tsecond1 <= mem_rdata;
-            end
-            if (r_data_ret1 && !flush_rx1) rsecond1[31:0] <= mem_rdata;
-            if (rget1 && rfilled1 == 2) rfirst1 <= rsecond1;
-            if (r_meta_ret1 && !flush_rx1) begin
-                if (rfilled1 == 0 || rget1) rfirst1 <= {mem_rdata[6:0], rsecond1[31:0]};
-                else rsecond1[38:32] <= mem_rdata[6:0];
-            end
-        end
+        always @(posedge gc_ts0) t_stage0 <= tx_wdata0;
+        always @(posedge gc_rs0) r_stage0 <= rx_wdata0;
+        always @(posedge gc_tf0) tfirst0  <= tf0_from_ret ? mem_rdata : tsecond0;
+        always @(posedge gc_t20) tsecond0 <= mem_rdata;
+        always @(posedge gc_rd0) rsecond0[31:0]  <= mem_rdata;
+        always @(posedge gc_rm0) rsecond0[38:32] <= mem_rdata[6:0];
+        always @(posedge gc_rf0) rfirst0  <= rf0_from_ret ? {mem_rdata[6:0], rsecond0[31:0]} : rsecond0;
+
+        always @(posedge gc_ts1) t_stage1 <= tx_wdata1;
+        always @(posedge gc_rs1) r_stage1 <= rx_wdata1;
+        always @(posedge gc_tf1) tfirst1  <= tf1_from_ret ? mem_rdata : tsecond1;
+        always @(posedge gc_t21) tsecond1 <= mem_rdata;
+        always @(posedge gc_rd1) rsecond1[31:0]  <= mem_rdata;
+        always @(posedge gc_rm1) rsecond1[38:32] <= mem_rdata[6:0];
+        always @(posedge gc_rf1) rfirst1  <= rf1_from_ret ? {mem_rdata[6:0], rsecond1[31:0]} : rsecond1;
 
         // Engine 0 TX/RX SRAM control
         always @(posedge clk or negedge rst_n) begin

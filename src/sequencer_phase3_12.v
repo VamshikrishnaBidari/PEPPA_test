@@ -131,7 +131,9 @@ module sequencer_phase3_12 #(
     wire [4:0] config_address;
     wire [15:0] stream_length, stream_crc_start, stream_crc_end, stream_stuff_end;
     wire [15:0] stream_encode_end, stream_append_start;
+    /* verilator lint_off MULTIDRIVEN */
     wire [31:0] crc_poly, stream_crc_xor, crc_residue;
+    /* verilator lint_on MULTIDRIVEN */
     wire [15:0] phy_config;
     wire phy_resync;
     wire [2:0] phy_resync_ticks;
@@ -140,7 +142,9 @@ module sequencer_phase3_12 #(
     wire [15:0] cfg_length, cfg_crc_start, cfg_crc_end, cfg_stuff_end, cfg_encode_end, cfg_append_start;
     wire [15:0] frame_length, frame_crc_start, frame_crc_end, frame_stuff_end, frame_encode_end, frame_append_start;
     wire [15:0] frame_gap, frame_tx_unloaded;
+    /* verilator lint_off MULTIDRIVEN */
     wire [31:0] frame_seed;
+    /* verilator lint_on MULTIDRIVEN */
     wire [3:0] frame_control;
     wire [9:0] wrap_config;
     wire [13:0] route_config;

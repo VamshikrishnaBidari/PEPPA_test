@@ -72,7 +72,9 @@ module tt_um_protocol_emulator (
     // -------------------------------------------------------------------------
     reg host_en0, atomic_rx0, host_en1, atomic_rx1;
     reg [3:0] bmask0, odmask0, bmask1, odmask1;
+    /* verilator lint_off MULTIDRIVEN */
     reg [15:0] desc0 [0:5], desc1 [0:5];
+    /* verilator lint_on MULTIDRIVEN */
     reg desc_valid0, desc_valid1;
     reg [15:0] tx_lo0, tx_hi0, tx_lo1, tx_hi1;
     reg tx_lo_v0, tx_hi_v0, tx_lo_v1, tx_hi_v1;
@@ -509,21 +511,19 @@ module tt_um_protocol_emulator (
         (irq_wr_pending && bus_eng && irq_la_csr_err) ? 3'd2 :
         (partial1 && !frame_bus_fail1) ? 3'd3 : 3'd0;
 
-    integer i;
     always @(posedge clk or negedge reset_n) begin
         if (!reset_n) begin
             sync_irq_en <= 0; la_eng_sel <= 0;
             host_en0 <= 0; atomic_rx0 <= 0; bmask0 <= 0; odmask0 <= 0; desc_valid0 <= 0;
             host_en1 <= 0; atomic_rx1 <= 0; bmask1 <= 0; odmask1 <= 0; desc_valid1 <= 0;
-            for (i=0; i<6; i=i+1) begin desc0[i] <= 0; desc1[i] <= 0; end
-            tx_lo0 <= 0; tx_hi0 <= 0; tx_lo_v0 <= 0; tx_hi_v0 <= 0;
-            tx_lo1 <= 0; tx_hi1 <= 0; tx_lo_v1 <= 0; tx_hi_v1 <= 0;
+            tx_lo_v0 <= 0; tx_hi_v0 <= 0;
+            tx_lo_v1 <= 0; tx_hi_v1 <= 0;
             fixed_tx_half0 <= 0; fixed_rx_part0 <= 0; frame_bus_fail0 <= 0;
             fixed_tx_half1 <= 0; fixed_rx_part1 <= 0; frame_bus_fail1 <= 0;
             last_err0 <= 0; ev_valid0 <= 0; ev_code0 <= 0;
             last_err1 <= 0; ev_valid1 <= 0; ev_code1 <= 0;
-            rdata <= 0; rvalid <= 0; bus_err <= 0; rx_rd_wait <= 0;
-            rd_stage_val <= 0; rd_stage_valid <= 0;
+            rvalid <= 0; bus_err <= 0; rx_rd_wait <= 0;
+            rd_stage_valid <= 0;
             irq_rd_p1 <= 0; irq_rd_p2 <= 0; irq_wr_pending <= 0;
         end else begin
             // Stage 1 -> Stage 2 readback pipeline
@@ -537,14 +537,11 @@ module tt_um_protocol_emulator (
             rx_rd_wait <= rd_go && rx_hold && !cur_flush_r;
 
             if (rd_go && !irq_la_sel && rd_err_mux == 0 && !rx_hold && !(rx_rd_wait && cur_flush_r)) begin
-                rd_stage_val   <= global_sel ? rv_g : (bus_eng ? rv1 : rv0);
                 rd_stage_valid <= 1'b1;
             end
             if (rd_stage_valid && !frame_end && !spi_err) begin
-                rdata  <= rd_stage_val;
                 rvalid <= 1'b1;
             end else if (irq_rd_p2 && !frame_end && !spi_err) begin
-                rdata  <= irq_la_rdata;
                 rvalid <= 1'b1;
             end
 
@@ -572,15 +569,9 @@ module tt_um_protocol_emulator (
                     7'h4a: begin bmask0 <= wd[3:0]; odmask0 <= wd[7:4]; end
                     7'h44: if (fixed_burst) begin
                         fixed_tx_half0 <= !fixed_tx_half0;
-                        if (!fixed_tx_half0) tx_lo0 <= wd;
                         tx_lo_v0 <= 0; tx_hi_v0 <= 0;
-                    end else begin tx_lo0 <= wd; tx_lo_v0 <= 1; end
-                    7'h45: begin tx_hi0 <= wd; tx_hi_v0 <= 1; end
-                    default: begin end
-                endcase
-                if (desc_sel) case (addr)
-                    7'h66: desc0[0]<=wd; 7'h67: desc0[1]<=wd; 7'h68: desc0[2]<=wd;
-                    7'h69: desc0[3]<=wd; 7'h6a: desc0[4]<=wd; 7'h6b: desc0[5]<=wd;
+                    end else begin tx_lo_v0 <= 1; end
+                    7'h45: begin tx_hi_v0 <= 1; end
                     default: begin end
                 endcase
             end
@@ -601,15 +592,9 @@ module tt_um_protocol_emulator (
                     7'h4a: begin bmask1 <= wd[3:0]; odmask1 <= wd[7:4]; end
                     7'h44: if (fixed_burst) begin
                         fixed_tx_half1 <= !fixed_tx_half1;
-                        if (!fixed_tx_half1) tx_lo1 <= wd;
                         tx_lo_v1 <= 0; tx_hi_v1 <= 0;
-                    end else begin tx_lo1 <= wd; tx_lo_v1 <= 1; end
-                    7'h45: begin tx_hi1 <= wd; tx_hi_v1 <= 1; end
-                    default: begin end
-                endcase
-                if (desc_sel) case (addr)
-                    7'h66: desc1[0]<=wd; 7'h67: desc1[1]<=wd; 7'h68: desc1[2]<=wd;
-                    7'h69: desc1[3]<=wd; 7'h6a: desc1[4]<=wd; 7'h6b: desc1[5]<=wd;
+                    end else begin tx_lo_v1 <= 1; end
+                    7'h45: begin tx_hi_v1 <= 1; end
                     default: begin end
                 endcase
             end
@@ -628,6 +613,34 @@ module tt_um_protocol_emulator (
             end
         end
     end
+
+    // Clock-gated descriptor, TX staging, and readback registers
+    genvar di;
+    generate
+        for (di = 0; di < 6; di = di + 1) begin : g_desc_cg
+            wire g_d0, g_d1;
+            wire [6:0] d_addr = 7'h66 + di[6:0];
+            cg_cell u_cg_d0 (.clk(clk), .en(wr0 && we0 == 0 && addr == d_addr), .gclk(g_d0));
+            cg_cell u_cg_d1 (.clk(clk), .en(wr1 && we1 == 0 && addr == d_addr), .gclk(g_d1));
+            always @(posedge g_d0 or negedge reset_n) if (!reset_n) desc0[di] <= 16'd0; else desc0[di] <= wd;
+            always @(posedge g_d1 or negedge reset_n) if (!reset_n) desc1[di] <= 16'd0; else desc1[di] <= wd;
+        end
+    endgenerate
+    wire g_txl0, g_txh0, g_txl1, g_txh1, g_rds, g_rd;
+    wire rds_en = rd_go && !irq_la_sel && rd_err_mux == 0 && !rx_hold && !(rx_rd_wait && cur_flush_r);
+    wire rd_en  = (rd_stage_valid || irq_rd_p2) && !frame_end && !spi_err;
+    cg_cell u_cg_txl0 (.clk(clk), .en(wr0 && we0 == 0 && addr == 7'h44 && (!fixed_burst || !fixed_tx_half0)), .gclk(g_txl0));
+    cg_cell u_cg_txh0 (.clk(clk), .en(wr0 && we0 == 0 && addr == 7'h45), .gclk(g_txh0));
+    cg_cell u_cg_txl1 (.clk(clk), .en(wr1 && we1 == 0 && addr == 7'h44 && (!fixed_burst || !fixed_tx_half1)), .gclk(g_txl1));
+    cg_cell u_cg_txh1 (.clk(clk), .en(wr1 && we1 == 0 && addr == 7'h45), .gclk(g_txh1));
+    cg_cell u_cg_rds  (.clk(clk), .en(rds_en), .gclk(g_rds));
+    cg_cell u_cg_rd   (.clk(clk), .en(rd_en),  .gclk(g_rd));
+    always @(posedge g_txl0 or negedge reset_n) if (!reset_n) tx_lo0 <= 16'd0; else tx_lo0 <= wd;
+    always @(posedge g_txh0 or negedge reset_n) if (!reset_n) tx_hi0 <= 16'd0; else tx_hi0 <= wd;
+    always @(posedge g_txl1 or negedge reset_n) if (!reset_n) tx_lo1 <= 16'd0; else tx_lo1 <= wd;
+    always @(posedge g_txh1 or negedge reset_n) if (!reset_n) tx_hi1 <= 16'd0; else tx_hi1 <= wd;
+    always @(posedge g_rds  or negedge reset_n) if (!reset_n) rd_stage_val <= 16'd0; else rd_stage_val <= global_sel ? rv_g : (bus_eng ? rv1 : rv0);
+    always @(posedge g_rd   or negedge reset_n) if (!reset_n) rdata <= 16'd0; else rdata <= rd_stage_valid ? rd_stage_val : irq_la_rdata;
 
     wire _unused = &{1'b0, ui_in[7], umode0, umode1, dmode0, dmode1,
                      irq_la_csr_ready, ract0, ract1, mem_en, mem_we, mem_addr, mem_wdata};

@@ -31,12 +31,14 @@ module crc_engine (
     wire [31:0] next_value = (shifted ^ (feedback ? polynomial : 32'd0)) & mask;
 
     assign match_ok = ((value & mask) == (residue & mask));
-    always @(posedge clk or negedge rst_n) begin
+    wire gclk_crc;
+    cg_cell u_cg_crc (.clk(clk), .en(seed_en || step_en), .gclk(gclk_crc));
+    always @(posedge gclk_crc or negedge rst_n) begin
         if (!rst_n)
             value <= 32'd0;
         else if (seed_en)
             value <= seed & mask; // Explicit seed wins a coincident step.
-        else if (step_en)
+        else
             value <= next_value;
     end
 endmodule

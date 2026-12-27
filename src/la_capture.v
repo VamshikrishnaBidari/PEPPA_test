@@ -39,16 +39,19 @@ module la_capture #(
 );
     localparam [1:0] S_IDLE = 2'd0, S_ARMED = 2'd1, S_POST = 2'd2, S_DONE = 2'd3;
     reg [1:0]       state;
+    /* verilator lint_off MULTIDRIVEN */
     reg [31:0]      mem [0:DEPTH-1];
+    /* verilator lint_on MULTIDRIVEN */
     reg [PTR_W-1:0] wr_ptr;
-    reg [5:0]       count;
-    reg [7:0]       post_left;
-    reg [7:0]       post_eff;
+    localparam CW = $clog2(DEPTH+1);
+    reg [CW-1:0]    count;
+    reg [PTR_W-1:0] post_left;
+    reg [PTR_W-1:0] post_eff;
     reg             trig_seen;
-    reg [15:0]      ps_cnt;
+    reg [14:0]      ps_cnt;
     reg [3:0]       pulse_acc;
 
-    wire [15:0] ps_mask    = (16'd1 << prescale) - 16'd1;
+    wire [14:0] ps_mask    = (15'd1 << prescale) - 15'd1;
     assign sample_tick = ((ps_cnt & ps_mask) == ps_mask);
     wire [3:0]  pulse_now  = (vec[31:28] & pulse_mask_hi) | pulse_acc;
     assign sample = use_raw ? vec : {pulse_now | (vec[31:28] & ~pulse_mask_hi), vec[27:0]};
@@ -59,20 +62,36 @@ module la_capture #(
     assign triggered = (state == S_POST) || (state == S_DONE);
     assign done      = (state == S_DONE);
     assign n_valid   = count;
-    assign trig_idx  = (state == S_DONE) ? (count - 6'd1 - post_eff[5:0]) : 6'd0;
+    assign trig_idx  = (state == S_DONE) ? (count - 6'd1 - {{(6-PTR_W){1'b0}}, post_eff}) : 6'd0;
 
     wire [PTR_W-1:0] oldest   = (count == DEPTH) ? wr_ptr : {PTR_W{1'b0}};
     wire [PTR_W-1:0] rd_phys  = oldest + rd_index[PTR_W-1:0];
     assign rd_data = (rd_index < count) ? mem[rd_phys] : 32'd0;
 
+    wire mem_we_base = !clear && ((state == S_ARMED) || (state == S_POST)) && sample_tick;
+    genvar li;
+    generate
+        for (li = 0; li < DEPTH; li = li + 1) begin : g_la_mem_cg
+            wire gclk_m;
+            cg_cell u_cg_m (
+                .clk  (clk),
+                .en   (mem_we_base && (wr_ptr == li[PTR_W-1:0])),
+                .gclk (gclk_m)
+            );
+            always @(posedge gclk_m) begin
+                mem[li] <= sample;
+            end
+        end
+    endgenerate
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state <= S_IDLE; wr_ptr <= {PTR_W{1'b0}}; count <= 6'd0;
             post_left <= 8'd0; post_eff <= 8'd0; trig_seen <= 1'b0;
-            ps_cnt <= 16'd0; pulse_acc <= 4'd0; la_event <= 1'b0;
+            ps_cnt <= 15'd0; pulse_acc <= 4'd0; la_event <= 1'b0;
         end else begin
             la_event <= 1'b0;
-            if (armed && prescale != 0) ps_cnt <= ps_cnt + 16'd1;
+            if (armed && prescale != 0) ps_cnt <= ps_cnt + 15'd1;
             if (clear) begin
                 state <= S_IDLE; trig_seen <= 1'b0; count <= 6'd0; wr_ptr <= {PTR_W{1'b0}};
                 pulse_acc <= 4'd0;
@@ -83,13 +102,12 @@ module la_capture #(
                     if (arm) begin
                         state <= S_ARMED; trig_seen <= trig_hit; count <= 6'd0;
                         wr_ptr <= {PTR_W{1'b0}}; post_eff <= post_clamped;
-                        ps_cnt <= 16'd0;
+                        ps_cnt <= 15'd0;
                     end
                 end
                 S_ARMED, S_POST: begin
                     if (trig_hit && state == S_ARMED) trig_seen <= 1'b1;
                     if (sample_tick) begin
-                        mem[wr_ptr] <= sample;
                         wr_ptr      <= wr_ptr + {{(PTR_W-1){1'b0}}, 1'b1};
                         if (count != DEPTH) count <= count + 6'd1;
                         pulse_acc   <= 4'd0;
@@ -111,7 +129,7 @@ module la_capture #(
                     if (arm) begin
                         state <= S_ARMED; trig_seen <= trig_hit; count <= 6'd0;
                         wr_ptr <= {PTR_W{1'b0}}; post_eff <= post_clamped;
-                        ps_cnt <= 16'd0; pulse_acc <= 4'd0;
+                        ps_cnt <= 15'd0; pulse_acc <= 4'd0;
                     end
                 end
                 endcase

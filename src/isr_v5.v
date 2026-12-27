@@ -99,15 +99,21 @@ module isr_v5 #(
         ({WIDTH{preview_serial && dir_msb}} & serial_left) |
         ({WIDTH{!preview_multi && !preview_serial}} & isr_reg);
 
+    wire isr_we = clear || do_load || do_multi || do_serial;
+    wire gclk_isr;
+    cg_cell u_cg_isr (.clk(clk), .en(isr_we), .gclk(gclk_isr));
+    always @(posedge gclk_isr or negedge rst_n) begin
+        if (!rst_n) isr_reg <= {WIDTH{1'b0}};
+        else        isr_reg <= next_word;
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            isr_reg <= {WIDTH{1'b0}};
             bit_count <= 6'd0;
             preflushed <= 1'b0;
         end else begin
-            if (clear || do_load || do_multi || do_serial) preflushed <= 1'b0;
+            if (isr_we) preflushed <= 1'b0;
             else if (preflush_en) preflushed <= 1'b1;
-            if (clear || do_load || do_multi || do_serial) isr_reg <= next_word;
             if (clear || preflush_en) bit_count <= restart ? 6'd1 : 6'd0;
             else if (do_load) bit_count <= load_width > WIDTH_COUNT ? WIDTH_COUNT : load_width;
             else if (do_multi) bit_count <= count_sum >= {1'b0, WIDTH_COUNT} ? WIDTH_COUNT : count_sum[5:0];

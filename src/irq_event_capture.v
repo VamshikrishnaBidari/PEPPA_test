@@ -138,16 +138,24 @@ module irq_event_capture (
     end
     assign raw = {st_la, st_host, rx_high, tx_low, st_phy, st_cfg, st_ff, result_valid, irq_flags};
 
+    wire g_det, g_ss, g_dc;
+    cg_cell u_cg_det (.clk(clk), .en(res_fault), .gclk(g_det));
+    cg_cell u_cg_ss  (.clk(clk), .en(fault_now), .gclk(g_ss));
+    cg_cell u_cg_dc  (.clk(clk), .en(clr_drop || (ev_t1drop && drop_cnt != 8'hFF)), .gclk(g_dc));
+    always @(posedge g_det or negedge rst_n) if (!rst_n) detail     <= 16'd0; else detail     <= result_bits;
+    always @(posedge g_ss  or negedge rst_n) if (!rst_n) stall_snap <= 8'd0;  else stall_snap <= stall_flags;
+    always @(posedge g_dc  or negedge rst_n) begin
+        if (!rst_n) drop_cnt <= 8'd0;
+        else if (clr_drop) drop_cnt <= 8'd0;
+        else drop_cnt <= drop_cnt + 8'd1;
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            cause <= 8'd0; detail <= 16'd0; stall_snap <= 8'd0; drop_cnt <= 8'd0; err_code <= 3'd0;
+            cause <= 8'd0; err_code <= 3'd0;
         end else begin
             cause <= (cause & ~clr_cause) | {wd_timeout, cfg_rise, res_rise ? status_rec : 6'd0};
-            if (res_fault) detail     <= result_bits;
-            if (fault_now) stall_snap <= stall_flags;
             if (host_err_ev) err_code <= host_err_code;
-            if (clr_drop)                              drop_cnt <= 8'd0;
-            else if (ev_t1drop && drop_cnt != 8'hFF)   drop_cnt <= drop_cnt + 8'd1;
         end
     end
 

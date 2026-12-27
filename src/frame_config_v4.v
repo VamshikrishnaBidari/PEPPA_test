@@ -26,65 +26,66 @@ module frame_config_v4 (
     // Distinct one-hot encodings of {direction, auto mode}. These are
     // deliberately not identical flop copies (which opt_merge can collapse).
     // The auto mode participates in the encoding, not in direction semantics.
-    reg [3:0] osr_dir_mode, isr_dir_mode;
-    assign osr_msb = |osr_dir_mode[1:0];
-    assign osr_lsb = |osr_dir_mode[3:2];
-    assign isr_msb = |isr_dir_mode[1:0];
-    assign isr_lsb = |isr_dir_mode[3:2];
+    
+    assign osr_msb = dir_msb;
+    assign osr_lsb = !dir_msb;
+    assign isr_msb = dir_msb;
+    assign isr_lsb = !dir_msb;
     // Canonical link_config remains the CSR readback and other link settings.
     // All encodings update on the SAME accepted host or microcode write.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            osr_dir_mode <= 4'b0001;
-            isr_dir_mode <= 4'b0001;
             dir_msb <= 1'b1;
         end else if (write_en && address == 5'd13) begin
-            osr_dir_mode <= 4'b0001 << {data[0],data[1]};
-            isr_dir_mode <= 4'b0001 << {data[0],data[2]};
             dir_msb <= !data[0];
         end
     end
     reg [15:0] append_override;
     assign append_start = append_override == 16'hffff ? crc_end : append_override;
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            length <= 0; crc_start <= 0; crc_end <= 16'hffff;
-            stuff_end <= 16'hffff; encode_end <= 16'hffff;
-            append_override <= 16'hffff;
-            crc_poly <= 0; crc_xor <= 0; crc_residue <= 0;
-            phy_config <= 0; link_config <= 0; div_int <= 1; div_frac <= 0;
-            frame_seed <= 0; gap_ticks <= 0; frame_control <= 0;
-            wrap_config <= 10'h3e0; route_config <= 14'h0010;
-            bus_filter_trap_cfg <= 9'd0; bus_trap_pc <= 10'd0;
-        end else if (write_en) begin
-            case (address)
-                0: length <= data;
-                1: crc_start <= data;
-                2: crc_end <= data;
-                3: stuff_end <= data;
-                4: encode_end <= data;
-                5: append_override <= data;
-                6: crc_poly[15:0] <= data;
-                7: crc_poly[31:16] <= data;
-                8: crc_xor[15:0] <= data;
-                9: crc_xor[31:16] <= data;
-                10: crc_residue[15:0] <= data;
-                11: crc_residue[31:16] <= data;
-                12: phy_config <= data;
-                13: link_config <= data[9:0];
-                14: div_int <= data;
-                15: div_frac <= data;
-                16: frame_control <= data[3:0]; // descriptor, RX launch gate, routing override, fixed frame
-                17: gap_ticks <= data;
-                18: frame_seed[15:0] <= data;
-                19: frame_seed[31:16] <= data;
-                20: wrap_config <= data[9:0];
-                21: route_config <= data[13:0];
-                22: bus_filter_trap_cfg <= data[8:0];
-                23: bus_trap_pc <= data[9:0];
-                default: begin end
-            endcase
+
+    wire [23:0] cg_clk;
+    wire _unused_cg16 = &{1'b0, cg_clk[16]};
+    genvar ci;
+    generate
+        for (ci = 0; ci < 24; ci = ci + 1) begin : g_csr_cg
+            if (ci != 16) begin : g_en
+                cg_cell u_cg (
+                    .clk  (clk),
+                    .en   (write_en && (address == ci[4:0])),
+                    .gclk (cg_clk[ci])
+                );
+            end else begin : g_unused
+                assign cg_clk[ci] = 1'b0;
+            end
         end
+    endgenerate
+
+    always @(posedge cg_clk[0]  or negedge rst_n) if (!rst_n) length              <= 16'd0;     else length              <= data;
+    always @(posedge cg_clk[1]  or negedge rst_n) if (!rst_n) crc_start           <= 16'd0;     else crc_start           <= data;
+    always @(posedge cg_clk[2]  or negedge rst_n) if (!rst_n) crc_end             <= 16'hffff;  else crc_end             <= data;
+    always @(posedge cg_clk[3]  or negedge rst_n) if (!rst_n) stuff_end           <= 16'hffff;  else stuff_end           <= data;
+    always @(posedge cg_clk[4]  or negedge rst_n) if (!rst_n) encode_end          <= 16'hffff;  else encode_end          <= data;
+    always @(posedge cg_clk[5]  or negedge rst_n) if (!rst_n) append_override     <= 16'hffff;  else append_override     <= data;
+    always @(posedge cg_clk[6]  or negedge rst_n) if (!rst_n) crc_poly[15:0]      <= 16'd0;     else crc_poly[15:0]      <= data;
+    always @(posedge cg_clk[7]  or negedge rst_n) if (!rst_n) crc_poly[31:16]     <= 16'd0;     else crc_poly[31:16]     <= data;
+    always @(posedge cg_clk[8]  or negedge rst_n) if (!rst_n) crc_xor[15:0]       <= 16'd0;     else crc_xor[15:0]       <= data;
+    always @(posedge cg_clk[9]  or negedge rst_n) if (!rst_n) crc_xor[31:16]      <= 16'd0;     else crc_xor[31:16]      <= data;
+    always @(posedge cg_clk[10] or negedge rst_n) if (!rst_n) crc_residue[15:0]   <= 16'd0;     else crc_residue[15:0]   <= data;
+    always @(posedge cg_clk[11] or negedge rst_n) if (!rst_n) crc_residue[31:16]  <= 16'd0;     else crc_residue[31:16]  <= data;
+    always @(posedge cg_clk[12] or negedge rst_n) if (!rst_n) phy_config          <= 16'd0;     else phy_config          <= data;
+    always @(posedge cg_clk[13] or negedge rst_n) if (!rst_n) link_config         <= 10'd0;     else link_config         <= data[9:0];
+    always @(posedge cg_clk[14] or negedge rst_n) if (!rst_n) div_int             <= 16'd1;     else div_int             <= data;
+    always @(posedge cg_clk[15] or negedge rst_n) if (!rst_n) div_frac            <= 16'd0;     else div_frac            <= data;
+    always @(posedge cg_clk[17] or negedge rst_n) if (!rst_n) gap_ticks           <= 16'd0;     else gap_ticks           <= data;
+    always @(posedge cg_clk[18] or negedge rst_n) if (!rst_n) frame_seed[15:0]    <= 16'd0;     else frame_seed[15:0]    <= data;
+    always @(posedge cg_clk[19] or negedge rst_n) if (!rst_n) frame_seed[31:16]   <= 16'd0;     else frame_seed[31:16]   <= data;
+    always @(posedge cg_clk[20] or negedge rst_n) if (!rst_n) wrap_config         <= 10'h3e0;   else wrap_config         <= data[9:0];
+    always @(posedge cg_clk[21] or negedge rst_n) if (!rst_n) route_config        <= 14'h0010;  else route_config        <= data[13:0];
+    always @(posedge cg_clk[22] or negedge rst_n) if (!rst_n) bus_filter_trap_cfg <= 9'd0;      else bus_filter_trap_cfg <= data[8:0];
+    always @(posedge cg_clk[23] or negedge rst_n) if (!rst_n) bus_trap_pc         <= 10'd0;     else bus_trap_pc         <= data[9:0];
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) frame_control <= 4'd0;
+        else if (write_en && address == 5'd16) frame_control <= data[3:0];
     end
     always @(*) begin
         case (read_address)
