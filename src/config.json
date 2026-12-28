@@ -105,8 +105,8 @@
   "GRT_RESIZER_RUN_GRT": true,
   "PL_RESIZER_ALLOW_SETUP_VIOS": false,
   "GRT_RESIZER_ALLOW_SETUP_VIOS": false,
-  "SETUP_VIOLATION_CORNERS": ["*typ*"],
-  "MAX_SLEW_VIOLATION_CORNERS": [""],
+  "PNR_CORNERS": ["nom_slow_1p08V_125C", "nom_typ_1p20V_25C", "nom_fast_1p32V_m40C"],
+  "MAX_SLEW_VIOLATION_CORNERS": ["*"],
   "MAX_CAP_VIOLATION_CORNERS": [
     "*"
   ],
