@@ -3,9 +3,20 @@ name: gds
 on:
   push:
   workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Run ID whose part 1 to reuse (empty = run part 1)'
+        default: ''
+
+env:
+  PDK: ihp-sg13cmos5l
+  PDK_ROOT: /home/runner/pdk
+  TT_ARGS: --pdk ihp-sg13cmos5l
+  LIBRELANE_VERSION: '3.1.0'
 
 jobs:
-  gds:
+  harden_part1:
+    if: ${{ !inputs.resume_run_id }}
     runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
@@ -13,13 +24,165 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp27a
+      - name: Checkout tt-support-tools
+        uses: actions/checkout@v7
         with:
-          pdk: ihp-sg13cmos5l # or ihp-sg13g2
+          repository: TinyTapeout/tt-support-tools
+          ref: main
+          path: tt
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin pngquant ghdl-llvm
+          pip install -r tt/requirements.txt
+          pip install librelane==$LIBRELANE_VERSION
+
+      - name: Let tt_tool pass extra LibreLane arguments
+        run: |
+          python - <<'EOF'
+          p = 'tt/project.py'
+          s = open(p).read()
+          def sub(old, new):
+              global s
+              assert s.count(old) == 1, 'tt-support-tools changed: ' + old
+              s = s.replace(old, new)
+          sub('shutil.rmtree("runs/wokwi", ignore_errors=True)',
+              'None if os.environ.get("TT_RESUME") else shutil.rmtree("runs/wokwi", ignore_errors=True)')
+          sub('{arg_progress} src/config_merged.json',
+              '{arg_progress} {os.environ.get("LL_EXTRA", "")} src/config_merged.json')
+          sub('with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:',
+              'os.makedirs(os.path.join(self.local_dir, "runs/wokwi/final"), exist_ok=True)\n        with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:')
+          open(p, 'w').write(s)
+          EOF
+          ./tt/tt_tool.py --create-user-config $TT_ARGS
+
+      - name: Harden up to detailed routing
+        env:
+          LL_EXTRA: --to OpenROAD.DetailedRouting
+        run: ./tt/tt_tool.py --harden $TT_ARGS
+
+      - name: Pack run directory
+        if: success() || failure()
+        run: tar -I 'zstd -T0' -cf part1.tar.zst runs/wokwi
+
+      - uses: actions/upload-artifact@v7
+        if: success() || failure()
+        with:
+          name: part1_run
+          path: part1.tar.zst
+
+  gds:
+    needs: harden_part1
+    if: ${{ !cancelled() && (needs.harden_part1.result == 'success' || inputs.resume_run_id) }}
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Checkout tt-support-tools
+        uses: actions/checkout@v7
+        with:
+          repository: TinyTapeout/tt-support-tools
+          ref: main
+          path: tt
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin pngquant ghdl-llvm
+          pip install -r tt/requirements.txt
+          pip install librelane==$LIBRELANE_VERSION
+
+      - name: Let tt_tool pass extra LibreLane arguments
+        run: |
+          python - <<'EOF'
+          p = 'tt/project.py'
+          s = open(p).read()
+          def sub(old, new):
+              global s
+              assert s.count(old) == 1, 'tt-support-tools changed: ' + old
+              s = s.replace(old, new)
+          sub('shutil.rmtree("runs/wokwi", ignore_errors=True)',
+              'None if os.environ.get("TT_RESUME") else shutil.rmtree("runs/wokwi", ignore_errors=True)')
+          sub('{arg_progress} src/config_merged.json',
+              '{arg_progress} {os.environ.get("LL_EXTRA", "")} src/config_merged.json')
+          sub('with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:',
+              'os.makedirs(os.path.join(self.local_dir, "runs/wokwi/final"), exist_ok=True)\n        with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:')
+          open(p, 'w').write(s)
+          EOF
+          ./tt/tt_tool.py --create-user-config $TT_ARGS
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: part1_run
+          run-id: ${{ inputs.resume_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Resume from detailed routing
+        env:
+          TT_RESUME: '1'
+        run: |
+          tar -I zstd -xf part1.tar.zst && rm part1.tar.zst
+          STATE=$(ls runs/wokwi/*-openroad-detailedrouting/state_out.json)
+          export LL_EXTRA="--from OpenROAD.RepairAntennasPostDRT --with-initial-state $STATE"
+          ./tt/tt_tool.py --harden $TT_ARGS
+
+      - name: Summaries
+        run: |
+          ./tt/tt_tool.py --print-warnings $TT_ARGS >> $GITHUB_STEP_SUMMARY
+          ./tt/tt_tool.py --print-stats $TT_ARGS >> $GITHUB_STEP_SUMMARY
+          ./tt/tt_tool.py --print-cell-category $TT_ARGS >> $GITHUB_STEP_SUMMARY
+
+      - name: Publish build logs
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: GDS_logs
+          path: |
+            src/*
+            runs/wokwi/*
+
+      - name: Prepare tt_submission
+        run: ./tt/tt_tool.py --create-tt-submission $TT_ARGS
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tt_submission
+          path: |
+            src/*
+            docs/*
+            tt_submission/*
+            info.yaml
+            LICENSE
+
+      - name: Render PNG
+        run: |
+          ./tt/tt_tool.py --create-png $TT_ARGS || echo "WARNING: PNG render failed"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gds_render
+          path: gds_render.png
 
   precheck:
     needs: gds
+    if: ${{ !cancelled() && needs.gds.result == 'success' }}
     runs-on: ubuntu-26.04
     steps:
       - name: Run Tiny Tapeout Precheck
@@ -27,6 +190,7 @@ jobs:
 
   gl_test:
     needs: gds
+    if: ${{ !cancelled() && needs.gds.result == 'success' }}
     runs-on: ubuntu-26.04
     steps:
       - name: checkout repo
@@ -39,9 +203,10 @@ jobs:
 
   viewer:
     needs: gds
+    if: ${{ !cancelled() && needs.gds.result == 'success' }}
     runs-on: ubuntu-26.04
     permissions:
-      pages: write # to deploy to Pages
-      id-token: write # to verify the deployment originates from an appropriate source
+      pages: write
+      id-token: write
     steps:
       - uses: TinyTapeout/tt-gds-action/viewer@ttihp27a
