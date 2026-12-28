@@ -55,7 +55,7 @@ jobs:
           sub('shutil.rmtree("runs/wokwi", ignore_errors=True)',
               'None if os.environ.get("TT_RESUME") else shutil.rmtree("runs/wokwi", ignore_errors=True)')
           sub('{arg_progress} src/config_merged.json',
-              '{arg_progress} {os.environ.get("LL_EXTRA", "")} src/config_merged.json')
+              "{arg_progress} {os.environ.get('LL_EXTRA', '')} src/config_merged.json")
           sub('with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:',
               'os.makedirs(os.path.join(self.local_dir, "runs/wokwi/final"), exist_ok=True)\n        with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:')
           open(p, 'w').write(s)
@@ -121,7 +121,7 @@ jobs:
           sub('shutil.rmtree("runs/wokwi", ignore_errors=True)',
               'None if os.environ.get("TT_RESUME") else shutil.rmtree("runs/wokwi", ignore_errors=True)')
           sub('{arg_progress} src/config_merged.json',
-              '{arg_progress} {os.environ.get("LL_EXTRA", "")} src/config_merged.json')
+              "{arg_progress} {os.environ.get('LL_EXTRA', '')} src/config_merged.json")
           sub('with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:',
               'os.makedirs(os.path.join(self.local_dir, "runs/wokwi/final"), exist_ok=True)\n        with open(os.path.join(self.local_dir, commit_id_json_path), "w") as f:')
           open(p, 'w').write(s)
