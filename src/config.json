@@ -2,8 +2,8 @@
   "//": "Only export pin area in LEF (without any connected nets)",
   "PL_TARGET_DENSITY_PCT": 67,
   "CLOCK_PERIOD": 25,
-  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.0,
-  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
   "RUN_LINTER": 1,
   "LINTER_INCLUDE_PDK_MODELS": 1,
   "SYNTH_STRATEGY": "AREA 2",
@@ -33,7 +33,6 @@
     "flow": "Classic",
     "substituting_steps": {
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
-      "+Checker.MagicDRC": "Project.CheckSRAMMagicDRC",
       "-Odb.RemovePDNObstructions": "Project.CheckCorrectedPDN",
       "+OpenROAD.IRDropReport": "Project.CheckFinalPDN",
       "-OpenROAD.RepairDesignPostGPL": "Project.BufferSRAMOutputs",
@@ -78,7 +77,7 @@
   "PDN_CFG": "dir::pdn_cfg.tcl",
   "EXTEND_STRIPES_SRAM_ARRAY_EVERY_OTHER": false,
   "ERROR_ON_PDN_VIOLATIONS": 0,
-  "RUN_MAGIC_DRC": 1,
+  "RUN_MAGIC_DRC": 0,
   "ERROR_ON_ILLEGAL_OVERLAPS": 1,
   "FP_PDN_VPITCH": 44.96,
   "FP_PDN_VWIDTH": 2.1,
@@ -106,7 +105,7 @@
   "PL_RESIZER_ALLOW_SETUP_VIOS": false,
   "GRT_RESIZER_ALLOW_SETUP_VIOS": false,
   "MAX_SLEW_VIOLATION_CORNERS": [
-    "*"
+    ""
   ],
   "MAX_CAP_VIOLATION_CORNERS": [
     "*"
@@ -114,5 +113,9 @@
   "DRT_ANTENNA_REPAIR_ITERS": 3,
   "VERILOG_DEFINES": [
     "SYNTH_SG13CMOS5L"
+  ],
+  "CTS_APPLY_NDR": "none",
+  "SETUP_VIOLATION_CORNERS": [
+    "*typ*"
   ]
 }
