@@ -72,9 +72,7 @@ module tt_um_protocol_emulator (
     // -------------------------------------------------------------------------
     reg host_en0, atomic_rx0, host_en1, atomic_rx1;
     reg [3:0] bmask0, odmask0, bmask1, odmask1;
-    /* verilator lint_off MULTIDRIVEN */
     reg [15:0] desc0 [0:5], desc1 [0:5];
-    /* verilator lint_on MULTIDRIVEN */
     reg desc_valid0, desc_valid1;
     reg [15:0] tx_lo0, tx_hi0, tx_lo1, tx_hi1;
     reg tx_lo_v0, tx_hi_v0, tx_lo_v1, tx_hi_v1;
@@ -614,33 +612,31 @@ module tt_um_protocol_emulator (
         end
     end
 
-    // Clock-gated descriptor, TX staging, and readback registers
-    genvar di;
-    generate
-        for (di = 0; di < 6; di = di + 1) begin : g_desc_cg
-            wire g_d0, g_d1;
-            wire [6:0] d_addr = 7'h66 + di[6:0];
-            cg_cell u_cg_d0 (.clk(clk), .en(wr0 && we0 == 0 && addr == d_addr), .gclk(g_d0));
-            cg_cell u_cg_d1 (.clk(clk), .en(wr1 && we1 == 0 && addr == d_addr), .gclk(g_d1));
-            always @(posedge g_d0 or negedge reset_n) if (!reset_n) desc0[di] <= 16'd0; else desc0[di] <= wd;
-            always @(posedge g_d1 or negedge reset_n) if (!reset_n) desc1[di] <= 16'd0; else desc1[di] <= wd;
-        end
-    endgenerate
-    wire g_txl0, g_txh0, g_txl1, g_txh1, g_rds, g_rd;
+    // Descriptor, TX staging, and readback registers (plain posedge clk)
     wire rds_en = rd_go && !irq_la_sel && rd_err_mux == 0 && !rx_hold && !(rx_rd_wait && cur_flush_r);
     wire rd_en  = (rd_stage_valid || irq_rd_p2) && !frame_end && !spi_err;
-    cg_cell u_cg_txl0 (.clk(clk), .en(wr0 && we0 == 0 && addr == 7'h44 && (!fixed_burst || !fixed_tx_half0)), .gclk(g_txl0));
-    cg_cell u_cg_txh0 (.clk(clk), .en(wr0 && we0 == 0 && addr == 7'h45), .gclk(g_txh0));
-    cg_cell u_cg_txl1 (.clk(clk), .en(wr1 && we1 == 0 && addr == 7'h44 && (!fixed_burst || !fixed_tx_half1)), .gclk(g_txl1));
-    cg_cell u_cg_txh1 (.clk(clk), .en(wr1 && we1 == 0 && addr == 7'h45), .gclk(g_txh1));
-    cg_cell u_cg_rds  (.clk(clk), .en(rds_en), .gclk(g_rds));
-    cg_cell u_cg_rd   (.clk(clk), .en(rd_en),  .gclk(g_rd));
-    always @(posedge g_txl0 or negedge reset_n) if (!reset_n) tx_lo0 <= 16'd0; else tx_lo0 <= wd;
-    always @(posedge g_txh0 or negedge reset_n) if (!reset_n) tx_hi0 <= 16'd0; else tx_hi0 <= wd;
-    always @(posedge g_txl1 or negedge reset_n) if (!reset_n) tx_lo1 <= 16'd0; else tx_lo1 <= wd;
-    always @(posedge g_txh1 or negedge reset_n) if (!reset_n) tx_hi1 <= 16'd0; else tx_hi1 <= wd;
-    always @(posedge g_rds  or negedge reset_n) if (!reset_n) rd_stage_val <= 16'd0; else rd_stage_val <= global_sel ? rv_g : (bus_eng ? rv1 : rv0);
-    always @(posedge g_rd   or negedge reset_n) if (!reset_n) rdata <= 16'd0; else rdata <= rd_stage_valid ? rd_stage_val : irq_la_rdata;
+    integer di;
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n) begin
+            for (di = 0; di < 6; di = di + 1) begin
+                desc0[di] <= 16'd0;
+                desc1[di] <= 16'd0;
+            end
+            tx_lo0 <= 16'd0; tx_hi0 <= 16'd0;
+            tx_lo1 <= 16'd0; tx_hi1 <= 16'd0;
+            rd_stage_val <= 16'd0;
+            rdata <= 16'd0;
+        end else begin
+            if (wr0 && we0 == 0 && desc_sel) desc0[addr[2:0] - 3'd6] <= wd;
+            if (wr1 && we1 == 0 && desc_sel) desc1[addr[2:0] - 3'd6] <= wd;
+            if (wr0 && we0 == 0 && addr == 7'h44 && (!fixed_burst || !fixed_tx_half0)) tx_lo0 <= wd;
+            if (wr0 && we0 == 0 && addr == 7'h45) tx_hi0 <= wd;
+            if (wr1 && we1 == 0 && addr == 7'h44 && (!fixed_burst || !fixed_tx_half1)) tx_lo1 <= wd;
+            if (wr1 && we1 == 0 && addr == 7'h45) tx_hi1 <= wd;
+            if (rds_en) rd_stage_val <= global_sel ? rv_g : (bus_eng ? rv1 : rv0);
+            if (rd_en)  rdata <= rd_stage_valid ? rd_stage_val : irq_la_rdata;
+        end
+    end
 
     wire _unused = &{1'b0, ui_in[7], umode0, umode1, dmode0, dmode1,
                      irq_la_csr_ready, ract0, ract1, mem_en, mem_we, mem_addr, mem_wdata};

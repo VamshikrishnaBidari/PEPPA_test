@@ -77,28 +77,29 @@ module host_spi_ctrl_v2 (
         (waiting && bus_rvalid) ||
         (state == HEADER && rise) ||
         (state == DATA && ((fall && is_read) || (rise && !is_read))));
-    wire g_wrem, g_wdata;
-    cg_cell u_cg_wrem  (.clk(clk), .en(wrem_en),  .gclk(g_wrem));
-    cg_cell u_cg_wdata (.clk(clk), .en(wdata_en), .gclk(g_wdata));
-    always @(posedge g_wrem or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) words_rem <= 16'd0;
-        else if (state == HEADER) words_rem <= (mode==0) ? 16'd0 : shifted;
-        else words_rem <= words_rem - 1'b1;
+        else if (wrem_en) begin
+            if (state == HEADER) words_rem <= (mode==0) ? 16'd0 : shifted;
+            else words_rem <= words_rem - 1'b1;
+        end
     end
-    always @(posedge g_wdata or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) bus_wdata <= 16'd0;
-        else if (waiting && bus_rvalid) begin
-            if (state == DATA && fall && is_read && quad) bus_wdata <= {bus_rdata[11:0],4'd0};
-            else if (state == DATA && fall && is_read)    bus_wdata <= {bus_rdata[14:0],1'b0};
-            else                                          bus_wdata <= bus_rdata;
-        end else if (state == HEADER) begin
-            bus_wdata <= shifted;
-        end else if (state == DATA && fall && is_read && quad) begin
-            bus_wdata <= {bus_wdata[11:0],4'd0};
-        end else if (state == DATA && fall && is_read) begin
-            bus_wdata <= {bus_wdata[14:0],1'b0};
-        end else begin
-            bus_wdata <= data_in;
+        else if (wdata_en) begin
+            if (waiting && bus_rvalid) begin
+                if (state == DATA && fall && is_read && quad) bus_wdata <= {bus_rdata[11:0],4'd0};
+                else if (state == DATA && fall && is_read)    bus_wdata <= {bus_rdata[14:0],1'b0};
+                else                                          bus_wdata <= bus_rdata;
+            end else if (state == HEADER) begin
+                bus_wdata <= shifted;
+            end else if (state == DATA && fall && is_read && quad) begin
+                bus_wdata <= {bus_wdata[11:0],4'd0};
+            end else if (state == DATA && fall && is_read) begin
+                bus_wdata <= {bus_wdata[14:0],1'b0};
+            end else begin
+                bus_wdata <= data_in;
+            end
         end
     end
 

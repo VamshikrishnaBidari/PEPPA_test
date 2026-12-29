@@ -23,7 +23,11 @@ module osr_field_v5 (
     assign rem_width = has_rem ? (bits_left - bit_count) : 6'd0;
     wire [31:0] rem_l_mask;
     generate for(k=0;k<32;k=k+1) begin : g_rem_l_mask
-        assign rem_l_mask[k] = !(bit_count[4:0] > (31-k));
+        if (k == 0) begin : g_k0
+            assign rem_l_mask[k] = 1'b1;
+        end else begin : g_kn
+            assign rem_l_mask[k] = !(bit_count[4:0] > (31-k));
+        end
     end endgenerate
     // Share one 32-bit right barrel shifter between rem_r and rem_l
     // (dir_lsb and dir_msb are mutually exclusive from frame_config_v4).
