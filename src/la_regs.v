@@ -49,6 +49,7 @@ module la_regs #(
     reg auto_inc;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
+            trig_mask <= 16'd0; trig_value <= 16'd0; cap_cfg <= 16'd0;
             rd_index <= 6'd0; auto_inc <= 1'b0;
             arm <= 1'b0; force_trig <= 1'b0; clear <= 1'b0;
         end else begin
@@ -56,7 +57,9 @@ module la_regs #(
             if (wr_en) begin
                 case (wr_addr)
                 4'd0: begin arm <= wr_data[0]; force_trig <= wr_data[1]; clear <= wr_data[2]; end
-                // clock-gated below
+                4'd2: trig_mask  <= wr_data;
+                4'd3: trig_value <= wr_data;
+                4'd4: cap_cfg    <= wr_data;
                 4'd5: begin rd_index <= wr_data[5:0]; auto_inc <= wr_data[6]; end
                 default: begin end
                 endcase
@@ -65,13 +68,6 @@ module la_regs #(
             end
         end
     end
-    wire gclk_la_tm, gclk_la_tv, gclk_la_cc;
-    cg_cell u_cg_tm (.clk(clk), .en(wr_en && wr_addr == 4'd2), .gclk(gclk_la_tm));
-    cg_cell u_cg_tv (.clk(clk), .en(wr_en && wr_addr == 4'd3), .gclk(gclk_la_tv));
-    cg_cell u_cg_cc (.clk(clk), .en(wr_en && wr_addr == 4'd4), .gclk(gclk_la_cc));
-    always @(posedge gclk_la_tm or negedge rst_n) if (!rst_n) trig_mask  <= 16'd0; else trig_mask  <= wr_data;
-    always @(posedge gclk_la_tv or negedge rst_n) if (!rst_n) trig_value <= 16'd0; else trig_value <= wr_data;
-    always @(posedge gclk_la_cc or negedge rst_n) if (!rst_n) cap_cfg    <= 16'd0; else cap_cfg    <= wr_data;
 
     always @* begin
         case (rd_addr)

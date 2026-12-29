@@ -90,17 +90,11 @@ module frame_lifecycle_v5 (
     // Allow initial TX priming to wait for data; never pause a launched frame.
     assign abort_now = active && (!enabled ||
                        (wire_started && tx_starve) || (!wait_rx && rx_overflow));
-    // Clock-gated snapshot/result/counter groups (exact priority preserved).
+    // Clock-gated coarse snapshot (96b) and result CRC (32b) groups.
     wire snap_en   = prepare; // note: prepare already implies eligible && !prep_valid
-    wire txunl_en  = snap_en || (active && load_word);
-    wire gap_en    = (tick && gap_left!=0) || (active && !abort_now && logical_commit && last_bit);
-    wire rbits_en  = take || (active && (abort_now || (logical_commit && last_bit)));
     wire rcrc_en   = pending_result || take;
-    wire gclk_snap, gclk_txunl, gclk_gap, gclk_rbits, gclk_rcrc;
+    wire gclk_snap, gclk_rcrc;
     cg_cell u_cg_snap  (.clk(clk), .en(snap_en),  .gclk(gclk_snap));
-    cg_cell u_cg_txunl (.clk(clk), .en(txunl_en), .gclk(gclk_txunl));
-    cg_cell u_cg_gap   (.clk(clk), .en(gap_en),   .gclk(gclk_gap));
-    cg_cell u_cg_rbits (.clk(clk), .en(rbits_en), .gclk(gclk_rbits));
     cg_cell u_cg_rcrc  (.clk(clk), .en(rcrc_en),  .gclk(gclk_rcrc));
 
     always @(posedge gclk_snap or negedge rst_n) begin
@@ -112,7 +106,7 @@ module frame_lifecycle_v5 (
             append_start<=start_append;
         end
     end
-    always @(posedge gclk_txunl or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) tx_unloaded <= 16'd0;
         else begin
             if (snap_en)
@@ -121,14 +115,14 @@ module frame_lifecycle_v5 (
                 tx_unloaded <= tx_unloaded - {10'd0,load_bits};
         end
     end
-    always @(posedge gclk_gap or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) gap_left <= 16'd0;
         else begin
             if (tick && gap_left!=0) gap_left <= gap_left - 1'b1;
             if (active && !abort_now && logical_commit && last_bit) gap_left <= gap_ticks;
         end
     end
-    always @(posedge gclk_rbits or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) result_bits <= 16'd0;
         else begin
             if (take) result_bits <= 16'd0;

@@ -65,28 +65,12 @@ module irq_regs (
 );
     assign wr_err = (wr_addr == 4'h0) || (wr_addr == 4'h2) || (wr_addr == 4'h8) || (wr_addr == 4'hB);
 
-    wire g_m, g_a, g_tx, g_rx, g_rc, g_h, g_wl, g_wi;
-    cg_cell u_cg_m  (.clk(clk), .en(wr_en && wr_addr == 4'h1), .gclk(g_m));
-    cg_cell u_cg_a  (.clk(clk), .en(wr_en && wr_addr == 4'h4), .gclk(g_a));
-    cg_cell u_cg_tx (.clk(clk), .en(wr_en && wr_addr == 4'h6), .gclk(g_tx));
-    cg_cell u_cg_rx (.clk(clk), .en(wr_en && wr_addr == 4'h7), .gclk(g_rx));
-    cg_cell u_cg_rc (.clk(clk), .en(wr_en && wr_addr == 4'hA), .gclk(g_rc));
-    cg_cell u_cg_h  (.clk(clk), .en(wr_en && wr_addr == 4'hC), .gclk(g_h));
-    cg_cell u_cg_wl (.clk(clk), .en(wr_en && wr_addr == 4'hD), .gclk(g_wl));
-    cg_cell u_cg_wi (.clk(clk), .en(wr_en && wr_addr == 4'hE), .gclk(g_wi));
-
-    always @(posedge g_m  or negedge rst_n) if (!rst_n) mask      <= 16'd0;    else mask      <= wr_data;
-    always @(posedge g_a  or negedge rst_n) if (!rst_n) actions   <= 16'd0;    else actions   <= wr_data;
-    always @(posedge g_tx or negedge rst_n) if (!rst_n) tx_thr    <= 16'h1000; else tx_thr    <= wr_data;
-    always @(posedge g_rx or negedge rst_n) if (!rst_n) rx_thr    <= 16'h1000; else rx_thr    <= wr_data;
-    always @(posedge g_rc or negedge rst_n) if (!rst_n) retry_cfg <= 16'hFF13; else retry_cfg <= wr_data;
-    always @(posedge g_h  or negedge rst_n) if (!rst_n) holdoff   <= 8'd0;     else holdoff   <= wr_data[7:0];
-    always @(posedge g_wl or negedge rst_n) if (!rst_n) wd_limit  <= 12'd0;    else wd_limit  <= wr_data[11:0];
-    always @(posedge g_wi or negedge rst_n) if (!rst_n) begin wd_enable <= 1'b0; wd_ignore <= 8'hC0; end
-                                            else        begin wd_enable <= wr_data[0]; wd_ignore <= wr_data[15:8]; end
-
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
+            mask <= 16'd0; actions <= 16'd0;
+            tx_thr <= 16'h1000; rx_thr <= 16'h1000; retry_cfg <= 16'hFF13;
+            holdoff <= 8'd0; wd_limit <= 12'd0;
+            wd_enable <= 1'b0; wd_ignore <= 8'hC0;
             manual_disarm <= 1'b0;
             clr_pending <= 16'd0; clr_cause <= 8'd0; clr_drop <= 1'b0;
             cmd_release <= 1'b0; cmd_recover <= 1'b0;
@@ -95,9 +79,17 @@ module irq_regs (
             cmd_release <= 1'b0; cmd_recover <= 1'b0;
             if (wr_en) begin
                 case (wr_addr)
+                4'h1: mask <= wr_data;
                 4'h3: clr_pending <= wr_data;
+                4'h4: actions <= wr_data;
                 4'h5: clr_cause <= wr_data[7:0];
+                4'h6: tx_thr <= wr_data;
+                4'h7: rx_thr <= wr_data;
                 4'h9: clr_drop  <= 1'b1;
+                4'hA: retry_cfg <= wr_data;
+                4'hC: holdoff <= wr_data[7:0];
+                4'hD: wd_limit <= wr_data[11:0];
+                4'hE: begin wd_enable <= wr_data[0]; wd_ignore <= wr_data[15:8]; end
                 4'hF: begin
                           manual_disarm <= wr_data[2];
                           cmd_release   <= wr_data[4];

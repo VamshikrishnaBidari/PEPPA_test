@@ -301,9 +301,9 @@ module p4_fifo_dual #(parameter USE_SRAM=1) (
             end
         end
 
-        // Data storage (never reset; validity tokens reset), clock-gated per buffer
-        wire gc_ts0, gc_rs0, gc_tf0, gc_t20, gc_rf0, gc_rd0, gc_rm0;
-        wire gc_ts1, gc_rs1, gc_tf1, gc_t21, gc_rf1, gc_rd1, gc_rm1;
+        // Data storage (never reset; validity tokens reset), clock-gated on >=32b buffers
+        wire gc_ts0, gc_rs0, gc_tf0, gc_t20, gc_rf0, gc_rd0;
+        wire gc_ts1, gc_rs1, gc_tf1, gc_t21, gc_rf1, gc_rd1;
         wire tf0_from_ret = t_ret0 && !flush_tx0 && (tfilled0 == 0 || tget0);
         wire tf1_from_ret = t_ret1 && !flush_tx1 && (tfilled1 == 0 || tget1);
         wire rf0_from_ret = r_meta_ret0 && !flush_rx0 && (rfilled0 == 0 || rget0);
@@ -314,21 +314,19 @@ module p4_fifo_dual #(parameter USE_SRAM=1) (
         cg_cell u_cg_t20 (.clk(clk), .en(t_ret0 && !flush_tx0 && !tf0_from_ret),  .gclk(gc_t20));
         cg_cell u_cg_rf0 (.clk(clk), .en((rget0 && rfilled0 == 2) || rf0_from_ret), .gclk(gc_rf0));
         cg_cell u_cg_rd0 (.clk(clk), .en(r_data_ret0 && !flush_rx0),              .gclk(gc_rd0));
-        cg_cell u_cg_rm0 (.clk(clk), .en(r_meta_ret0 && !flush_rx0 && !rf0_from_ret), .gclk(gc_rm0));
         cg_cell u_cg_ts1 (.clk(clk), .en(tput1),                                  .gclk(gc_ts1));
         cg_cell u_cg_rs1 (.clk(clk), .en(rput1),                                  .gclk(gc_rs1));
         cg_cell u_cg_tf1 (.clk(clk), .en((tget1 && tfilled1 == 2) || tf1_from_ret), .gclk(gc_tf1));
         cg_cell u_cg_t21 (.clk(clk), .en(t_ret1 && !flush_tx1 && !tf1_from_ret),  .gclk(gc_t21));
         cg_cell u_cg_rf1 (.clk(clk), .en((rget1 && rfilled1 == 2) || rf1_from_ret), .gclk(gc_rf1));
         cg_cell u_cg_rd1 (.clk(clk), .en(r_data_ret1 && !flush_rx1),              .gclk(gc_rd1));
-        cg_cell u_cg_rm1 (.clk(clk), .en(r_meta_ret1 && !flush_rx1 && !rf1_from_ret), .gclk(gc_rm1));
 
         always @(posedge gc_ts0) t_stage0 <= tx_wdata0;
         always @(posedge gc_rs0) r_stage0 <= rx_wdata0;
         always @(posedge gc_tf0) tfirst0  <= tf0_from_ret ? mem_rdata : tsecond0;
         always @(posedge gc_t20) tsecond0 <= mem_rdata;
         always @(posedge gc_rd0) rsecond0[31:0]  <= mem_rdata;
-        always @(posedge gc_rm0) rsecond0[38:32] <= mem_rdata[6:0];
+        always @(posedge clk)    if (r_meta_ret0 && !flush_rx0) rsecond0[38:32] <= mem_rdata[6:0];
         always @(posedge gc_rf0) rfirst0  <= rf0_from_ret ? {mem_rdata[6:0], rsecond0[31:0]} : rsecond0;
 
         always @(posedge gc_ts1) t_stage1 <= tx_wdata1;
@@ -336,7 +334,7 @@ module p4_fifo_dual #(parameter USE_SRAM=1) (
         always @(posedge gc_tf1) tfirst1  <= tf1_from_ret ? mem_rdata : tsecond1;
         always @(posedge gc_t21) tsecond1 <= mem_rdata;
         always @(posedge gc_rd1) rsecond1[31:0]  <= mem_rdata;
-        always @(posedge gc_rm1) rsecond1[38:32] <= mem_rdata[6:0];
+        always @(posedge clk)    if (r_meta_ret1 && !flush_rx1) rsecond1[38:32] <= mem_rdata[6:0];
         always @(posedge gc_rf1) rfirst1  <= rf1_from_ret ? {mem_rdata[6:0], rsecond1[31:0]} : rsecond1;
 
         // Engine 0 TX/RX SRAM control

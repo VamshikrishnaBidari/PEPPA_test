@@ -24,11 +24,13 @@ module cg_cell (
         .GCLK (gclk)
     );
 `elsif SYNTH_SG13CMOS5L
+    /* verilator lint_off PINMISSING */
     sg13cmos5l_lgcp_1 u_icg (
         .CLK  (clk),
         .GATE (en),
         .GCLK (gclk)
     );
+    /* verilator lint_on PINMISSING */
 `else
     /* verilator lint_off LATCH */
     reg en_q;
