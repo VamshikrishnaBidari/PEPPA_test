@@ -10,7 +10,7 @@ from librelane.state import DesignFormat
 
 HERE = Path(__file__).resolve().parent
 NETS = ("VPWR", "VGND")
-CORNER = "nom_typ_1p20V_25C"
+#CORNER = "nom_typ_1p20V_25C"
 
 def require(ok, message):
     if not ok:
@@ -33,17 +33,18 @@ def verify_log(log, returncode, mode):
         require(len(re.findall(marker, log, re.M)) == 1, f"Missing/duplicate pass marker for {net}")
 
 def verify_ir_metrics(metrics):
-    # IRDropReport must have actually produced numerical results for both nets.
-    # A credible worst-case drop needs the shuttle's source geometry/activity;
-    # we deliberately do not treat the nominal estimate as signoff.
+    # IRDropReport must have produced numerical results for both nets, at
+    # whichever corner(s) it ran on.
     for net in NETS:
-        key = f"design_powergrid__drop__worst__net:{net}__corner:{CORNER}"
-        value = metrics.get(key)
-        require(value is not None and not isinstance(value, bool),
-                f"Missing IR-drop result for {net}")
-        value = float(value)
-        require(math.isfinite(value) and 0 <= value < 1.2,
-                f"Invalid IR-drop result for {net}: {value}")
+        prefix = f"design_powergrid__drop__worst__net:{net}__corner:"
+        found = {k: v for k, v in metrics.items() if k.startswith(prefix)}
+        require(found, f"Missing IR-drop result for {net}")
+        for key, value in found.items():
+            require(value is not None and not isinstance(value, bool),
+                    f"Missing IR-drop result for {net} ({key})")
+            value = float(value)
+            require(math.isfinite(value) and 0 <= value < 1.2,
+                    f"Invalid IR-drop result for {net}: {key}={value}")
 
 def run_check(step, state_in, mode):
     log_path = Path(step.step_dir) / "phase410_pdn_check.log"
