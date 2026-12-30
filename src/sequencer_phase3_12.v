@@ -46,6 +46,7 @@ module sequencer_phase3_12 #(
     output wire [15:0] csr_rdata,
     input wire imem_valid,
     output wire imem_ready,
+    output wire host_idle,  // csr/imem ready, ignoring this cycle's restart request
     input wire [IMEM_DEPTH-1:0] imem_address,
     input wire [15:0] imem_wdata,
     output wire [15:0] imem_rdata,
@@ -169,7 +170,8 @@ module sequencer_phase3_12 #(
             else if (seq_start && effective_en) run_armed<=1;
         end
     end
-    assign csr_ready = rst_n && !run_armed && !seq_en && !restart_pulse && !engine_restart;
+    assign host_idle = rst_n && !run_armed && !seq_en && !restart_pulse;
+    assign csr_ready = host_idle && !engine_restart;
     assign imem_ready=csr_ready;
     wire csr_invalid = csr_address>23 ||
                        (csr_address==22 && |csr_wdata[15:9]) ||
@@ -577,6 +579,7 @@ module sequencer_phase3_12 #(
         .rst_n      (local_rst_n),
         .addr       (next_pc),
         .host_access(imem_ready),
+        .host_read  (host_idle),
         .fetch_en   ((next_pc != pc) || (seq_start && effective_en && !run_armed)),
         .addr_fault (imem_addr_fault),
         .instr_out  (raw_instr),

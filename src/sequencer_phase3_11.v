@@ -504,6 +504,7 @@ module sequencer_phase3_11 #(
         .rst_n      (local_rst_n),
         .addr       (next_pc),
         .host_access(imem_ready),
+        .host_read  (imem_ready),
         .fetch_en   ((next_pc != pc) || (seq_start && effective_en && !run_armed)),
         .addr_fault (imem_addr_fault),
         .instr_out  (raw_instr),

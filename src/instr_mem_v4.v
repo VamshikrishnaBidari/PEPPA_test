@@ -17,7 +17,8 @@ module instr_mem_v4 #(
     input wire fetch_en,
     output reg [15:0] instr_out,
     output reg addr_fault,
-    input wire host_access,
+    input wire host_access,   // gates writes and fetch
+    input wire host_read,     // selects host readback (short timing path)
     input wire load_en,
     input wire [ADDR_WIDTH-1:0] load_addr,
     input wire [15:0] load_data,
@@ -27,13 +28,13 @@ module instr_mem_v4 #(
     initial if (INIT_FILE != "") $readmemh(INIT_FILE, mem);
 
     wire [ADDR_WIDTH-1:0] read_address =
-        host_access ? load_addr : addr[ADDR_WIDTH-1:0];
+        host_read ? load_addr : addr[ADDR_WIDTH-1:0];
     wire [15:0] read_data = mem[read_address];
     wire addr_in_range = (addr >> ADDR_WIDTH) == 0;
 
     // Same stopped-state host readback semantics as Phase 3.9, but the
     // port is intentionally unavailable while armed or running.
-    assign readback = host_access ? read_data : 16'd0;
+    assign readback = host_read ? read_data : 16'd0;
 
     always @(posedge clk) begin
         if (host_access && load_en)

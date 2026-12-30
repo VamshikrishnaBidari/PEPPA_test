@@ -256,7 +256,7 @@ module tt_um_protocol_emulator (
         .clk(clk), .rst_n(reset_n),
         .csr_valid(wr0 && native_sel && cfg_ok0), .csr_ready(csrrdy0), .csr_error(csrerr0),
         .csr_address(native_addr), .csr_read_address(native_addr), .csr_wdata(wd), .csr_rdata(csrrd0),
-        .imem_valid(wr0 && imem_sel && cfg_ok0), .imem_ready(imemrdy0), .imem_address(addr[4:0]),
+        .imem_valid(wr0 && imem_sel && cfg_ok0), .imem_ready(imemrdy0), .host_idle(idle0), .imem_address(addr[4:0]),
         .imem_wdata(wd), .imem_rdata(imemrd0), .engine_restart(restart0), .engine_restart_ready(rstrdy0),
         .desc_valid(desc_valid0), .desc_ready(descdy0), .desc_length(desc0[0]), .desc_crc_start(desc0[1]),
         .desc_crc_end(desc0[2]), .desc_stuff_end(desc0[3]), .desc_encode_end(desc0[4]), .desc_append_start(desc0[5]),
@@ -282,7 +282,7 @@ module tt_um_protocol_emulator (
         .clk(clk), .rst_n(reset_n),
         .csr_valid(wr1 && native_sel && cfg_ok1), .csr_ready(csrrdy1), .csr_error(csrerr1),
         .csr_address(native_addr), .csr_read_address(native_addr), .csr_wdata(wd), .csr_rdata(csrrd1),
-        .imem_valid(wr1 && imem_sel && cfg_ok1), .imem_ready(imemrdy1), .imem_address(addr[4:0]),
+        .imem_valid(wr1 && imem_sel && cfg_ok1), .imem_ready(imemrdy1), .host_idle(idle1), .imem_address(addr[4:0]),
         .imem_wdata(wd), .imem_rdata(imemrd1), .engine_restart(restart1), .engine_restart_ready(rstrdy1),
         .desc_valid(desc_valid1), .desc_ready(descdy1), .desc_length(desc1[0]), .desc_crc_start(desc1[1]),
         .desc_crc_end(desc1[2]), .desc_stuff_end(desc1[3]), .desc_encode_end(desc1[4]), .desc_append_start(desc1[5]),
@@ -352,6 +352,13 @@ module tt_um_protocol_emulator (
     );
 
     // -------------------------------------------------------------------------
+    // Engine readiness as seen by a host READ. During a read the host cannot be
+    // writing, so the only possible restart is a recovery grant. This equals
+    // imemrdy/csrrdy then, without the address/command decode in the path.
+    wire idle0, idle1;
+    wire rdok0 = idle0 && !(recv0 && reco0 == 3 && rstrdy0);
+    wire rdok1 = idle1 && !(recv1 && reco1 == 3 && rstrdy1);
+
     // Readback (per-engine comb -> 2-cycle pipelined stage for 40 MHz timing)
     // -------------------------------------------------------------------------
     reg [15:0] rv0, rv1, rv_g;
@@ -360,7 +367,7 @@ module tt_um_protocol_emulator (
 
     always @* begin
         rv0 = 0; re0 = 0; rxh0_hold = 0;
-        if (imem_sel) begin if (!imemrdy0) re0 = 4; else rv0 = imemrd0; end
+        if (imem_sel) begin if (!rdok0) re0 = 4; else rv0 = imemrd0; end
         else if (native_sel) rv0 = csrrd0;
         else if (desc_sel) begin
             case (addr[2:0])
@@ -378,7 +385,7 @@ module tt_um_protocol_emulator (
                 end
                 7'h47: rv0 = {3'd0, rx_stalled0, rx_fsvc0, rx_fcap0, rxcf0, rxib0, (USE_SRAM!=0), rxp0, tx_hi_v0, tx_lo_v0, rxf0, txe0, rxe0, txf0};
                 7'h48: rv0 = {14'd0, atomic_rx0, host_en0};
-                7'h49: rv0 = {rechold0, recbsy0, eng_en0, armed0, rxe0, txf0, frmflt0, frmbsy0, resv0, rxstrdy0, !desc_valid0, rstrdy0, imemrdy0, csrrdy0, cfgflt0, phyerr0};
+                7'h49: rv0 = {rechold0, recbsy0, eng_en0, armed0, rxe0, txf0, frmflt0, frmbsy0, resv0, rxstrdy0, !desc_valid0, rstrdy0, rdok0, rdok0, cfgflt0, phyerr0};
                 7'h4a: rv0 = {8'd0, odmask0, bmask0};
                 7'h4b: rv0 = {7'd0, txc0};
                 7'h4c: rv0 = {7'd0, rxc0};
@@ -394,7 +401,7 @@ module tt_um_protocol_emulator (
 
     always @* begin
         rv1 = 0; re1 = 0; rxh1_hold = 0;
-        if (imem_sel) begin if (!imemrdy1) re1 = 4; else rv1 = imemrd1; end
+        if (imem_sel) begin if (!rdok1) re1 = 4; else rv1 = imemrd1; end
         else if (native_sel) rv1 = csrrd1;
         else if (desc_sel) begin
             case (addr[2:0])
@@ -412,7 +419,7 @@ module tt_um_protocol_emulator (
                 end
                 7'h47: rv1 = {3'd0, rx_stalled1, rx_fsvc1, rx_fcap1, rxcf1, rxib1, (USE_SRAM!=0), rxp1, tx_hi_v1, tx_lo_v1, rxf1, txe1, rxe1, txf1};
                 7'h48: rv1 = {14'd0, atomic_rx1, host_en1};
-                7'h49: rv1 = {rechold1, recbsy1, eng_en1, armed1, rxe1, txf1, frmflt1, frmbsy1, resv1, rxstrdy1, !desc_valid1, rstrdy1, imemrdy1, csrrdy1, cfgflt1, phyerr1};
+                7'h49: rv1 = {rechold1, recbsy1, eng_en1, armed1, rxe1, txf1, frmflt1, frmbsy1, resv1, rxstrdy1, !desc_valid1, rstrdy1, rdok1, rdok1, cfgflt1, phyerr1};
                 7'h4a: rv1 = {8'd0, odmask1, bmask1};
                 7'h4b: rv1 = {7'd0, txc1};
                 7'h4c: rv1 = {7'd0, rxc1};
@@ -638,7 +645,7 @@ module tt_um_protocol_emulator (
         end
     end
 
-    wire _unused = &{1'b0, ui_in[7], umode0, umode1, dmode0, dmode1,
+    wire _unused = &{1'b0, ui_in[7], imemrdy0, imemrdy1, umode0, umode1, dmode0, dmode1,
                      irq_la_csr_ready, ract0, ract1, mem_en, mem_we, mem_addr, mem_wdata};
 endmodule
 `default_nettype wire
