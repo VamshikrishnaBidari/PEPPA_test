@@ -19,7 +19,7 @@
   "LEFT_MARGIN_MULT": 6,
   "RIGHT_MARGIN_MULT": 6,
   "FP_SIZING": "absolute",
-  "GRT_ALLOW_CONGESTION": true,
+  "GRT_ALLOW_CONGESTION": false,
   "IO_PIN_H_LENGTH": 2,
   "IO_PIN_V_LENGTH": 2,
   "PDN_VWIDTH": 2.1,
@@ -108,9 +108,7 @@
   "GRT_RESIZER_RUN_GRT": true,
   "PL_RESIZER_ALLOW_SETUP_VIOS": false,
   "GRT_RESIZER_ALLOW_SETUP_VIOS": false,
-  "MAX_SLEW_VIOLATION_CORNERS": [
-    "*"
-  ],
+  "MAX_SLEW_VIOLATION_CORNERS": [""],
   "MAX_CAP_VIOLATION_CORNERS": [
     "*"
   ],
@@ -122,7 +120,5 @@
     "nom_slow_1p08V_125C"
   ],
   "CTS_APPLY_NDR": "half",
-  "SETUP_VIOLATION_CORNERS": [
-    "*"
-  ]
+  "SETUP_VIOLATION_CORNERS": [""]
 }
