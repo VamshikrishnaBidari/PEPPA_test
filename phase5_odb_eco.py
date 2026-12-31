@@ -308,7 +308,7 @@ def do_sram_in(reader):
     for idx, (pin, net, seed) in enumerate(plans):
         check_plain_net(net, "SIGNAL")
         name = f"{PREFIX}sram_in_{idx:03}"
-        new_buffer(block, buf_master, name, net, "SIGNAL", seed, [pin], net, preserve=True)
+        new_buffer(block, buf_master, name, net, "SIGNAL", seed, [pin], net, preserve=False)
         out_net = pin.getNet()
         require(
             out_net is not None and out_net.getName() == name + "_out" and len(list(out_net.getITerms())) == 2,
