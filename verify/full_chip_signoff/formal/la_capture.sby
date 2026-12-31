@@ -1,0 +1,30 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+multiclock on
+prove: mode prove
+prove: depth 12
+bmc: mode bmc
+bmc: depth 24
+cover: mode cover
+cover: depth 24
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal cg_cell.v
+read -formal la_capture.v
+prove: read -formal -sv -DPROVE_ONLY fv_la_capture.sv
+bmc: read -formal -sv fv_la_capture.sv
+cover: read -formal -sv fv_la_capture.sv
+prep -top fv_la_capture
+clk2fflogic
+
+[files]
+../../../src/cg_cell.v
+../../../src/la_capture.v
+fv_la_capture.sv

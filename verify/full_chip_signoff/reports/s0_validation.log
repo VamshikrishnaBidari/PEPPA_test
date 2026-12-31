@@ -1,0 +1,5 @@
+HEAD=c4e9cda (frozen=c4e9cda) | dirty_src=False
+SCOPE_PARITY: info.yaml=31, test/Makefile=31, frozen=31
+REQ_PARITY: 31 unique IDs (MATCH=20, SPEC-SILENT=8, MISMATCH=3)
+BUG_LOG: 7 total, 5 open (BUG-001, BUG-003, BUG-004, BUG-005, BUG-006)
+S0 VALIDATION: OK

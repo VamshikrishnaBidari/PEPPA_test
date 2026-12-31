@@ -1,0 +1,25 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 8
+bmc: mode bmc
+bmc: depth 16
+cover: mode cover
+cover: depth 16
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal la_trigger.v
+read -formal fv_la_trigger.v
+prep -top fv_la_trigger
+async2sync
+
+[files]
+../../../src/la_trigger.v
+fv_la_trigger.v

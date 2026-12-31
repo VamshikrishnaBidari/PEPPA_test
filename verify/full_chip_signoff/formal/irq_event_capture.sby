@@ -1,0 +1,25 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 10
+bmc: mode bmc
+bmc: depth 20
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal irq_event_capture.v
+read -formal fv_irq_event_capture.v
+prep -top fv_irq_event_capture
+async2sync
+
+[files]
+../../../src/irq_event_capture.v
+fv_irq_event_capture.v

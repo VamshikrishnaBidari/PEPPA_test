@@ -1,0 +1,33 @@
+# Full-Chip Verification Requirements (Frozen Commit `c4e9cda`)
+
+- **REQ-ENG-001** (Engine/ISA): All 9 opcodes, field boundaries (0/max/wrap), delay/side-set, jumps, stalls, wrap, PC=31
+- **REQ-ENG-002** (Engine/ISA): Reserved/illegal opcode encodings have defined non-hanging behavior (16'h07c0 no-op on fault)
+- **REQ-ENG-003** (Engine/Shift): OSR (osr_v6, osr_field_v5) & ISR (isr_v5): LSB/MSB, counts 0/1/31/32, autopull/autopush, partial fills
+- **REQ-ENG-004** (Engine/CRC): Programmable 32-bit CRC poly/XOR/residue/seed, bit order, zero-len, back-to-back, abort
+- **REQ-ENG-005** (Engine/Div): 16.16 fractional clk_divider: values 0/1/2/odd/even/max, live change, glitch-free tick
+- **REQ-ENG-006** (Engine/Frame): Fixed-frame (0x50..55) & variable descriptor (0x66..6B) lifecycle, snapshot retention, result hold
+- **REQ-ENG-007** (Engine/PHY): PHY accel: stuffing, NRZI/Manchester, phy_config[15] RX resync, deglitch & dual-pin trap (0x70/71)
+- **REQ-FIFO-001** (FIFO/SRAM): p4_fifo_dual (USE_SRAM=1) hard-partitioned by mem_addr[8]: 128 TX & 64 RX DATA+META per engine
+- **REQ-FIFO-002** (FIFO/Arb): 3-tier 8-client SRAM arbiter (urgent alt, RX-write alt, 6-way RR 4-bit wrap): <=1 grant, no starvation
+- **REQ-FIFO-003** (FIFO/Atomic): Atomic RX mark/commit/rollback preserving published entries; TX/RX flush; capacity vs busy status
+- **REQ-FIFO-004** (FIFO/ICG): 12x cg_cell on data buffers & split-clock rsecond0/1 ([31:0] gc_rd vs [38:32] clk) zero data/X loss
+- **REQ-CSR-001** (CSR Map): Full 0x00..7F map: per-eng 00..2F/40..4E/50..71; global 30..3F/4F=0402/72; unmapped 73..7F err=2
+- **REQ-CSR-002** (CSR Errors): Access gating (parked-only IMEM/CSR), RO/unmapped writes -> bus_err, 0x4D last_err, IRQ[14] (BUG-005)
+- **REQ-CSR-003** (CSR Cmds): 0x4E exact one-hot commands, 0x48 enable/atomic_rx, sticky 0x47[12] rx_stalled per engine
+- **REQ-SPI-001** (Host SPI): Mode 0 MSB-first 32b header (read/addr/mode/quad[21]/eng[20]/zero[19:16]/len), 8 dummy clks once
+- **REQ-SPI-002** (Host SPI): Split-Quad data phase (ui[6:3]/uo[7:4]) up to 4 MHz SCLK; Modes 1-3/trunc CS/bad hdr characterized
+- **REQ-PROTO-001** (Protocol/UART): UART TX/RX (baud, framing, parity, break, overrun) verified against independent Python model
+- **REQ-PROTO-002** (Protocol/SPI): SPI engine master/slave (modes 0-3, bit order, CS framing) verified against independent Python model
+- **REQ-PROTO-003** (Protocol/I2C): I2C (START/STOP/rep-START, ACK/NACK, clock stretch, 50ns deglitch, multi-byte) vs independent model
+- **REQ-DUAL-001** (Dual-Engine): Engine isolation: fault/recovery/restart/disable/flush in one engine never alters the other engine
+- **REQ-DUAL-002** (Dual-Engine): 0x72 GLOBAL_CTRL: sync_start, sync_stop, sync_irq_en cross-trigger, la_eng_sel, invalid bits err=2
+- **REQ-DUAL-003** (Dual-Engine): Concurrent mixed protocols, private IMEM independence, shared SRAM contention, multi-M cycle soak
+- **REQ-GPIO-001** (GPIO/Pins): uio[3:0]=E0, uio[7:4]=E1, Finding A1 open-drain zero-glitch, preset_high, ena/rst_n/armed pad release
+- **REQ-GPIO-002** (GPIO/Pins): uo_out gating (LA_TRIG/IRQ_ANY/IRQ1/MISO/QSPI_DO), async ~ui_in[0] & rst_n audit (BUG-006), ui[7] tie
+- **REQ-IRQ-001** (Dual IRQ): Re-verify all 23 prior single-engine IRQ clauses (0x20..2F) on BOTH u_irq0 & u_irq1 (ENABLE_HOLDOFF=0)
+- **REQ-IRQ-002** (Dual IRQ): Modified irq_event_capture.v: ff_la_seen & la_fault_now deduplication without dropping distinct faults
+- **REQ-IRQ-003** (Dual IRQ): New irq_la_dual.v: bus_eng decode, csr_wr_allow0/1 policy gating, independent u_irq0/u_irq1 CSR errors
+- **REQ-IRQ-004** (Dual IRQ): Dual IRQ pads (uo[1]=IRQ_ANY, uo[2]=IRQ1), simultaneous dual faults, sync_start vs rgrant0/1 tie
+- **REQ-LA-001** (Shared LA): Re-verify all 10 prior LA clauses (0x30..3F, DEPTH=4, normal/aux, pulse acc, DONE freeze, 0x37 auto-inc)
+- **REQ-LA-002** (Shared LA): Modified la_top/la_trigger/la_capture: cg_cell u_cg_vec/u_cg_m, comb hit, arm/sample_tick, ps_cnt[14:0]
+- **REQ-LA-003** (Shared LA): 0x72[4] la_eng_sel switches observation taps, la_fault_trig, and la_event routing; uo[0]=LA_TRIG pad

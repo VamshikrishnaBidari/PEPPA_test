@@ -1,0 +1,28 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+multiclock on
+prove: mode prove
+prove: depth 10
+bmc: mode bmc
+bmc: depth 24
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal cg_cell.v
+read -formal osr_v6.v
+read -formal -sv fv_osr_v6.sv
+prep -top fv_osr_v6
+clk2fflogic
+
+[files]
+../../../src/cg_cell.v
+../../../src/osr_v6.v
+fv_osr_v6.sv

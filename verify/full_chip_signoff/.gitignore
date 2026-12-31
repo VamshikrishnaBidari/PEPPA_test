@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+reports/s1/yosys/
+reports/s2/*_build/
+reports/s2/*.xml
+reports/s3/*_prove/
+reports/s3/*_bmc/
+reports/s3/*_cover/
+
+# Stage S2-S5 generated build & solver scratch artifacts
+reports/s2/*_build/
+reports/s2/veril_probe/
+reports/s3/*_bmc/
+reports/s3/*_prove/
+reports/s3/*_cover/
+reports/s5/eqy_work/
+reports/s5/*_build/
+reports/s5/soak_obj/
+reports/s5/*.json
+reports/s5/*.aig
+reports/s5/*.aim
+reports/s5/tt_um_protocol_emulator_synth.v
+**/__pycache__/
+*.vcd
+*.fst
+*.xml

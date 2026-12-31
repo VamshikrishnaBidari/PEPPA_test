@@ -1,0 +1,190 @@
+=== 1. INLINE VERILATOR PRAGMAS IN FROZEN RTL ===
+  src/cg_cell.v:27: /* verilator lint_off PINMISSING */
+  src/cg_cell.v:33: /* verilator lint_on PINMISSING */
+  src/cg_cell.v:35: /* verilator lint_off LATCH */
+  src/cg_cell.v:40: /* verilator lint_on LATCH */
+  src/la_capture.v:42: /* verilator lint_off MULTIDRIVEN */
+  src/la_capture.v:44: /* verilator lint_on MULTIDRIVEN */
+  src/p4_fifo_dual.v:153: /* verilator lint_off MULTIDRIVEN */
+  src/p4_fifo_dual.v:155: /* verilator lint_on MULTIDRIVEN */
+  src/sequencer_phase3_12.v:134: /* verilator lint_off MULTIDRIVEN */
+  src/sequencer_phase3_12.v:136: /* verilator lint_on MULTIDRIVEN */
+  src/sequencer_phase3_12.v:145: /* verilator lint_off MULTIDRIVEN */
+  src/sequencer_phase3_12.v:147: /* verilator lint_on MULTIDRIVEN */
+  src/sequencer_phase3_12.v:1024: // Tie off diagnostic decoder outputs for strict Verilator -Wall lint cleanliness
+  src/sram_bb.v:3: /* verilator lint_off UNDRIVEN */
+  src/sram_bb.v:4: /* verilator lint_off UNUSEDSIGNAL */
+  src/sram_bb.v:18: /* verilator lint_on UNUSEDSIGNAL */
+  src/sram_bb.v:19: /* verilator lint_on UNDRIVEN */
+
+=== 2. VERILATOR --lint-only -Wall [WAIVED (lint.vlt)] ===
+Tops clean: 30/30 | Tops with diagnostics: 0
+
+Unique warning/error lines (deduplicated across module runs):
+
+=== 3. YOSYS synth -flatten; check -assert (-DSYNTH_SG13CMOS5L + lgcp_1 blackbox) ===
+  cg_cell                    | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF=  0 | latch=0 | icg= 1 sram=0
+  clk_divider                | PASS | Found and reported 0 problems. | asyncFF=  18 noRstFF=   0 othFF= 16 | latch=0 | icg= 0 sram=0
+  crc_engine                 | PASS | Found and reported 0 problems. | asyncFF=  32 noRstFF=   0 othFF=  0 | latch=0 | icg= 1 sram=0
+  decoder_v4                 | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF=  0 | latch=0 | icg= 0 sram=0
+  frame_config_v4            | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF=346 | latch=0 | icg= 0 sram=0
+  frame_lifecycle_v5         | PASS | Found and reported 0 problems. | asyncFF= 125 noRstFF=   0 othFF= 79 | latch=0 | icg= 2 sram=0
+  frame_stream_v5            | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF= 16 | latch=0 | icg= 0 sram=0
+  gpio_pad_mux_v4            | PASS | Found and reported 0 problems. | asyncFF=  36 noRstFF=   0 othFF= 10 | latch=0 | icg= 0 sram=0
+  host_spi_ctrl_v2           | PASS | Found and reported 0 problems. | asyncFF=  22 noRstFF=   0 othFF= 63 | latch=0 | icg= 0 sram=0
+  instr_mem_v4               | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF=528 | latch=0 | icg= 0 sram=0
+  irq_controller             | PASS | Found and reported 0 problems. | asyncFF=  62 noRstFF=   0 othFF=202 | latch=0 | icg= 0 sram=0
+  irq_event_capture          | PASS | Found and reported 0 problems. | asyncFF=  22 noRstFF=   0 othFF= 38 | latch=0 | icg= 0 sram=0
+  irq_la_dual                | PASS | Found and reported 0 problems. | asyncFF= 181 noRstFF= 128 othFF=474 | latch=0 | icg= 5 sram=0
+  irq_recovery_fsm           | PASS | Found and reported 0 problems. | asyncFF=   8 noRstFF=   0 othFF= 31 | latch=0 | icg= 0 sram=0
+  irq_regs                   | PASS | Found and reported 0 problems. | asyncFF=  27 noRstFF=   0 othFF=110 | latch=0 | icg= 0 sram=0
+  irq_watchdog               | PASS | Found and reported 0 problems. | asyncFF=   1 noRstFF=   0 othFF= 13 | latch=0 | icg= 0 sram=0
+  isa_extension_v4           | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF= 12 | latch=0 | icg= 0 sram=0
+  isr_v5                     | PASS | Found and reported 0 problems. | asyncFF=  32 noRstFF=   0 othFF=  7 | latch=0 | icg= 1 sram=0
+  la_capture                 | PASS | Found and reported 0 problems. | asyncFF=  20 noRstFF= 512 othFF= 22 | latch=0 | icg=16 sram=0
+  la_regs                    | PASS | Found and reported 0 problems. | asyncFF=   3 noRstFF=   0 othFF= 55 | latch=0 | icg= 0 sram=0
+  la_top                     | PASS | Found and reported 0 problems. | asyncFF=  56 noRstFF= 256 othFF= 74 | latch=0 | icg= 9 sram=0
+  la_trigger                 | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF=  1 | latch=0 | icg= 0 sram=0
+  osr_field_v5               | PASS | Found and reported 0 problems. | asyncFF=   0 noRstFF=   0 othFF=  0 | latch=0 | icg= 0 sram=0
+  osr_v6                     | PASS | Found and reported 0 problems. | asyncFF=  32 noRstFF=   0 othFF=  6 | latch=0 | icg= 1 sram=0
+  p4_fifo_dual               | PASS | Found and reported 0 problems. | asyncFF=  26 noRstFF= 412 othFF=149 | latch=0 | icg=12 sram=0
+  pc_control_v3              | PASS | Found and reported 0 problems. | asyncFF=   5 noRstFF=   0 othFF= 11 | latch=0 | icg= 0 sram=0
+  phy_accel                  | PASS | Found and reported 0 problems. | asyncFF=  19 noRstFF=   0 othFF= 18 | latch=0 | icg= 0 sram=0
+  scratch_xy                 | PASS | Found and reported 0 problems. | asyncFF=  65 noRstFF=   0 othFF=  7 | latch=0 | icg= 0 sram=0
+  sequencer_phase3_12        | PASS | Found and reported 0 problems. | asyncFF= 373 noRstFF=   0 othFF=1065 | latch=0 | icg= 5 sram=0
+  tt_um_protocol_emulator    | PASS | Found and reported 0 problems. | asyncFF=1016 noRstFF= 528 othFF=3146 | latch=0 | icg=27 sram=1
+
+=== 4. CLOCK-GATING (cg_cell) ENABLE AUDIT ===
+  src/crc_engine.v:35: cg_cell u_cg_crc (.clk(clk), .en(seed_en || step_en), .gclk(gclk_crc)); always @(posedge gclk_crc or negedge rst_n) begin if (!rst_n)
+  src/frame_lifecycle_v5.v:97: cg_cell u_cg_snap  (.clk(clk), .en(snap_en),  .gclk(gclk_snap)); cg_cell u_cg_rcrc  (.clk(clk), .en(rcrc_en),  .gclk(gclk_rcrc)); 
+  src/frame_lifecycle_v5.v:98: cg_cell u_cg_rcrc  (.clk(clk), .en(rcrc_en),  .gclk(gclk_rcrc));  always @(posedge gclk_snap or negedge rst_n) begin
+  src/isr_v5.v:104: cg_cell u_cg_isr (.clk(clk), .en(isr_we), .gclk(gclk_isr)); always @(posedge gclk_isr or negedge rst_n) begin if (!rst_n) isr_reg <= {WIDTH{1'b0}};
+  src/la_capture.v:93: cg_cell u_cg_m ( .clk  (clk), .en   (mem_we_base && (wr_ptr == li[PTR_W-1:0])),
+  src/la_top.v:60: cg_cell u_cg_vec (.clk(clk), .en(arm || armed), .gclk(gclk_vec)); always @(posedge gclk_vec or negedge rst_n) begin if (!rst_n) vec_q <= 32'd0;
+  src/osr_v6.v:65: cg_cell u_cg_osr (.clk(clk), .en(frame_clear || do_load || do_shift), .gclk(gclk_osr)); always @(posedge gclk_osr or negedge rst_n) begin if (!rst_n) osr_reg <= {WIDTH{1'b0}};
+  src/p4_fifo_dual.v:311: cg_cell u_cg_ts0 (.clk(clk), .en(tput0),                                  .gclk(gc_ts0)); cg_cell u_cg_rs0 (.clk(clk), .en(rput0),                                  .gclk(gc_rs0)); cg_cell u_cg_tf0 (.clk(clk), .en((tget0 && tfilled0 == 2) || tf0_from_ret), .gclk(gc_tf0));
+  src/p4_fifo_dual.v:312: cg_cell u_cg_rs0 (.clk(clk), .en(rput0),                                  .gclk(gc_rs0)); cg_cell u_cg_tf0 (.clk(clk), .en((tget0 && tfilled0 == 2) || tf0_from_ret), .gclk(gc_tf0)); cg_cell u_cg_t20 (.clk(clk), .en(t_ret0 && !flush_tx0 && !tf0_from_ret),  .gclk(gc_t20));
+  src/p4_fifo_dual.v:313: cg_cell u_cg_tf0 (.clk(clk), .en((tget0 && tfilled0 == 2) || tf0_from_ret), .gclk(gc_tf0)); cg_cell u_cg_t20 (.clk(clk), .en(t_ret0 && !flush_tx0 && !tf0_from_ret),  .gclk(gc_t20)); cg_cell u_cg_rf0 (.clk(clk), .en((rget0 && rfilled0 == 2) || rf0_from_ret), .gclk(gc_rf0));
+  src/p4_fifo_dual.v:314: cg_cell u_cg_t20 (.clk(clk), .en(t_ret0 && !flush_tx0 && !tf0_from_ret),  .gclk(gc_t20)); cg_cell u_cg_rf0 (.clk(clk), .en((rget0 && rfilled0 == 2) || rf0_from_ret), .gclk(gc_rf0)); cg_cell u_cg_rd0 (.clk(clk), .en(r_data_ret0 && !flush_rx0),              .gclk(gc_rd0));
+  src/p4_fifo_dual.v:315: cg_cell u_cg_rf0 (.clk(clk), .en((rget0 && rfilled0 == 2) || rf0_from_ret), .gclk(gc_rf0)); cg_cell u_cg_rd0 (.clk(clk), .en(r_data_ret0 && !flush_rx0),              .gclk(gc_rd0)); cg_cell u_cg_ts1 (.clk(clk), .en(tput1),                                  .gclk(gc_ts1));
+  src/p4_fifo_dual.v:316: cg_cell u_cg_rd0 (.clk(clk), .en(r_data_ret0 && !flush_rx0),              .gclk(gc_rd0)); cg_cell u_cg_ts1 (.clk(clk), .en(tput1),                                  .gclk(gc_ts1)); cg_cell u_cg_rs1 (.clk(clk), .en(rput1),                                  .gclk(gc_rs1));
+  src/p4_fifo_dual.v:317: cg_cell u_cg_ts1 (.clk(clk), .en(tput1),                                  .gclk(gc_ts1)); cg_cell u_cg_rs1 (.clk(clk), .en(rput1),                                  .gclk(gc_rs1)); cg_cell u_cg_tf1 (.clk(clk), .en((tget1 && tfilled1 == 2) || tf1_from_ret), .gclk(gc_tf1));
+  src/p4_fifo_dual.v:318: cg_cell u_cg_rs1 (.clk(clk), .en(rput1),                                  .gclk(gc_rs1)); cg_cell u_cg_tf1 (.clk(clk), .en((tget1 && tfilled1 == 2) || tf1_from_ret), .gclk(gc_tf1)); cg_cell u_cg_t21 (.clk(clk), .en(t_ret1 && !flush_tx1 && !tf1_from_ret),  .gclk(gc_t21));
+  src/p4_fifo_dual.v:319: cg_cell u_cg_tf1 (.clk(clk), .en((tget1 && tfilled1 == 2) || tf1_from_ret), .gclk(gc_tf1)); cg_cell u_cg_t21 (.clk(clk), .en(t_ret1 && !flush_tx1 && !tf1_from_ret),  .gclk(gc_t21)); cg_cell u_cg_rf1 (.clk(clk), .en((rget1 && rfilled1 == 2) || rf1_from_ret), .gclk(gc_rf1));
+  src/p4_fifo_dual.v:320: cg_cell u_cg_t21 (.clk(clk), .en(t_ret1 && !flush_tx1 && !tf1_from_ret),  .gclk(gc_t21)); cg_cell u_cg_rf1 (.clk(clk), .en((rget1 && rfilled1 == 2) || rf1_from_ret), .gclk(gc_rf1)); cg_cell u_cg_rd1 (.clk(clk), .en(r_data_ret1 && !flush_rx1),              .gclk(gc_rd1));
+  src/p4_fifo_dual.v:321: cg_cell u_cg_rf1 (.clk(clk), .en((rget1 && rfilled1 == 2) || rf1_from_ret), .gclk(gc_rf1)); cg_cell u_cg_rd1 (.clk(clk), .en(r_data_ret1 && !flush_rx1),              .gclk(gc_rd1)); 
+  src/p4_fifo_dual.v:322: cg_cell u_cg_rd1 (.clk(clk), .en(r_data_ret1 && !flush_rx1),              .gclk(gc_rd1));  always @(posedge gc_ts0) t_stage0 <= tx_wdata0;
+
+=== 5. RESET & UN-RESET ALWAYS BLOCK AUDIT ===
+  [ASYNC_RST] src/crc_engine.v:36: always @(posedge gclk_crc or negedge rst_n) begin if (!rst_n) value <= 32'd0; else if (seed_en) value <= seed & mask; //
+  [ASYNC_RST] src/frame_lifecycle_v5.v:100: always @(posedge gclk_snap or negedge rst_n) begin if (!rst_n) begin length<=0; crc_start<=0; crc_end<=0; stuff_end<=0; 
+  [ASYNC_RST] src/frame_lifecycle_v5.v:135: always @(posedge gclk_rcrc or negedge rst_n) begin if (!rst_n) result_crc <= 32'd0; else begin if (pending_result) resul
+  [NO_RESET ] src/instr_mem_v4.v:38: always @(posedge clk) begin if (host_access && load_en) mem[load_addr] <= load_data; end 
+  [ASYNC_RST] src/isr_v5.v:105: always @(posedge gclk_isr or negedge rst_n) begin if (!rst_n) isr_reg <= {WIDTH{1'b0}}; else        isr_reg <= next_word
+  [NO_RESET ] src/la_capture.v:98: always @(posedge gclk_m) begin mem[li] <= sample; end end endgenerate
+  [ASYNC_RST] src/la_top.v:61: always @(posedge gclk_vec or negedge rst_n) begin if (!rst_n) vec_q <= 32'd0; else vec_q <= use_aux ? aux_in : vec_n; en
+  [ASYNC_RST] src/osr_v6.v:66: always @(posedge gclk_osr or negedge rst_n) begin if (!rst_n) osr_reg <= {WIDTH{1'b0}}; else        osr_reg <= next_word
+  [NO_RESET ] src/p4_fifo_dual.v:119: always @(posedge clk) begin if (tput0) tm0[tw0[1:0]] <= tx_wdata0; if (rput0) rm0[rw0[1:0]] <= rx_wdata0; if (tput1) tm1
+  [NO_RESET ] src/p4_fifo_dual.v:324: always @(posedge gc_ts0) t_stage0 <= tx_wdata0; always @(posedge gc_rs0) r_stage0 <= rx_wdata0; always @(posedge gc_tf0)
+  [NO_RESET ] src/p4_fifo_dual.v:325: always @(posedge gc_rs0) r_stage0 <= rx_wdata0; always @(posedge gc_tf0) tfirst0  <= tf0_from_ret ? mem_rdata : tsecond0
+  [NO_RESET ] src/p4_fifo_dual.v:326: always @(posedge gc_tf0) tfirst0  <= tf0_from_ret ? mem_rdata : tsecond0; always @(posedge gc_t20) tsecond0 <= mem_rdata
+  [NO_RESET ] src/p4_fifo_dual.v:327: always @(posedge gc_t20) tsecond0 <= mem_rdata; always @(posedge gc_rd0) rsecond0[31:0]  <= mem_rdata; always @(posedge 
+  [NO_RESET ] src/p4_fifo_dual.v:328: always @(posedge gc_rd0) rsecond0[31:0]  <= mem_rdata; always @(posedge clk)    if (r_meta_ret0 && !flush_rx0) rsecond0[
+  [NO_RESET ] src/p4_fifo_dual.v:329: always @(posedge clk)    if (r_meta_ret0 && !flush_rx0) rsecond0[38:32] <= mem_rdata[6:0]; always @(posedge gc_rf0) rfir
+  [NO_RESET ] src/p4_fifo_dual.v:330: always @(posedge gc_rf0) rfirst0  <= rf0_from_ret ? {mem_rdata[6:0], rsecond0[31:0]} : rsecond0;  always @(posedge gc_ts
+  [NO_RESET ] src/p4_fifo_dual.v:332: always @(posedge gc_ts1) t_stage1 <= tx_wdata1; always @(posedge gc_rs1) r_stage1 <= rx_wdata1; always @(posedge gc_tf1)
+  [NO_RESET ] src/p4_fifo_dual.v:333: always @(posedge gc_rs1) r_stage1 <= rx_wdata1; always @(posedge gc_tf1) tfirst1  <= tf1_from_ret ? mem_rdata : tsecond1
+  [NO_RESET ] src/p4_fifo_dual.v:334: always @(posedge gc_tf1) tfirst1  <= tf1_from_ret ? mem_rdata : tsecond1; always @(posedge gc_t21) tsecond1 <= mem_rdata
+  [NO_RESET ] src/p4_fifo_dual.v:335: always @(posedge gc_t21) tsecond1 <= mem_rdata; always @(posedge gc_rd1) rsecond1[31:0]  <= mem_rdata; always @(posedge 
+  [NO_RESET ] src/p4_fifo_dual.v:336: always @(posedge gc_rd1) rsecond1[31:0]  <= mem_rdata; always @(posedge clk)    if (r_meta_ret1 && !flush_rx1) rsecond1[
+  [NO_RESET ] src/p4_fifo_dual.v:337: always @(posedge clk)    if (r_meta_ret1 && !flush_rx1) rsecond1[38:32] <= mem_rdata[6:0]; always @(posedge gc_rf1) rfir
+  [SYNC_RST ] src/p4_fifo_dual.v:338: always @(posedge gc_rf1) rfirst1  <= rf1_from_ret ? {mem_rdata[6:0], rsecond1[31:0]} : rsecond1;  // Engine 0 TX/RX SRAM
+  [ASYNC_RST] src/sequencer_phase3_12.v:295: always @(posedge clk or negedge local_rst_n) begin if (!local_rst_n) begin active_frame_tx <= 1'b0; active_frame_delay <
+  [ASYNC_RST] src/sequencer_phase3_12.v:903: always @(posedge clk or negedge local_rst_n) begin if (!local_rst_n) begin irq_flags <= 8'd0; irq_wait_pending <= 1'b0; 
+  [ASYNC_RST] src/tt_um_protocol_emulator.v:19: always @(posedge clk or negedge reset_req_n) if (!reset_req_n) rs <= 0; else rs <= {rs[0], 1'b1}; wire reset_n = rs[1]; 
+
+=== 6. CDC & ASYNC_REG AUDIT ===
+  src/gpio_pad_mux_v4.v:86: output wire                  in_pin_sync,      // Synchronized bit from `in_pin_idx`
+  src/gpio_pad_mux_v4.v:87: output wire [NUM_PINS-1:0]   pins_in_sync,     // All synchronized input pins
+  src/gpio_pad_mux_v4.v:186: reg [NUM_PINS-1:0] sync_ff1;
+  src/gpio_pad_mux_v4.v:187: reg [NUM_PINS-1:0] sync_ff2;
+  src/gpio_pad_mux_v4.v:191: wire [NUM_PINS-1:0] eff_in = (in_deglitch_mode == 2'b00) ? sync_ff2 : filt_in;
+  src/gpio_pad_mux_v4.v:248: assign pins_in_sync = eff_in;
+  src/gpio_pad_mux_v4.v:249: assign in_pin_sync  = eff_in[in_pin_idx];
+  src/host_spi_ctrl_v2.v:29: (* ASYNC_REG="TRUE" *) reg [2:0] cs_sync, sclk_sync;
+  src/host_spi_ctrl_v2.v:30: (* ASYNC_REG="TRUE" *) reg [1:0] mosi_sync;
+  src/host_spi_ctrl_v2.v:42: (* ASYNC_REG="TRUE" *) reg [3:0] io_meta, io_sync;
+  src/host_spi_ctrl_v2.v:52: wire cs_fall = cs_sync[2] && !cs_sync[1];
+  src/host_spi_ctrl_v2.v:53: wire rise = !sclk_sync[2] && sclk_sync[1];
+  src/host_spi_ctrl_v2.v:54: wire fall = sclk_sync[2] && !sclk_sync[1];
+  src/host_spi_ctrl_v2.v:66: wire [15:0] shifted = {bus_wdata[14:0],mosi_sync[1]};
+  src/host_spi_ctrl_v2.v:67: wire [15:0] data_in = quad ? {bus_wdata[11:0],io_sync} : shifted;
+  src/host_spi_ctrl_v2.v:72: wire active_spi = (state != IDLE) && !cs_sync[1] && !(bus_err || first_bit_late);
+  src/pc_control_v3.v:66: input  wire        resync,            // RX edge: restart the delay count
+  src/pc_control_v3.v:67: input  wire [2:0]  resync_value,
+  src/pc_control_v3.v:84: input  wire        pin_in_sync,
+  src/phy_accel.v:38: input wire resync_en,       // re-align RX sampling on line transitions
+  src/phy_accel.v:39: output wire resync,
+  src/phy_accel.v:40: output wire [2:0] resync_ticks,
+  src/phy_accel.v:61: assign resync = resync_en && line_edge && rx_req && nrzi && delay_ticks != 0;
+  src/phy_accel.v:62: assign resync_ticks = delay_ticks >> 1;
+  src/phy_accel.v:69: wire track = resync_en && rx_req && manchester;
+  src/phy_accel.v:91: wire symbol_step = active && attempt && !resync &&
+  src/sequencer_phase3_12.v:138: wire phy_resync;
+  src/sequencer_phase3_12.v:139: wire [2:0] phy_resync_ticks;
+  src/sequencer_phase3_12.v:161: wire local_rst_n = rst_n && !restart_pulse;
+  src/sequencer_phase3_12.v:333: wire                  in_pin_sync;
+  src/sequencer_phase3_12.v:334: wire [NUM_PINS-1:0]   pins_in_sync;
+  src/sequencer_phase3_12.v:370: assign obs_gpio_in = pins_in_sync;
+  src/sequencer_phase3_12.v:964: assign gpio_pads_oe = raw_pad_oe & effective_mask & {NUM_PINS{local_rst_n && effective_en && output_arm && !config_fault && !fault_request}};
+  src/tt_um_protocol_emulator.v:17: wire reset_req_n = rst_n && ena;
+  src/tt_um_protocol_emulator.v:18: (* ASYNC_REG="TRUE" *) reg [1:0] rs;
+  src/tt_um_protocol_emulator.v:46: reg sync_irq_en, la_eng_sel;
+  src/tt_um_protocol_emulator.v:89: wire [3:0] pout0, poe0, psync0, pwrit0, irq_pulse0;
+  src/tt_um_protocol_emulator.v:90: wire [3:0] pout1, poe1, psync1, pwrit1, irq_pulse1;
+  src/tt_um_protocol_emulator.v:114: wire sync_start  = g_wr_72_ok && wd[0];
+  src/tt_um_protocol_emulator.v:115: wire sync_stop   = g_wr_72_ok && wd[1];
+  src/tt_um_protocol_emulator.v:147: wire rgrant0 = recv0 && !hexec0 && !sync_start &&
+  src/tt_um_protocol_emulator.v:150: wire rgrant1 = recv1 && !hexec1 && !sync_start &&
+  src/tt_um_protocol_emulator.v:155: wire start0   = hs0 || (sync_start && eng_en0 && !armed0 && !recbsy0 && !rechold0 && !frmflt0 && !cfgflt0) || (rgrant0 && reco0==4);
+  src/tt_um_protocol_emulator.v:161: wire start1   = hs1 || (sync_start && eng_en1 && !armed1 && !recbsy1 && !rechold1 && !frmflt1 && !cfgflt1) || (rgrant1 && reco1==4);
+
+=== 7. TOP-LEVEL PIN AUDIT (src/tt_um_protocol_emulator.v) ===
+  top:  4: input  wire [7:0] ui_in,
+  top:  5: output wire [7:0] uo_out,
+  top:  6: input  wire [7:0] uio_in,
+  top:  7: output wire [7:0] uio_out,
+  top:  8: output wire [7:0] uio_oe,
+  top:  9: input  wire       ena, clk, rst_n
+  top: 17: wire reset_req_n = rst_n && ena;
+  top: 19: always @(posedge clk or negedge reset_req_n)
+  top: 20: if (!reset_req_n) rs <= 0;
+  top: 22: wire reset_n = rs[1];
+  top: 35: .clk(clk), .rst_n(reset_n),
+  top: 36: .spi_cs_n(ui_in[0]), .spi_sclk(ui_in[1]), .spi_mosi(ui_in[2]),
+  top: 38: .spi_io_in(ui_in[6:3]), .spi_io_out(spi_io_out), .spi_io_oe(spi_io_oe),
+  top: 49: assign uo_out = {
+  top: 50: spi_io_out & {4{spi_io_oe & ~ui_in[0] & ena & reset_n}},
+  top: 51: spi_miso & miso_oe & ena & reset_n,
+  top: 52: irq1_out & ena & reset_n,
+  top: 53: (irq0_out | irq1_out) & ena & reset_n,
+  top: 54: la_trig_out & ena & reset_n
+  top:106: assign uio_out = {pout1 & ~odmask1, pout0 & ~odmask0};
+  top:107: assign uio_oe  = {
+  top:108: poe1 & (~odmask1 | (~pout1 & pwrit1)) & {4{ena & rst_n & reset_n & armed1}},
+  top:109: poe0 & (~odmask0 | (~pout0 & pwrit0)) & {4{ena & rst_n & reset_n & armed0}}
+  top:203: .clk(clk), .rst_n(reset_n),
+  top:237: always @(posedge clk or negedge reset_n) begin
+  top:238: if (!reset_n) begin
+  top:256: .clk(clk), .rst_n(reset_n),
+  top:271: .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+  top:282: .clk(clk), .rst_n(reset_n),
+  top:297: .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+  top:315: .clk(clk), .rst_n(reset_n),
+  top:333: .gpio_in0(psync0), .gpio_out0(uio_out[3:0]), .gpio_oe0(uio_oe[3:0]),
+  top:348: .gpio_in1(psync1), .gpio_out1(uio_out[7:4]), .gpio_oe1(uio_oe[7:4]),
+  top:512: always @(posedge clk or negedge reset_n) begin
+  top:513: if (!reset_n) begin
+  top:619: always @(posedge clk or negedge reset_n) begin
+  top:620: if (!reset_n) begin
+  top:641: wire _unused = &{1'b0, ui_in[7], umode0, umode1, dmode0, dmode1,

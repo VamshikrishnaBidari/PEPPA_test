@@ -1,0 +1,914 @@
+=== Verilator -Wall: cg_cell (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: clk_divider (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: crc_engine (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: decoder_v4 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: frame_config_v4 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: frame_lifecycle_v5 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: frame_stream_v5 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: gpio_pad_mux_v4 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: host_spi_ctrl_v2 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: instr_mem_v4 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: irq_controller (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:32: Bits of signal are not used: 'tx_thr'[11:9]
+                                                                                                                                        : ... note: In instance 'irq_controller'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:40: Bits of signal are not used: 'rx_thr'[11:9]
+                                                                                                                                        : ... note: In instance 'irq_controller'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                        ^~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:48: Bits of signal are not used: 'retry_cfg'[7:5]
+                                                                                                                                        : ... note: In instance 'irq_controller'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v:48:24: Bits of signal are not used: 'clr_pending'[13:12,8:0]
+                                                                                                                                           : ... note: In instance 'irq_controller.u_cap'
+   48 |     input  wire [15:0] clr_pending,
+      |                        ^~~~~~~~~~~
+%Error: Exiting due to 11 warning(s)
+
+=== Verilator -Wall: irq_event_capture (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v:48:24: Bits of signal are not used: 'clr_pending'[13:12,8:0]
+                                                                                                                                           : ... note: In instance 'irq_event_capture'
+   48 |     input  wire [15:0] clr_pending,
+      |                        ^~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 8 warning(s)
+
+=== Verilator -Wall: irq_la_dual (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:32: Bits of signal are not used: 'tx_thr'[11:9]
+                                                                                                                                        : ... note: In instance 'irq_la_dual.u_irq1'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:40: Bits of signal are not used: 'rx_thr'[11:9]
+                                                                                                                                        : ... note: In instance 'irq_la_dual.u_irq1'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                        ^~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:48: Bits of signal are not used: 'retry_cfg'[7:5]
+                                                                                                                                        : ... note: In instance 'irq_la_dual.u_irq1'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v:48:24: Bits of signal are not used: 'clr_pending'[13:12,8:0]
+                                                                                                                                           : ... note: In instance 'irq_la_dual.u_irq1.u_cap'
+   48 |     input  wire [15:0] clr_pending,
+      |                        ^~~~~~~~~~~
+%Error: Exiting due to 11 warning(s)
+
+=== Verilator -Wall: irq_recovery_fsm (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: irq_regs (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: irq_watchdog (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: isa_extension_v4 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: isr_v5 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: la_capture (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: la_regs (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: la_top (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: la_trigger (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: osr_field_v5 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: osr_v6 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: p4_fifo_dual (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/p4_fifo_dual.v:206:27: Bits of signal are not used: 'rr_mod'[3]
+                                                                                                                                       : ... note: In instance 'p4_fifo_dual'
+  206 |         reg [3:0] rr_sum, rr_mod;
+      |                           ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 8 warning(s)
+
+=== Verilator -Wall: pc_control_v3 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: phy_accel (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v:86:23: Bits of signal are not used: 'adjust'[5]
+                                                                                                                                   : ... note: In instance 'phy_accel'
+   86 |     wire signed [5:0] adjust = push_up ? 6'sd1 : push_down ? -6'sd1 : quarter;
+      |                       ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 8 warning(s)
+
+=== Verilator -Wall: scratch_xy (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Error: Exiting due to 7 warning(s)
+
+=== Verilator -Wall: sequencer_phase3_12 (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v:86:23: Bits of signal are not used: 'adjust'[5]
+                                                                                                                                   : ... note: In instance 'sequencer_phase3_12.u_phy'
+   86 |     wire signed [5:0] adjust = push_up ? 6'sd1 : push_down ? -6'sd1 : quarter;
+      |                       ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)
+
+=== Verilator -Wall: tt_um_protocol_emulator (rc=1) ===
+%Warning-DECLFILENAME: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v:6:8: Filename 'sram_bb' does not match MODULE name: 'RM_IHPSG13_1P_512x32_c2_bm_bist'
+    6 | module RM_IHPSG13_1P_512x32_c2_bm_bist (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                   ^~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:271:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  271 |         .gpio_pin_in(uio_in[0]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[3:1]),
+      |                                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:35: Instance pin connected by name with empty reference: 'gpio_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                   ^~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:48: Instance pin connected by name with empty reference: 'gpio_pindir'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:297:64: Instance pin connected by name with empty reference: 'sideset_pin'
+  297 |         .gpio_pin_in(uio_in[4]), .gpio_pin(), .gpio_pindir(), .sideset_pin(), .gpio_pads_in_hi(uio_in[7:5]),
+      |                                                                ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/p4_fifo_dual.v:206:27: Bits of signal are not used: 'rr_mod'[3]
+                                                                                                                                       : ... note: In instance 'tt_um_protocol_emulator.u_fifo'
+  206 |         reg [3:0] rr_sum, rr_mod;
+      |                           ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v:86:23: Bits of signal are not used: 'adjust'[5]
+                                                                                                                                   : ... note: In instance 'tt_um_protocol_emulator.u_engine1.u_phy'
+   86 |     wire signed [5:0] adjust = push_up ? 6'sd1 : push_down ? -6'sd1 : quarter;
+      |                       ^~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:32: Bits of signal are not used: 'tx_thr'[11:9]
+                                                                                                                                        : ... note: In instance 'tt_um_protocol_emulator.u_irq_la.u_irq1'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                ^~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:40: Bits of signal are not used: 'rx_thr'[11:9]
+                                                                                                                                        : ... note: In instance 'tt_um_protocol_emulator.u_irq_la.u_irq1'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                        ^~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v:66:48: Bits of signal are not used: 'retry_cfg'[7:5]
+                                                                                                                                        : ... note: In instance 'tt_um_protocol_emulator.u_irq_la.u_irq1'
+   66 |     wire [15:0] mask, actions, tx_thr, rx_thr, retry_cfg;
+      |                                                ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v:48:24: Bits of signal are not used: 'clr_pending'[13:12,8:0]
+                                                                                                                                           : ... note: In instance 'tt_um_protocol_emulator.u_irq_la.u_irq1.u_cap'
+   48 |     input  wire [15:0] clr_pending,
+      |                        ^~~~~~~~~~~
+%Warning-SYNCASYNCNET: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:18:38: Signal flopped as both synchronous and async: 'tt_um_protocol_emulator.rs'
+                       /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:18:38: ... Location of async usage
+   18 |     (* ASYNC_REG="TRUE" *) reg [1:0] rs;
+      |                                      ^~
+                       /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v:21:21: ... Location of sync usage
+   21 |         else rs <= {rs[0], 1'b1};
+      |                     ^~
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.055
+                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
+%Error: Exiting due to 14 warning(s)

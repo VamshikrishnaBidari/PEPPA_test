@@ -1,0 +1,24 @@
+[gold]
+read_json /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/gold_cut.json
+hierarchy -top tt_um_protocol_emulator
+async2sync
+opt_clean
+
+[gate]
+read_json /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/gate_cut.json
+hierarchy -top tt_um_protocol_emulator
+async2sync
+opt_clean
+
+[strategy sat1]
+use sat
+depth 1
+
+[strategy sat2]
+use sat
+depth 2
+
+[strategy sby]
+use sby
+depth 2
+engine smtbmc bitwuzla

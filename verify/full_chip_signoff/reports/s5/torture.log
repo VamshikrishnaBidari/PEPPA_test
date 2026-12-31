@@ -1,0 +1,45 @@
+make: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/chip'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/chip_results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/chip_results.xml
+COCOTB_TEST_MODULES=test_chip_torture COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/chip_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798665094
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_chip_torture.test_01_reset_powerup_and_ena_torture (1/6)
+240550.00ns INFO     test                               S5 Test 01 (reset/power-up/ena/mid-op/BUG-007 torture) PASS
+240550.00ns INFO     cocotb.regression                  test_chip_torture.test_01_reset_powerup_and_ena_torture passed
+240550.00ns INFO     cocotb.regression                  running test_chip_torture.test_02_mixed_protocols_uart_bswap_no_reset (2/6)
+812600.00ns INFO     test                               S5 Test 02 (mixed UART TX + bswap32 + sideset toggle, no chip reset) PASS
+812600.00ns INFO     cocotb.regression                  test_chip_torture.test_02_mixed_protocols_uart_bswap_no_reset passed
+812600.00ns INFO     cocotb.regression                  running test_chip_torture.test_03_dual_sram_saturation_and_isolation (3/6)
+2609475.00ns INFO     test                               S5 Test 03 (dual 128-TX / 64-RX SRAM saturation + zero bank leakage) PASS
+2609475.00ns INFO     cocotb.regression                  test_chip_torture.test_03_dual_sram_saturation_and_isolation passed
+2609475.00ns INFO     cocotb.regression                  running test_chip_torture.test_04_fault_reset_e0_while_e1_live (4/6)
+2915850.00ns INFO     test                               S5 Test 04 (fault/flush/restart E0 while E1 mid-frame) PASS
+2915850.00ns INFO     cocotb.regression                  test_chip_torture.test_04_fault_reset_e0_while_e1_live passed
+2915850.00ns INFO     cocotb.regression                  running test_chip_torture.test_05_irq_storm_recovery_collision_and_busy_writes (5/6)
+3436700.00ns INFO     test                               S5 Test 05 (writes-while-busy + dual Tier-2 IRQ/recovery storm) PASS
+3436700.00ns INFO     cocotb.regression                  test_chip_torture.test_05_irq_storm_recovery_collision_and_busy_writes passed
+3436700.00ns INFO     cocotb.regression                  running test_chip_torture.test_06_malformed_spi_partial_bursts_jitter_and_bugs (6/6)
+3918025.00ns WARNING  test                               KNOWN_BUG_CONFIRMED: BUG-005 (write RO 0x4F leaves 0x4D last_err=0)
+4070825.00ns INFO     test                               S5 Test 06 (malformed SPI, partial bursts, RO errs, BUG-005/006 probes, jitter) PASS
+4070825.00ns INFO     cocotb.regression                  test_chip_torture.test_06_malformed_spi_partial_bursts_jitter_and_bugs passed
+4070825.00ns INFO     cocotb.regression                  ********************************************************************************************************************************
+                                                        ** TEST                                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************
+                                                        ** test_chip_torture.test_01_reset_powerup_and_ena_torture                  PASS      240550.00           0.88     274602.42  **
+                                                        ** test_chip_torture.test_02_mixed_protocols_uart_bswap_no_reset            PASS      572050.00           1.55     367994.75  **
+                                                        ** test_chip_torture.test_03_dual_sram_saturation_and_isolation             PASS     1796875.00           5.24     343173.69  **
+                                                        ** test_chip_torture.test_04_fault_reset_e0_while_e1_live                   PASS      306375.00           0.74     413080.85  **
+                                                        ** test_chip_torture.test_05_irq_storm_recovery_collision_and_busy_writes   PASS      520850.00           1.28     406935.76  **
+                                                        ** test_chip_torture.test_06_malformed_spi_partial_bursts_jitter_and_bugs   PASS      634125.00           1.54     411750.02  **
+                                                        ********************************************************************************************************************************
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                                                      4070825.00          11.23     362342.11  **
+                                                        ********************************************************************************************************************************
+make: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/chip'

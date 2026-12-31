@@ -1,0 +1,30 @@
+make: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/crc'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_results.xml
+COCOTB_TEST_MODULES=test_crc_engine COCOTB_TESTCASE=  COCOTB_TOPLEVEL=crc_engine TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798546526
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_crc_engine.test_standard_known_vectors (1/3)
+ 15400.00ns INFO     cocotb.regression                  test_crc_engine.test_standard_known_vectors passed
+ 15400.00ns INFO     cocotb.regression                  running test_crc_engine.test_edge_cases_and_icg_reset (2/3)
+ 19362.50ns INFO     cocotb.regression                  test_crc_engine.test_edge_cases_and_icg_reset passed
+ 19362.50ns INFO     cocotb.regression                  running test_crc_engine.test_constrained_random_crc (3/3)
+ 19362.50ns INFO     test                               Running constrained-random CRC test with seed=0x52c0c1
+ 31937.50ns INFO     cocotb.regression                  test_crc_engine.test_constrained_random_crc passed
+ 31937.50ns INFO     cocotb.regression                  *******************************************************************************************************
+                                                        ** TEST                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************************
+                                                        ** test_crc_engine.test_standard_known_vectors     PASS       15400.00           0.02     704219.52  **
+                                                        ** test_crc_engine.test_edge_cases_and_icg_reset   PASS        3962.50           0.01     730138.98  **
+                                                        ** test_crc_engine.test_constrained_random_crc     PASS       12575.00           0.02     520787.24  **
+                                                        *******************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                               31937.50           0.05     610652.65  **
+                                                        *******************************************************************************************************
+make: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/crc'

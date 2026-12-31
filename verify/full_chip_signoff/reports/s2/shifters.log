@@ -1,0 +1,27 @@
+make: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/shifters'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_results.xml
+COCOTB_TEST_MODULES=test_shifters COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_shifters TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798546537
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_shifters.test_osr_field_v5_boundaries_and_random (1/2)
+ 16612.50ns INFO     cocotb.regression                  test_shifters.test_osr_field_v5_boundaries_and_random passed
+ 16612.50ns INFO     cocotb.regression                  running test_shifters.test_osr_v6_and_isr_v5_directed_and_random (2/2)
+ 16612.50ns INFO     test                               Running OSR/ISR directed + 600-cyc random test seed=0x525af7
+ 39637.50ns INFO     cocotb.regression                  test_shifters.test_osr_v6_and_isr_v5_directed_and_random passed
+ 39637.50ns INFO     cocotb.regression                  ******************************************************************************************************************
+                                                        ** TEST                                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************************************
+                                                        ** test_shifters.test_osr_field_v5_boundaries_and_random      PASS       16612.50           0.05     363270.34  **
+                                                        ** test_shifters.test_osr_v6_and_isr_v5_directed_and_random   PASS       23025.00           0.08     288890.81  **
+                                                        ******************************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                          39637.50           0.13     314412.77  **
+                                                        ******************************************************************************************************************
+make: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/shifters'

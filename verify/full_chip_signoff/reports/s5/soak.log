@@ -1,0 +1,2 @@
+SOAK START: target_cycles=2500000 seed=0xc4e9cda5
+SOAK PASS: cycles=2501468 spi_xfers=5107 words_ok_E0=2172 words_ok_E1=2223 id_checks=24 malformed=43 flushes=6 resets=14 jitter_toggles=305940 max_rx_wait_cyc=1472

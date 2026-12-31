@@ -1,0 +1,42 @@
+make: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_results.xml
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_results.xml
+COCOTB_TEST_MODULES=test_isa_and_phy COCOTB_TESTCASE=  COCOTB_TOPLEVEL=sequencer_phase3_12 TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798622142
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31 (1/5)
+  5737.50ns INFO     test                               ISA Test 1 (all 8 opcodes/9 instrs, MOV ops, JMP conds, WAIT, IRQ, TMS, SET 101, stalls, PC=31) PASS
+  5737.50ns INFO     cocotb.regression                  test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31 passed
+  5737.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang (2/5)
+ 14775.00ns INFO     test                               ISA Test 2 (reserved no-ops + 5 malformed extensions -> config_fault + recovery) PASS
+ 14775.00ns INFO     cocotb.regression                  test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang passed
+ 14775.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits (3/5)
+ 61837.50ns INFO     test                               ISA Test 3 (descriptor frames, NRZ/NRZI/Manchester/stuffing, all 6 fault status bits) PASS
+ 61837.50ns INFO     cocotb.regression                  test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits passed
+ 61837.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_constrained_random_isa_vs_python_ref (4/5)
+ 61837.50ns INFO     test                               Running 25 constrained-random ISA programs vs Python interpreter seed=0x5215a0
+114525.00ns INFO     test                               Constrained-random ISA PASS: 25/25 programs matched Python interpreter (129 RX words checked)
+114525.00ns INFO     cocotb.regression                  test_isa_and_phy.test_constrained_random_isa_vs_python_ref passed
+114525.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_coverage_closure_modes_traps_irq_and_phy (5/5)
+                                                            Close remaining sequencer/decoder/pc_control/frame_config/phy_accel/frame_lifecycle branches.
+124762.50ns INFO     test                               ISA Test 5 (coverage closure: MOV/OUT/SET PINDIRS, IRQ WAIT/CLR, traps, fixed+rx_gate, NRZI resync, tracking Manchester) PASS
+124762.50ns INFO     cocotb.regression                  test_isa_and_phy.test_coverage_closure_modes_traps_irq_and_phy passed
+124762.50ns INFO     cocotb.regression                  *******************************************************************************************************************************
+                                                        ** TEST                                                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************************************************
+                                                        ** test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31       PASS        5737.50           0.07      77545.78  **
+                                                        ** test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang            PASS        9037.50           0.03     283512.81  **
+                                                        ** test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits   PASS       47062.50           0.16     296076.12  **
+                                                        ** test_isa_and_phy.test_constrained_random_isa_vs_python_ref              PASS       52687.50           0.24     223981.30  **
+                                                        ** test_isa_and_phy.test_coverage_closure_modes_traps_irq_and_phy          PASS       10237.50           0.03     310880.56  **
+                                                        *******************************************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                      124762.50           0.54     231948.43  **
+                                                        *******************************************************************************************************************************
+make: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa'

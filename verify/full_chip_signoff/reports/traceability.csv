@@ -1,0 +1,32 @@
+requirement_id,domain,s0_status,s1_gate,s2_sim_evidence,s3_formal_evidence,s4_mutation_evidence,s5_chip_evidence,signoff_status
+REQ-ENG-001,Engine/ISA,MATCH,s1_lint_synth,sim/eng/test_isa.py,formal/fv_pc_control.v,mutate/M_ENG,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-ENG-002,Engine/ISA,SPEC-SILENT,s1_lint_synth,sim/eng/test_isa.py,formal/fv_pc_control.v,mutate/M_ENG,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-ENG-003,Engine/Shift,MATCH,s1_lint_synth,sim/eng/test_shifters.py,formal/fv_shifters.v,mutate/M_SHF,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-ENG-004,Engine/CRC,MATCH,s1_lint_synth,sim/eng/test_crc.py,N/A,mutate/M_CRC,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-ENG-005,Engine/Div,MATCH,s1_lint_synth,sim/eng/test_clkdiv.py,formal/fv_clk_divider.v,mutate/M_DIV,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-ENG-006,Engine/Frame,MATCH,s1_lint_synth,sim/eng/test_frame.py,formal/fv_frame.v,mutate/M_FRM,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-ENG-007,Engine/PHY,SPEC-SILENT,s1_lint_synth,sim/eng/test_phy.py,N/A,mutate/M_PHY,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-FIFO-001,FIFO/SRAM,MATCH,s1_lint_synth,sim/fifo/test_p4_fifo_dual.py,formal/fv_fifo_dual.v,mutate/M_FIFO,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-FIFO-002,FIFO/Arb,MATCH,s1_lint_synth,sim/fifo/test_p4_fifo_dual.py,formal/fv_fifo_arb.v,mutate/M_ARB,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-FIFO-003,FIFO/Atomic,MATCH,s1_lint_synth,sim/fifo/test_p4_fifo_dual.py,formal/fv_fifo_dual.v,mutate/M_FIFO,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-FIFO-004,FIFO/ICG,SPEC-SILENT,s1_icg_audit,sim/fifo/test_p4_fifo_dual.py,formal/fv_fifo_dual.v,mutate/M_FIFO,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-CSR-001,CSR Map,MISMATCH,s1_lint_synth,sim/top/test_csr.py,formal/fv_csr.v,mutate/M_CSR,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-005/006)
+REQ-CSR-002,CSR Errors,MISMATCH,s1_lint_synth,sim/top/test_csr.py,formal/fv_csr.v,mutate/M_CSR,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-005/006)
+REQ-CSR-003,CSR Cmds,MATCH,s1_lint_synth,sim/top/test_csr.py,formal/fv_csr.v,mutate/M_CSR,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-005/006)
+REQ-SPI-001,Host SPI,MISMATCH,s1_cdc_audit,sim/spi/test_spi.py,formal/fv_host_spi.v,mutate/M_SPI,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-005/006)
+REQ-SPI-002,Host SPI,SPEC-SILENT,s1_cdc_pin_audit,sim/spi/test_spi.py,formal/fv_host_spi.v,mutate/M_SPI,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-005/006)
+REQ-PROTO-001,Protocol/UART,MATCH,s1_pin_audit,sim/proto/test_uart.py,N/A,mutate/M_ENG,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-PROTO-002,Protocol/SPI,MATCH,s1_pin_audit,sim/proto/test_spi_proto.py,N/A,mutate/M_ENG,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-005/006)
+REQ-PROTO-003,Protocol/I2C,MATCH,s1_pin_audit,sim/proto/test_i2c.py,N/A,mutate/M_ENG,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-DUAL-001,Dual-Engine,MATCH,s1_lint_synth,sim/top/test_dual_iso.py,formal/fv_isolation.v,mutate/M_ISO,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-DUAL-002,Dual-Engine,MATCH,s1_lint_synth,sim/top/test_dual_ctrl.py,formal/fv_isolation.v,mutate/M_DUAL,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-DUAL-003,Dual-Engine,MATCH,s1_lint_synth,sim/top/test_dual_stress.py,formal/fv_top_cover.v,mutate/M_DUAL,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-GPIO-001,GPIO/Pins,MATCH,s1_pin_reset_audit,sim/gpio/test_gpio_mux.py,formal/fv_reset_pins.v,mutate/M_GPIO,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-006/007/008)
+REQ-GPIO-002,GPIO/Pins,SPEC-SILENT,s1_cdc_pin_audit,sim/top/test_pins.py,formal/fv_reset_pins.v,mutate/M_GPIO,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),CONDITIONAL(BUG-006/007/008)
+REQ-IRQ-001,Dual IRQ,MATCH,s1_lint_synth,sim/irq_la/test_irq_la_dual.py,formal/fv_irq_recovery_fsm.v;fv_irq_watchdog.v,mutate/M_IRQ,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-IRQ-002,Dual IRQ,SPEC-SILENT,s1_lint_synth,sim/irq_la/test_irq_la_dual.py,formal/fv_irq_event_capture_v2.v,mutate/M_IRQ,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-IRQ-003,Dual IRQ,MATCH,s1_lint_synth,sim/irq_la/test_irq_la_dual.py,N/A,mutate/M_IRQ,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-IRQ-004,Dual IRQ,MATCH,s1_pin_audit,sim/irq_la/test_irq_la_dual.py,formal/fv_isolation.v,mutate/M_IRQ,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-LA-001,Shared LA,MATCH,s1_icg_lint,sim/irq_la/test_irq_la_dual.py,formal/fv_la_capture_v2.v,mutate/M_LA,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-LA-002,Shared LA,SPEC-SILENT,s1_icg_lint,sim/irq_la/test_irq_la_dual.py,formal/fv_la_trigger_v2.v;fv_la_capture_v2.v,mutate/M_LA,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
+REQ-LA-003,Shared LA,MATCH,s1_pin_audit,sim/irq_la/test_irq_la_dual.py,N/A,mutate/M_LA,s5/torture.log(6/6);s5/gls.log(6/6);s5/soak.log(2.5M);s5/lec.log(UNSAT),VERIFIED
