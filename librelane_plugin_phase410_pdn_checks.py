@@ -10,7 +10,13 @@ from librelane.state import DesignFormat
 
 HERE = Path(__file__).resolve().parent
 NETS = ("VPWR", "VGND")
-CORNER = "nom_typ_1p20V_25C"
+DEFAULT_SUPPLY_V = 1.2
+
+def _supply_limit_for_key(key):
+    m = re.search(r"__corner:.*_(\d+)p(\d+)V", key)
+    if m:
+        return float(f"{m.group(1)}.{m.group(2)}")
+    return DEFAULT_SUPPLY_V
 
 def require(ok, message):
     if not ok:
@@ -36,14 +42,31 @@ def verify_ir_metrics(metrics):
     # IRDropReport must have actually produced numerical results for both nets.
     # A credible worst-case drop needs the shuttle's source geometry/activity;
     # we deliberately do not treat the nominal estimate as signoff.
+    checked = {}
     for net in NETS:
-        key = f"design_powergrid__drop__worst__net:{net}__corner:{CORNER}"
-        value = metrics.get(key)
-        require(value is not None and not isinstance(value, bool),
-                f"Missing IR-drop result for {net}")
-        value = float(value)
-        require(math.isfinite(value) and 0 <= value < 1.2,
-                f"Invalid IR-drop result for {net}: {value}")
+        prefix = f"design_powergrid__drop__worst__net:{net}__corner:"
+        corner_keys = sorted(k for k in metrics if k.startswith(prefix))
+        if corner_keys:
+            keys_to_check = corner_keys
+        else:
+            fallback = f"design_powergrid__drop__worst__net:{net}"
+            require(fallback in metrics, f"Missing IR-drop result for {net}")
+            keys_to_check = [fallback]
+
+        worst = None
+        for key in keys_to_check:
+            raw = metrics.get(key)
+            require(raw is not None and not isinstance(raw, bool),
+                    f"Missing IR-drop result for {net} ({key})")
+            value = float(raw)
+            limit = _supply_limit_for_key(key)
+            require(math.isfinite(value) and 0 <= value < limit,
+                    f"Invalid IR-drop result for {net} ({key}): {value} (limit < {limit})")
+            if worst is None or value > worst:
+                worst = value
+        checked[net] = (worst, keys_to_check)
+        print(f"Phase 4.10 IR-drop check {net}: worst={worst:.6g} V keys={keys_to_check}")
+    return checked
 
 def run_check(step, state_in, mode):
     log_path = Path(step.step_dir) / "phase410_pdn_check.log"

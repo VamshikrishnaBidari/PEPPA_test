@@ -21,3 +21,22 @@ class UpsizeHeavyDrivers(OdbpyStep):
 
     def get_command(self):
         return super().get_command() + ["--mode", "drivers"]
+
+
+@Step.factory.register()
+class BufferSRAMInputs(OdbpyStep):
+    id = "Project.BufferSRAMInputs"
+    name = "Phase 5: Buffer Active SRAM Input Pins Near Macro Face"
+    config_vars = []
+
+    def get_script_path(self):
+        return str(HERE / "phase5_odb_eco.py")
+
+    def get_command(self):
+        return super().get_command() + ["--mode", "sram_in"]
+
+
+@Step.factory.register()
+class LegalizeSRAMInputs(Step.factory.get("OpenROAD.DetailedPlacement")):
+    id = "Project.LegalizeSRAMInputs"
+    name = "Phase 5: Legalize SRAM Input Buffers"

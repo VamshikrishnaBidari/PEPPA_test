@@ -9,10 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import click
 from reader import click_odb
 from phase4102_odb_eco import (
-    require, center, pname, parts, find_master, get_master,
+    MACRO, require, rect, io, center, pname, parts, find_master, get_master,
     check_plain_net, new_buffer, pin_signature, connections,
 )
-from phase4102_policy import balanced_groups, centroid
+from phase4102_policy import balanced_groups, centroid, clamp_seed
 
 PREFIX = "p5_"
 FANOUT_LIMIT = 8
@@ -221,12 +221,113 @@ def do_drivers(reader):
     )
 
 
+def macro_pin_seed(macro, pin_boxes, orient, core, width, height, halo=10000, margin=6000):
+    """Transform all macro pin boxes into chip DBU and seed outside the nearest edge."""
+    mx0, my0, mx1, my1 = macro
+    require(pin_boxes, "Macro pin has no geometry boxes")
+    tboxes = []
+    for box in pin_boxes:
+        x0, y0, x1, y1 = rect(box)
+        if orient == "MX":
+            tboxes.append((mx0 + x0, my1 - y1, mx0 + x1, my1 - y0))
+        elif orient == "R0":
+            tboxes.append((mx0 + x0, my0 + y0, mx0 + x1, my0 + y1))
+        else:
+            raise ValueError(f"Unsupported macro orientation: {orient}")
+    px0 = min(b[0] for b in tboxes)
+    py0 = min(b[1] for b in tboxes)
+    px1 = max(b[2] for b in tboxes)
+    py1 = max(b[3] for b in tboxes)
+    pcx = (px0 + px1) // 2
+    pcy = (py0 + py1) // 2
+    edges = (
+        (my1 - pcy, (pcx - width // 2, my1 + halo + margin)),
+        (pcy - my0, (pcx - width // 2, my0 - halo - margin - height)),
+        (mx1 - pcx, (mx1 + halo + margin, pcy - height // 2)),
+        (pcx - mx0, (mx0 - halo - margin - width, pcy - height // 2)),
+    )
+    _, seed = min(edges, key=lambda e: e[0])
+    return clamp_seed(seed, core, width, height)
+
+
+def do_sram_in(reader):
+    block = reader.block
+    inst = block.findInst("u_sram")
+    require(
+        inst is not None and inst.getMaster().getName() == MACRO and inst.getOrient() in ("MX", "R0"),
+        "Expected u_sram macro with MX or R0 orientation",
+    )
+    buf_master = get_master(reader, "sg13cmos5l_buf_8")
+    macro = rect(inst.getBBox())
+    core = rect(block.getCoreArea())
+    orient = inst.getOrient()
+    bw, bh = buf_master.getWidth(), buf_master.getHeight()
+
+    plans = []
+    skipped_tie = 0
+    skipped_other = 0
+
+    for pin in sorted(inst.getITerms(), key=lambda p: p.getMTerm().getName()):
+        mterm = pin.getMTerm()
+        pin_name = mterm.getName()
+        if io(pin) != "INPUT":
+            skipped_other += 1
+            continue
+        if mterm.getSigType() in ("POWER", "GROUND", "CLOCK"):
+            skipped_other += 1
+            continue
+        if pin_name in CLK_PIN_NAMES or "CLK" in pin_name:
+            skipped_other += 1
+            continue
+        net = pin.getNet()
+        if net is None or net.getSigType() != "SIGNAL" or net.isSpecial() or net.getWire() is not None:
+            skipped_other += 1
+            continue
+        drv_iterms = [p for p in net.getITerms() if io(p) == "OUTPUT"]
+        in_bterms = [bt for bt in net.getBTerms() if bt.getIoType() == "INPUT"]
+        if not drv_iterms and not in_bterms:
+            skipped_other += 1
+            continue
+        if any(
+            sub in p.getInst().getMaster().getName().lower()
+            for p in drv_iterms
+            for sub in ("tiehi", "tielo")
+        ):
+            skipped_tie += 1
+            continue
+        if any(p.getInst().getName().startswith(f"{PREFIX}sram_in_") for p in drv_iterms):
+            skipped_other += 1
+            continue
+        boxes = [box for mp in mterm.getMPins() for box in mp.getGeometry()]
+        seed = macro_pin_seed(macro, boxes, orient, core, bw, bh)
+        plans.append((pin, net, seed))
+
+    require(len(plans) <= 128, f"Unexpected u_sram input pin count: {len(plans)}")
+
+    inserted = 0
+    for idx, (pin, net, seed) in enumerate(plans):
+        check_plain_net(net, "SIGNAL")
+        name = f"{PREFIX}sram_in_{idx:03}"
+        new_buffer(block, buf_master, name, net, "SIGNAL", seed, [pin], net, preserve=True)
+        out_net = pin.getNet()
+        require(
+            out_net is not None and out_net.getName() == name + "_out" and len(list(out_net.getITerms())) == 2,
+            f"SRAM input buffer output invalid for {pin.getMTerm().getName()}",
+        )
+        inserted += 1
+
+    print(
+        f"PHASE5_ECO_PASS mode=sram_in inserted={inserted} "
+        f"skipped_tie={skipped_tie} skipped_other={skipped_other}"
+    )
+
+
 @click.command()
-@click.option("--mode", type=click.Choice(["drivers"]), required=True)
+@click.option("--mode", type=click.Choice(["drivers", "sram_in"]), required=True)
 @click_odb
 def main(reader, mode):
     require(reader.block.getDefUnits() == 1000, "Expected CMOS5L 1000 DBU/um")
-    {"drivers": do_drivers}[mode](reader)
+    {"drivers": do_drivers, "sram_in": do_sram_in}[mode](reader)
 
 
 if __name__ == "__main__":
