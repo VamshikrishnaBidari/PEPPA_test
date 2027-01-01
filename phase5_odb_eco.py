@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import click
 from reader import click_odb
+from math import ceil
 from phase4102_odb_eco import (
     MACRO, require, rect, io, center, pname, parts, find_master, get_master,
     check_plain_net, new_buffer, pin_signature, connections,
@@ -319,6 +320,86 @@ def do_sram_in(reader):
     print(
         f"PHASE5_ECO_PASS mode=sram_in inserted={inserted} "
         f"skipped_tie={skipped_tie} skipped_other={skipped_other}"
+    )
+    isolate_signoff_drv_nets(reader)
+
+
+SIGNOFF_DRV_FIX_TARGETS = (
+    ("_48492_", 4),
+    ("_26630_", 3),
+    ("_30159_", 4),
+)
+
+
+def isolate_signoff_drv_nets(reader):
+    """Isolate the 3 signoff DRV nets with non-inverting sg13cmos5l_buf_4 cells."""
+    block = reader.block
+    buf4 = get_master(reader, "sg13cmos5l_buf_4")
+    total_inserted = 0
+
+    for inst_name, max_per_buf in SIGNOFF_DRV_FIX_TARGETS:
+        inst = block.findInst(inst_name)
+        require(inst is not None, f"Targeted DRV driver not found: {inst_name}")
+        out_pins = [p for p in inst.getITerms() if io(p) == "OUTPUT"]
+        require(len(out_pins) == 1, f"Expected single output pin on {inst_name}, got {len(out_pins)}")
+        out_pin = out_pins[0]
+        net = out_pin.getNet()
+        require(net is not None, f"Targeted DRV driver {inst_name} output is unconnected")
+        check_plain_net(net, "SIGNAL")
+        require(not list(net.getBTerms()), f"Unexpected top-level BTerm on {net.getName()}")
+
+        loads = [p for p in net.getITerms() if p != out_pin]
+        require(len(loads) > 0, f"No loads found on targeted DRV net {net.getName()}")
+        if all(p.getInst().getName().startswith(f"{PREFIX}drv_fix_") for p in loads):
+            print(f"ECO p5 drv_fix skip {inst_name} on {net.getName()} (already isolated)")
+            continue
+
+        seed = inst.getLocation()
+        ordered = sorted(
+            loads,
+            key=lambda p: (
+                center(p)[0],
+                center(p)[1],
+                p.getInst().getName(),
+                p.getMTerm().getName(),
+            ),
+        )
+        k = ceil(len(ordered) / max_per_buf)
+        q, r = divmod(len(ordered), k)
+        groups = []
+        offset = 0
+        for g in range(k):
+            size = q + (g < r)
+            groups.append(ordered[offset:offset + size])
+            offset += size
+
+        inserted_names = set()
+        for gidx, group in enumerate(groups):
+            name = f"{PREFIX}drv_fix_{inst_name.strip('_')}_{gidx}"
+            new_buffer(block, buf4, name, net, "SIGNAL", seed, group, net, preserve=False)
+            inserted_names.add(name)
+            total_inserted += 1
+
+        for p in loads:
+            pnet = p.getNet()
+            require(
+                pnet is not None and pnet.getName().startswith(f"{PREFIX}drv_fix_") and pnet.getName().endswith("_out"),
+                f"Load {pname(p)} was not moved onto a p5_drv_fix_*_out net",
+            )
+        remaining_loads = [p for p in net.getITerms() if p != out_pin]
+        require(
+            len(remaining_loads) == len(inserted_names)
+            and {p.getInst().getName() for p in remaining_loads} == inserted_names,
+            f"Original net {net.getName()} does not drive only inserted p5_drv_fix buffers",
+        )
+        print(
+            f"ECO p5 drv_fix {inst_name} on {net.getName()}: "
+            f"loads={len(loads)} branches={len(groups)} sizes={[len(g) for g in groups]}"
+        )
+
+    print(
+        f"PHASE5_ECO_PASS mode=sram_in_drv_fix drivers={len(SIGNOFF_DRV_FIX_TARGETS)} "
+        f"inserted={total_inserted}"
     )
 
 
