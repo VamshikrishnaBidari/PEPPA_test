@@ -40,7 +40,8 @@ SKIP_MASTER_SUBSTRS = (
     "fill_", "decap_", "ebufn", "einvn",
 )
 TIE_SUBSTRS = ("tiehi", "tielo")
-
+ENABLE_SRAM_IN_BUF = False   # Pass D off, to reproduce the routable netlist edits
+LEGACY_ISO_FALLBACK = True   # old rule: isolate only if est_cap >= 60 fF
 
 def find_master_optional(reader, name):
     """Return master matching name across reader.db libs, or None if absent."""
@@ -144,7 +145,8 @@ def do_drivers(reader):
         # (including hold delay cells). Ties are static and skipped; nets that
         # touch a clock pin are left alone.
         if (
-            not inst.getMaster().isBlock()
+            ENABLE_SRAM_IN_BUF
+            and not inst.getMaster().isBlock()
             and not iname.startswith(PREFIX)
             and not any(t in inst.getMaster().getName() for t in TIE_SUBSTRS)
             and not any(lp.getMTerm().getName() in CLK_PIN_NAMES for lp in loads)
@@ -194,14 +196,13 @@ def do_drivers(reader):
                 if inst.getName() not in planned_swap_insts:
                     swap_gate_plans.append((inst, target_name, net.getName(), mname, est_cap, hpwl_um))
                     planned_swap_insts.add(inst.getName())
-            elif est_cap >= ISO_FALLBACK_CAP_FF or hpwl_um >= ISO_FALLBACK_HPWL_UM:
-                # No usable _2 variant (e.g. a221oi_1, a22oi_1): isolate the
-                # long/heavy net behind a local buffer instead.
-                buf_name = (
-                    "sg13cmos5l_buf_4"
-                    if (est_cap >= ISO_BUF4_CAP_FF or hpwl_um >= ISO_BUF4_HPWL_UM)
-                    else "sg13cmos5l_buf_2"
+            elif (est_cap >= 60.0) if LEGACY_ISO_FALLBACK else (
+                est_cap >= ISO_FALLBACK_CAP_FF or hpwl_um >= ISO_FALLBACK_HPWL_UM
+            ):
+                use_buf4 = (est_cap >= 100.0) if LEGACY_ISO_FALLBACK else (
+                    est_cap >= ISO_BUF4_CAP_FF or hpwl_um >= ISO_BUF4_HPWL_UM
                 )
+                buf_name = "sg13cmos5l_buf_4" if use_buf4 else "sg13cmos5l_buf_2"
                 iso_plans.append((net, center(drv), list(loads), buf_name, mname, est_cap, hpwl_um))
 
     # Keep the heaviest isolation candidates if there are too many (deterministic).
