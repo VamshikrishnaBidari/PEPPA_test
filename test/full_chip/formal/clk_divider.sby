@@ -1,0 +1,27 @@
+[tasks]
+prove
+bmc
+cover
+
+[options]
+prove: mode prove
+prove: depth 6
+bmc: mode bmc
+bmc: depth 12
+cover: mode cover
+cover: depth 14
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal clk_divider.v
+prove: read -formal -sv -DPROVE_ONLY fv_clk_divider.sv
+bmc: read -formal -sv fv_clk_divider.sv
+cover: read -formal -sv fv_clk_divider.sv
+prep -top fv_clk_divider
+async2sync
+
+[files]
+../../../src/clk_divider.v
+fv_clk_divider.sv

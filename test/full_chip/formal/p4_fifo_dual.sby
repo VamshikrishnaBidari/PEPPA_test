@@ -1,0 +1,25 @@
+[tasks]
+bmc
+cover
+
+[options]
+multiclock on
+bmc: mode bmc
+bmc: depth 22
+cover: mode cover
+cover: depth 22
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal cg_cell.v
+read -formal p4_fifo_dual.v
+read -formal -sv fv_p4_fifo_dual.sv
+prep -top fv_p4_fifo_dual
+clk2fflogic
+
+[files]
+../../../src/cg_cell.v
+../../../src/p4_fifo_dual.v
+fv_p4_fifo_dual.sv

@@ -129,3 +129,21 @@ async def reset_and_deselect_mid_transmission(dut):
         await ns(500)
         assert await c.rd1(0x4b) == 0, 'TX FIFO survived reset'
         assert await c.rd1(0x48) == 0
+
+@cocotb.test()
+async def read_only_global_write_is_reported(dut):
+    """BUG-005: writing the ID register (0x4F) must set LAST_ERR=2 and raise the IRQ."""
+    c = await new(dut)
+    for e in (0, 1):
+        await c.wr(0x21, 0x4000, eng=e)
+    for e in (0, 1):
+        await c.wr(0x4f, 0x1234, eng=e)
+        await ns(500)
+        assert await c.rd1(0x4d, eng=e) == 2, f'engine {e}: no error latched'
+        assert await c.rd1(0x4d, eng=1-e) == 0, 'error leaked to other engine'
+        assert (int(dut.uo_out.value) >> 1) & 1, 'IRQ not raised'
+        assert await c.rd1(0x4f, eng=e) == 0x0402, 'ID changed'
+        await c.wr(0x4d, 1, eng=e)
+        await c.wr(0x23, 0x4000, eng=e)
+        await c.wr(0x72, 0, eng=e)                    # legal global write: no error
+        await c.no_error(e)

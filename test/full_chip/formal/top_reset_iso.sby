@@ -1,0 +1,81 @@
+[tasks]
+bmc
+cover
+
+[options]
+multiclock on
+bmc: mode bmc
+bmc: depth 16
+cover: mode cover
+cover: depth 20
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal -DP4_FLOPS cg_cell.v
+read -formal -DP4_FLOPS clk_divider.v
+read -formal -DP4_FLOPS crc_engine.v
+read -formal -DP4_FLOPS decoder_v4.v
+read -formal -DP4_FLOPS frame_config_v4.v
+read -formal -DP4_FLOPS frame_lifecycle_v5.v
+read -formal -DP4_FLOPS frame_stream_v5.v
+read -formal -DP4_FLOPS gpio_pad_mux_v4.v
+read -formal -DP4_FLOPS host_spi_ctrl_v2.v
+read -formal -DP4_FLOPS instr_mem_v4.v
+read -formal -DP4_FLOPS irq_controller.v
+read -formal -DP4_FLOPS irq_event_capture.v
+read -formal -DP4_FLOPS irq_la_dual.v
+read -formal -DP4_FLOPS irq_recovery_fsm.v
+read -formal -DP4_FLOPS irq_regs.v
+read -formal -DP4_FLOPS irq_watchdog.v
+read -formal -DP4_FLOPS isa_extension_v4.v
+read -formal -DP4_FLOPS isr_v5.v
+read -formal -DP4_FLOPS la_capture.v
+read -formal -DP4_FLOPS la_regs.v
+read -formal -DP4_FLOPS la_top.v
+read -formal -DP4_FLOPS la_trigger.v
+read -formal -DP4_FLOPS osr_field_v5.v
+read -formal -DP4_FLOPS osr_v6.v
+read -formal -DP4_FLOPS p4_fifo_dual.v
+read -formal -DP4_FLOPS pc_control_v3.v
+read -formal -DP4_FLOPS phy_accel.v
+read -formal -DP4_FLOPS scratch_xy.v
+read -formal -DP4_FLOPS sequencer_phase3_12.v
+read -formal -DP4_FLOPS tt_um_protocol_emulator.v
+read -formal -sv -DP4_FLOPS fv_top_reset_iso.sv
+prep -top fv_top_reset_iso
+clk2fflogic
+
+[files]
+../../../src/cg_cell.v
+../../../src/clk_divider.v
+../../../src/crc_engine.v
+../../../src/decoder_v4.v
+../../../src/frame_config_v4.v
+../../../src/frame_lifecycle_v5.v
+../../../src/frame_stream_v5.v
+../../../src/gpio_pad_mux_v4.v
+../../../src/host_spi_ctrl_v2.v
+../../../src/instr_mem_v4.v
+../../../src/irq_controller.v
+../../../src/irq_event_capture.v
+../../../src/irq_la_dual.v
+../../../src/irq_recovery_fsm.v
+../../../src/irq_regs.v
+../../../src/irq_watchdog.v
+../../../src/isa_extension_v4.v
+../../../src/isr_v5.v
+../../../src/la_capture.v
+../../../src/la_regs.v
+../../../src/la_top.v
+../../../src/la_trigger.v
+../../../src/osr_field_v5.v
+../../../src/osr_v6.v
+../../../src/p4_fifo_dual.v
+../../../src/pc_control_v3.v
+../../../src/phy_accel.v
+../../../src/scratch_xy.v
+../../../src/sequencer_phase3_12.v
+../../../src/tt_um_protocol_emulator.v
+fv_top_reset_iso.sv

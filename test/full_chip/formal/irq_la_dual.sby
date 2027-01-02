@@ -1,0 +1,43 @@
+[tasks]
+bmc
+cover
+
+[options]
+multiclock on
+bmc: mode bmc
+bmc: depth 20
+cover: mode cover
+cover: depth 24
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal cg_cell.v
+read -formal irq_watchdog.v
+read -formal irq_event_capture.v
+read -formal irq_recovery_fsm.v
+read -formal irq_regs.v
+read -formal irq_controller.v
+read -formal la_trigger.v
+read -formal la_capture.v
+read -formal la_regs.v
+read -formal la_top.v
+read -formal irq_la_dual.v
+read -formal -sv fv_irq_la_dual.sv
+prep -top fv_irq_la_dual
+clk2fflogic
+
+[files]
+../../../src/cg_cell.v
+../../../src/irq_watchdog.v
+../../../src/irq_event_capture.v
+../../../src/irq_recovery_fsm.v
+../../../src/irq_regs.v
+../../../src/irq_controller.v
+../../../src/la_trigger.v
+../../../src/la_capture.v
+../../../src/la_regs.v
+../../../src/la_top.v
+../../../src/irq_la_dual.v
+fv_irq_la_dual.sv

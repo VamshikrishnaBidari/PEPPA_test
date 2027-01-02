@@ -38,6 +38,17 @@ for quad in (True, False):
         sys.exit(1)
 PY
 }
+# Full-chip suites (from Prahlad_test): unit, integration, torture and fault-injection sims
+full() {    # full <dir under test/full_chip/sim> [test module]
+    local d=test/full_chip/sim/$1
+    make -B -C "$d" SIM=icarus SIM_BUILD="$TMP/fc_$1${2:-}" COCOTB_RESULTS_FILE="$TMP/fc.xml" \
+        ${2:+COCOTB_TEST_MODULES=$2} && cocotb_ok "$TMP/fc.xml"
+}
+for s in irq_la_dual fifo spi csr_bridge gpio crc clkdiv shifters isa proto top_integ; do
+    step "full: $s" full $s
+done
+step "full: chip torture"     full chip test_chip_torture
+step "full: fault injection"  full chip test_chip_whitebox
 if command -v verilator >/dev/null; then step "Pico host self-test" pico
 else printf '%-28sSKIP (install verilator)\n' "Pico host self-test"; fi
 

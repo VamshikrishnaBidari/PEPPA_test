@@ -1,0 +1,13 @@
+`verilator_config
+// Stage S1 Scoped Verilator Waivers for frozen commit c4e9cda (see reports/waivers.md)
+lint_off -rule DECLFILENAME    -file "*/src/sram_bb.v"                 -match "*RM_IHPSG13_1P_512x32_c2_bm_bist*"
+lint_off -rule PINCONNECTEMPTY -file "*/src/tt_um_protocol_emulator.v" -match "*'gpio_pin'*"
+lint_off -rule PINCONNECTEMPTY -file "*/src/tt_um_protocol_emulator.v" -match "*'gpio_pindir'*"
+lint_off -rule PINCONNECTEMPTY -file "*/src/tt_um_protocol_emulator.v" -match "*'sideset_pin'*"
+lint_off -rule UNUSEDSIGNAL    -file "*/src/irq_controller.v"          -match "*'tx_thr'*"
+lint_off -rule UNUSEDSIGNAL    -file "*/src/irq_controller.v"          -match "*'rx_thr'*"
+lint_off -rule UNUSEDSIGNAL    -file "*/src/irq_controller.v"          -match "*'retry_cfg'*"
+lint_off -rule UNUSEDSIGNAL    -file "*/src/irq_event_capture.v"       -match "*'clr_pending'*"
+lint_off -rule UNUSEDSIGNAL    -file "*/src/p4_fifo_dual.v"            -match "*'rr_mod'*"
+lint_off -rule UNUSEDSIGNAL    -file "*/src/phy_accel.v"               -match "*'adjust'*"
+lint_off -rule SYNCASYNCNET    -file "*/src/tt_um_protocol_emulator.v" -match "*'tt_um_protocol_emulator.rs'*"
