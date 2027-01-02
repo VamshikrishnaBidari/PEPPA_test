@@ -1,0 +1,15 @@
+port = "/dev/ttyACM0"
+quad = true                # data on ui[6:3] and uo[7:4]; false = plain 4-wire SPI
+project = 0                # your design's mux address on the shuttle
+
+[engine]
+link = 0x0241              # output armed, 8-bit threshold, LSB first
+div = 43                   # 40 MHz / (8 * 115200) = 43.403
+div_frac = 26411
+drive_mask = 0x1           # GPIO0 is an output
+
+[engine1]                   # used after `engine 1`
+link = 0x0241
+div = 43
+div_frac = 26411
+drive_mask = 0x1            # its GPIO0 = uio[4]

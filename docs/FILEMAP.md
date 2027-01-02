@@ -4,6 +4,7 @@
 tt_um_protocol_emulator.v        top: register map, error codes, pad gating
 - host_spi_ctrl_v2.v             SPI / quad SPI pins -> register bus
 - p4_fifo_dual.v                 TX/RX FIFOs of both engines on one SRAM
+- cg_cell.v                      clock gating cell
 - sram_bb.v                      empty shell of the SRAM macro (sim uses test/sram_model.v)
 - sequencer_phase3_12.v (x2)     one protocol engine
   - instr_mem_v4.v               32-word program memory
@@ -24,7 +25,7 @@ tt_um_protocol_emulator.v        top: register map, error codes, pad gating
   - irq_controller.v (x2): irq_regs.v, irq_event_capture.v, irq_watchdog.v, irq_recovery_fsm.v
   - la_top.v: la_regs.v, la_trigger.v, la_capture.v
 
-## In src/ but NOT in the GDS flow (left in place, not deleted)
+## In extra/rtl/, not in the GDS flow
 - Older versions: frame_config_v3, frame_lifecycle_v4, frame_stream_v4, isr_v4,
   osr_field_v4, osr_v4, osr_v5, sequencer_phase3_10, sequencer_phase3_11
 - Old trial tops: tt_um_phase310_trial, 311, 312

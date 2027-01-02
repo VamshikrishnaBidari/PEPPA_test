@@ -25,6 +25,21 @@ step "system: speed"        make -C test/system speed
 step "IRQ/LA sim"           bench test/irq_la/sim irq
 step "IRQ/LA old FIFO sim"  bench test/irq_la/sim/fifo oldfifo
 step "IRQ/LA static s0"     bash -c 'cd test/irq_la && python3 s0_validate.py'
+pico() {
+    cd tools/pioload && OUT="$TMP/vb" sim/build.sh && python3 - "$TMP/vb/virtual_board" <<'PY'
+import sys
+from pioload import bist
+from pioload.chip import Chip
+from pioload.link import Link
+for quad in (True, False):
+    rep = bist.run(Chip(Link(sim=sys.argv[1]), quad), 1)
+    print('quad' if quad else '4-wire', rep['status'], [t for t in rep['tests'] if t['verdict'] != 'PASS'])
+    if rep['status'] != 'PASS':
+        sys.exit(1)
+PY
+}
+if command -v verilator >/dev/null; then step "Pico host self-test" pico
+else printf '%-28sSKIP (install verilator)\n' "Pico host self-test"; fi
 
 echo; echo "Read/write timing:"
 sed 's/\x1b\[[0-9;]*m//g' "$LOG" | grep -E "write\+read|push one" | sed 's/.*tb_system *//'
