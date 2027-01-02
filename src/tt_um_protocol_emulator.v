@@ -498,13 +498,13 @@ module tt_um_protocol_emulator (
     wire partial1 = frame_end &&  bus_eng && fixed_burst && ((addr==7'h44 && fixed_tx_half1) || (addr==7'h40 && fixed_rx_part1!=0));
     wire [2:0] new_err0 = (spi_err && !bus_eng) ? spi_code :
         (wr0 && we0!=0) ? we0 :
-        (wr && addr==7'h72 && !bus_eng && we_g!=0) ? we_g :
+        (wr && global_sel && !bus_eng && we_g!=0) ? we_g :
         (rd_go && !bus_eng && !irq_la_sel && rd_err_mux!=0) ? rd_err_mux :
         (irq_wr_pending && !bus_eng && irq_la_csr_err) ? 3'd2 :
         (partial0 && !frame_bus_fail0) ? 3'd3 : 3'd0;
     wire [2:0] new_err1 = (spi_err && bus_eng) ? spi_code :
         (wr1 && we1!=0) ? we1 :
-        (wr && addr==7'h72 && bus_eng && we_g!=0) ? we_g :
+        (wr && global_sel && bus_eng && we_g!=0) ? we_g :
         (rd_go && bus_eng && !irq_la_sel && rd_err_mux!=0) ? rd_err_mux :
         (irq_wr_pending && bus_eng && irq_la_csr_err) ? 3'd2 :
         (partial1 && !frame_bus_fail1) ? 3'd3 : 3'd0;

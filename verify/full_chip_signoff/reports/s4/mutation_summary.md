@@ -4,7 +4,7 @@
 - **S2 Simulation Kill Score:** **51/56 (91.1%)**
 - **S3 Formal Kill Score (in-scope modules):** **24/39 (61.5%)**
 - **Combined S2 + S3 Kill Score:** **56/56 (100.0%)**
-- **Total Elapsed Time:** 80.3s (`S4_JOBS=4`)
+- **Total Elapsed Time:** 86.0s (`S4_JOBS=4`)
 
 | ID | File | Category | S2 | S3 | Combined | Description |
 | --- | --- | --- | :---: | :---: | :---: | --- |

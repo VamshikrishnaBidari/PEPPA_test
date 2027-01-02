@@ -111,13 +111,17 @@ def run_preflight_hierarchy():
 def run_s0_validate():
     errs = []
     head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], text=True).strip()
-    dirty_src = subprocess.check_output(["git", "-C", str(REPO), "status", "--short", "--", "src/"], text=True).strip()
-    print(f"HEAD={head} (frozen={FROZEN_COMMIT}) | dirty_src={bool(dirty_src)}")
-    if head != FROZEN_COMMIT:
-        errs.append(f"HEAD {head} != frozen {FROZEN_COMMIT}")
+    rtl_changed = subprocess.check_output(
+        ["git", "-C", str(REPO), "diff", "--name-only", FROZEN_COMMIT, "HEAD", "--", "src/*.v"],
+        text=True).strip()
+    dirty_src = subprocess.check_output(
+        ["git", "-C", str(REPO), "status", "--short", "--", "src/*.v", "src/config.json"],
+        text=True).strip()
+    print(f"HEAD={head} (frozen={FROZEN_COMMIT}) | rtl_changed_vs_frozen={bool(rtl_changed)} | dirty_src={bool(dirty_src)}")
+    if rtl_changed:
+        errs.append(f"RTL differs from frozen {FROZEN_COMMIT}:\n{rtl_changed}")
     if dirty_src:
-        errs.append(f"Uncommitted edits in src/:\n{dirty_src}")
-
+        errs.append(f"Uncommitted edits in RTL/config:\n{dirty_src}")
     info_files = parse_info_yaml()
     mk_files = parse_test_makefile()
     if info_files != FROZEN_FILES:

@@ -1,4 +1,4 @@
 ======== ABC command line "read_aiger /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/miter.aig; print_stats; strash; fraig; print_stats; sat -v"
-[1;37m/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/miter:[0m i/o = 4762/    1  lat =    0  and = 131186  lev =168
+[1;37m/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/miter:[0m i/o = 4762/    1  lat =    0  and = 131203  lev =168
 [1;37m/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s5/miter:[0m i/o = 4762/    1  lat =    0  and =      0  lev =  0
 UNSATISFIABLE  Time =     0.00 sec

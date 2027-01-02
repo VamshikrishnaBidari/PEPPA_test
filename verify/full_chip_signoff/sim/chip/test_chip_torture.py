@@ -567,11 +567,14 @@ async def test_06_malformed_spi_partial_bursts_jitter_and_bugs(dut):
     await spi.wr(0x4F, 0x1234, eng=0)
     idv = (await spi.rd(0x4F))[0]
     assert idv == 0x0402, f"RO 0x4F corrupted: 0x{idv:04x}"
-    b5 = (await spi.rd(0x4D, eng=0))[0]
-    if b5 == 0:
-        cocotb.log.warning("KNOWN_BUG_CONFIRMED: BUG-005 (write RO 0x4F leaves 0x4D last_err=0)")
-    else:
-        cocotb.log.info(f"BUG-005 FIXED or CHANGED: 0x4D={b5}")
+    b5_e0 = (await spi.rd(0x4D, eng=0))[0]
+    assert b5_e0 == 2, f"BUG-005 regression on E0: write RO 0x4F expected last_err=2, got {b5_e0}"
+    await spi.wr(0x4D, 1, eng=1)
+    await spi.wr(0x4F, 0x5678, eng=1)
+    assert (await spi.rd(0x4F))[0] == 0x0402
+    b5_e1 = (await spi.rd(0x4D, eng=1))[0]
+    assert b5_e1 == 2, f"BUG-005 regression on E1: write RO 0x4F expected last_err=2, got {b5_e1}"
+    cocotb.log.info("BUG-005 FIXED & VERIFIED on E0 & E1 (RO 0x4F write latches last_err=2)")
 
     for e in (0, 1):
         await spi.wr(0x00, *prog_echo(), eng=e)

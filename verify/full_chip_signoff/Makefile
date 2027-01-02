@@ -47,11 +47,7 @@ sim:
 	  export PYTHONPATH="$$(python3 -c 'import os, sysconfig; paths=(sysconfig.get_path("stdlib"), sysconfig.get_config_var("DESTSHARED"), sysconfig.get_path("purelib"), sysconfig.get_path("platlib")); print(os.pathsep.join(dict.fromkeys(path for path in paths if path)))')"; \
 	  for d in crc spi fifo clkdiv shifters gpio irq_la_dual csr_bridge proto isa top_integ; do \
 	    echo "=== SIM $$d ==="; \
-	    if [ "$$d" = "csr_bridge" ]; then \
-	      make -C sim/$$d SIM=icarus ICARUS_BIN_DIR="$$HOME/oss-cad-suite/libexec" || echo "WARN: $$d exited non-zero (check BUG-005 reproducer)"; \
-	    else \
-	      make -C sim/$$d SIM=icarus ICARUS_BIN_DIR="$$HOME/oss-cad-suite/libexec"; \
-	    fi; \
+	    make -C sim/$$d SIM=icarus ICARUS_BIN_DIR="$$HOME/oss-cad-suite/libexec"; \
 	  done; \
 	  python3 -u s2_coverage.py; \
 	} 2>&1 | tee $(REPORTS)/s2/sim.log
@@ -89,7 +85,12 @@ chip:
 	    SIM_BUILD="$$(pwd)/$(REPORTS)/s5/wb_build" \
 	    COCOTB_RESULTS_FILE="$$(pwd)/$(REPORTS)/s5/wb_results.xml" \
 	    2>&1 | tee $(REPORTS)/s5/whitebox.log; \
-	  echo "=== S5A-3: 2.5M-Cycle Verilator C++ Soak ==="; \
+	  echo "=== S5A-3: Build & Run 2.5M-Cycle Verilator C++ Soak ==="; \
+	  SOAK_SRCS="$$(tr ' ' '\n' < $(REPORTS)/s5/sources.txt | grep -v 'sram_bb\.v' | sed 's|^|$(ROOT)/|' | tr '\n' ' ')"; \
+	  verilator --cc --exe --build -j 2 --top-module tt_um_protocol_emulator \
+	    -Mdir $(REPORTS)/s5/soak_obj -DSIM -DFUNCTIONAL -Wno-fatal -CFLAGS -Os \
+	    $(ROOT)/test/sram_model.v $$SOAK_SRCS sim/chip/soak_top.cpp \
+	    2>&1 | tee $(REPORTS)/s5/soak_build.log; \
 	  $(REPORTS)/s5/soak_obj/Vtt_um_protocol_emulator 2>&1 | tee $(REPORTS)/s5/soak.log; \
 	  echo "=== S5B: Synthesis + Formal RTL-vs-Netlist LEC ==="; \
 	  env -u PYTHONHOME -u PYTHONPATH -u VIRTUAL_ENV bash -c "source ~/oss-cad-suite/environment && ./chip/lec.sh"; \

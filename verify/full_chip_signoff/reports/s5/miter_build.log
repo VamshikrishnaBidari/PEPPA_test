@@ -66,36 +66,36 @@ Optimizing module miter.
 
 5.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\miter'.
-Computing hashes of 62916 cells of `\miter'.
+Computing hashes of 62891 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-Computing hashes of 59743 cells of `\miter'.
+Computing hashes of 59722 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-Computing hashes of 59551 cells of `\miter'.
-Finding duplicate cells in `\miter'.
-Computing hashes of 59504 cells of `\miter'.
-Finding duplicate cells in `\miter'.
-Computing hashes of 59490 cells of `\miter'.
-Finding duplicate cells in `\miter'.
-Computing hashes of 59487 cells of `\miter'.
+Computing hashes of 59532 cells of `\miter'.
 Finding duplicate cells in `\miter'.
 Computing hashes of 59485 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-Computing hashes of 59484 cells of `\miter'.
+Computing hashes of 59471 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-Computing hashes of 59483 cells of `\miter'.
+Computing hashes of 59468 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-Computing hashes of 59482 cells of `\miter'.
+Computing hashes of 59466 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-Computing hashes of 59481 cells of `\miter'.
+Computing hashes of 59465 cells of `\miter'.
 Finding duplicate cells in `\miter'.
-<suppressed ~10305 debug messages>
-Removed a total of 3435 cells.
+Computing hashes of 59464 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 59463 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 59462 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~10287 debug messages>
+Removed a total of 3429 cells.
 
 5.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \miter..
-Removed 0 unused cells and 4197 unused wires.
+Removed 0 unused cells and 4191 unused wires.
 <suppressed ~2 debug messages>
 
 5.5. Finished fast OPT passes.
@@ -172,9 +172,9 @@ Running muxtree optimizer on module $paramod$constmap:82d13b1faa4b21cb1487e5b4dd
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$106369.
-    dead port 2/2 on $mux $procmux$106363.
-    dead port 2/2 on $mux $procmux$106357.
+    dead port 2/2 on $mux $procmux$106346.
+    dead port 2/2 on $mux $procmux$106340.
+    dead port 2/2 on $mux $procmux$106334.
 Removed 3 multiplexer ports.
 <suppressed ~5980 debug messages>
 
@@ -269,8 +269,8 @@ Running muxtree optimizer on module $paramod$constmap:587bfd344aba6fff5ae2fc198a
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$112749.
-    dead port 2/2 on $mux $procmux$112743.
+    dead port 2/2 on $mux $procmux$112726.
+    dead port 2/2 on $mux $procmux$112720.
 Removed 2 multiplexer ports.
 <suppressed ~934 debug messages>
 
@@ -462,24 +462,24 @@ Using template $paramod\_90_lcu_brent_kung\WIDTH=32'0000000000000000000000000000
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001111 for cells of type $fa.
 Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~100801 debug messages>
+<suppressed ~100782 debug messages>
 
 7. Executing AIGMAP pass (map logic to AIG).
-Module miter: replaced 112729 cells with 670294 new cells, skipped 103717 cells.
+Module miter: replaced 112695 cells with 670164 new cells, skipped 103732 cells.
   replaced 3 cell types:
-   38047 $_MUX_
-   39603 $_OR_
-   35079 $_XOR_
+   38057 $_MUX_
+   39567 $_OR_
+   35071 $_XOR_
   not replaced 3 cell types:
-   76961 $_AND_
-   26678 $_NOT_
+   76991 $_AND_
+   26663 $_NOT_
       78 $scopeinfo
 
 8. Executing SETUNDEF pass (replace undef values with defined constants).
 
 9. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \miter..
-Removed 96551 unused cells and 230313 unused wires.
+Removed 96551 unused cells and 230279 unused wires.
 <suppressed ~116430 debug messages>
 
 10. Printing statistics.
@@ -488,21 +488,21 @@ Removed 96551 unused cells and 230313 unused wires.
 
         +----------Local Count, excluding submodules.
         | 
-   611850 wires
-   689788 wire bits
+   611735 wires
+   689673 wire bits
     13402 public wires
     13567 public wire bits
      4718 ports
      4763 port bits
-   677460 cells
+   677345 cells
    295280   $_AND_
-   382180   $_NOT_
+   382065   $_NOT_
 
 11. Executing AIGER backend.
-Warning: Treating undriven bit miter.\in___ff_Q_3608 like $anyseq.
+Warning: Treating undriven bit miter.\in___ff_Q_3594 like $anyseq.
 Warning: Treating a total of 1 undriven bits in miter like $anyseq.
 
 Warnings: 2 unique messages, 2 total
-End of script. Logfile hash: 01afb04327, time: 8.12s, user: 14.85s, system: 1.77s, MEM: 1265.13 MB peak
+End of script. Logfile hash: c7f9feb19f, time: 11.09s, user: 20.43s, system: 2.62s, MEM: 1280.34 MB peak
 Yosys 0.72+51 (git sha1 8721d6128, Release, Clang /usr/bin/clang++ 21.1.8)
-Time spent: 47% 19x opt_clean (7 sec), 8% 1x techmap (1 sec), ...
+Time spent: 48% 19x opt_clean (10 sec), 8% 1x techmap (1 sec), ...

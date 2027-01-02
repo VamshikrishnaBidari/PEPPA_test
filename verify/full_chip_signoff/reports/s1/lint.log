@@ -1,149 +1,149 @@
 === Verilator -Wall: cg_cell (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.013 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.044 s (elab=0.008, cvt=0.002, bld=0.000); cpu 0.039 s on 1 threads; allocated 30.922 MB
+- Verilator: Walltime 0.122 s (elab=0.027, cvt=0.023, bld=0.000); cpu 0.085 s on 1 threads; allocated 30.539 MB
 
 === Verilator -Wall: clk_divider (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.025 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.045 s (elab=0.008, cvt=0.002, bld=0.000); cpu 0.039 s on 1 threads; allocated 30.980 MB
+- Verilator: Walltime 0.088 s (elab=0.020, cvt=0.004, bld=0.000); cpu 0.078 s on 1 threads; allocated 30.895 MB
 
 === Verilator -Wall: crc_engine (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.031 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.049 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.044 s on 1 threads; allocated 31.020 MB
+- Verilator: Walltime 0.106 s (elab=0.019, cvt=0.007, bld=0.000); cpu 0.092 s on 1 threads; allocated 30.871 MB
 
 === Verilator -Wall: decoder_v4 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.062 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.052 s (elab=0.009, cvt=0.006, bld=0.000); cpu 0.046 s on 1 threads; allocated 31.031 MB
+- Verilator: Walltime 0.108 s (elab=0.025, cvt=0.011, bld=0.000); cpu 0.098 s on 1 threads; allocated 30.938 MB
 
 === Verilator -Wall: frame_config_v4 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.074 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.051 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.044 s on 1 threads; allocated 30.980 MB
+- Verilator: Walltime 0.093 s (elab=0.021, cvt=0.007, bld=0.000); cpu 0.082 s on 1 threads; allocated 30.906 MB
 
 === Verilator -Wall: frame_lifecycle_v5 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.092 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.048 s (elab=0.009, cvt=0.005, bld=0.000); cpu 0.043 s on 1 threads; allocated 31.031 MB
+- Verilator: Walltime 0.103 s (elab=0.019, cvt=0.010, bld=0.000); cpu 0.092 s on 1 threads; allocated 30.941 MB
 
 === Verilator -Wall: frame_stream_v5 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.050 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.048 s (elab=0.008, cvt=0.002, bld=0.000); cpu 0.041 s on 1 threads; allocated 31.004 MB
+- Verilator: Walltime 0.096 s (elab=0.021, cvt=0.005, bld=0.000); cpu 0.085 s on 1 threads; allocated 30.914 MB
 
 === Verilator -Wall: gpio_pad_mux_v4 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.064 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.049 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.042 s on 1 threads; allocated 30.957 MB
+- Verilator: Walltime 0.100 s (elab=0.022, cvt=0.007, bld=0.000); cpu 0.088 s on 1 threads; allocated 30.926 MB
 
 === Verilator -Wall: host_spi_ctrl_v2 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.076 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.051 s (elab=0.009, cvt=0.005, bld=0.000); cpu 0.045 s on 1 threads; allocated 31.000 MB
+- Verilator: Walltime 0.108 s (elab=0.020, cvt=0.014, bld=0.000); cpu 0.098 s on 1 threads; allocated 30.922 MB
 
 === Verilator -Wall: instr_mem_v4 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.026 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.046 s (elab=0.009, cvt=0.002, bld=0.000); cpu 0.040 s on 1 threads; allocated 31.027 MB
+- Verilator: Walltime 0.085 s (elab=0.016, cvt=0.003, bld=0.000); cpu 0.075 s on 1 threads; allocated 30.949 MB
 
 === Verilator -Wall: irq_controller (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.173 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.053 s (elab=0.011, cvt=0.010, bld=0.000); cpu 0.049 s on 1 threads; allocated 31.379 MB
+- Verilator: Walltime 0.101 s (elab=0.019, cvt=0.018, bld=0.000); cpu 0.091 s on 1 threads; allocated 31.270 MB
 
 === Verilator -Wall: irq_event_capture (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.066 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.059 s (elab=0.020, cvt=0.004, bld=0.000); cpu 0.055 s on 1 threads; allocated 30.988 MB
+- Verilator: Walltime 0.094 s (elab=0.016, cvt=0.007, bld=0.000); cpu 0.083 s on 1 threads; allocated 30.918 MB
 
 === Verilator -Wall: irq_la_dual (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.389 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.089 s (elab=0.023, cvt=0.025, bld=0.000); cpu 0.083 s on 1 threads; allocated 31.816 MB
+- Verilator: Walltime 0.155 s (elab=0.024, cvt=0.059, bld=0.000); cpu 0.145 s on 1 threads; allocated 31.750 MB
 
 === Verilator -Wall: irq_recovery_fsm (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.075 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.051 s (elab=0.009, cvt=0.004, bld=0.000); cpu 0.045 s on 1 threads; allocated 31.000 MB
+- Verilator: Walltime 0.110 s (elab=0.017, cvt=0.012, bld=0.000); cpu 0.098 s on 1 threads; allocated 30.922 MB
 
 === Verilator -Wall: irq_regs (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.053 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.050 s (elab=0.008, cvt=0.003, bld=0.000); cpu 0.043 s on 1 threads; allocated 31.004 MB
+- Verilator: Walltime 0.086 s (elab=0.016, cvt=0.005, bld=0.000); cpu 0.076 s on 1 threads; allocated 30.922 MB
 
 === Verilator -Wall: irq_watchdog (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.033 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.045 s (elab=0.009, cvt=0.002, bld=0.000); cpu 0.039 s on 1 threads; allocated 31.008 MB
+- Verilator: Walltime 0.087 s (elab=0.015, cvt=0.004, bld=0.000); cpu 0.076 s on 1 threads; allocated 30.922 MB
 
 === Verilator -Wall: isa_extension_v4 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.042 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.048 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.042 s on 1 threads; allocated 31.008 MB
+- Verilator: Walltime 0.093 s (elab=0.016, cvt=0.005, bld=0.000); cpu 0.081 s on 1 threads; allocated 30.875 MB
 
 === Verilator -Wall: isr_v5 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.075 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.048 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.042 s on 1 threads; allocated 31.043 MB
+- Verilator: Walltime 0.087 s (elab=0.016, cvt=0.007, bld=0.000); cpu 0.076 s on 1 threads; allocated 31.016 MB
 
 === Verilator -Wall: la_capture (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.089 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.054 s (elab=0.009, cvt=0.005, bld=0.000); cpu 0.048 s on 1 threads; allocated 31.000 MB
+- Verilator: Walltime 0.096 s (elab=0.018, cvt=0.010, bld=0.000); cpu 0.086 s on 1 threads; allocated 30.945 MB
 
 === Verilator -Wall: la_regs (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.047 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.044 s (elab=0.008, cvt=0.002, bld=0.000); cpu 0.038 s on 1 threads; allocated 31.000 MB
+- Verilator: Walltime 0.092 s (elab=0.016, cvt=0.005, bld=0.000); cpu 0.081 s on 1 threads; allocated 30.922 MB
 
 === Verilator -Wall: la_top (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.113 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.057 s (elab=0.010, cvt=0.006, bld=0.000); cpu 0.050 s on 1 threads; allocated 31.102 MB
+- Verilator: Walltime 0.107 s (elab=0.030, cvt=0.012, bld=0.000); cpu 0.097 s on 1 threads; allocated 31.039 MB
 
 === Verilator -Wall: la_trigger (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.031 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.048 s (elab=0.009, cvt=0.002, bld=0.000); cpu 0.041 s on 1 threads; allocated 30.891 MB
+- Verilator: Walltime 0.084 s (elab=0.015, cvt=0.003, bld=0.000); cpu 0.075 s on 1 threads; allocated 30.918 MB
 
 === Verilator -Wall: osr_field_v5 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.110 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.047 s (elab=0.009, cvt=0.004, bld=0.000); cpu 0.041 s on 1 threads; allocated 31.156 MB
+- Verilator: Walltime 0.088 s (elab=0.017, cvt=0.007, bld=0.000); cpu 0.077 s on 1 threads; allocated 31.078 MB
 
 === Verilator -Wall: osr_v6 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.033 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.044 s (elab=0.009, cvt=0.002, bld=0.000); cpu 0.039 s on 1 threads; allocated 30.977 MB
+- Verilator: Walltime 0.090 s (elab=0.016, cvt=0.004, bld=0.000); cpu 0.080 s on 1 threads; allocated 30.945 MB
 
 === Verilator -Wall: p4_fifo_dual (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.281 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.064 s (elab=0.011, cvt=0.015, bld=0.000); cpu 0.058 s on 1 threads; allocated 31.352 MB
+- Verilator: Walltime 0.120 s (elab=0.020, cvt=0.030, bld=0.000); cpu 0.109 s on 1 threads; allocated 31.273 MB
 
 === Verilator -Wall: pc_control_v3 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.072 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.048 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.041 s on 1 threads; allocated 31.031 MB
+- Verilator: Walltime 0.083 s (elab=0.015, cvt=0.006, bld=0.000); cpu 0.073 s on 1 threads; allocated 30.945 MB
 
 === Verilator -Wall: phy_accel (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.083 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.051 s (elab=0.009, cvt=0.004, bld=0.000); cpu 0.044 s on 1 threads; allocated 30.992 MB
+- Verilator: Walltime 0.092 s (elab=0.017, cvt=0.008, bld=0.000); cpu 0.081 s on 1 threads; allocated 30.922 MB
 
 === Verilator -Wall: scratch_xy (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.085 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.049 s (elab=0.009, cvt=0.003, bld=0.000); cpu 0.044 s on 1 threads; allocated 31.027 MB
+- Verilator: Walltime 0.095 s (elab=0.017, cvt=0.006, bld=0.000); cpu 0.083 s on 1 threads; allocated 30.949 MB
 
 === Verilator -Wall: sequencer_phase3_12 (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 0.764 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.104 s (elab=0.019, cvt=0.046, bld=0.000); cpu 0.099 s on 1 threads; allocated 33.629 MB
+- Verilator: Walltime 0.254 s (elab=0.071, cvt=0.108, bld=0.000); cpu 0.242 s on 1 threads; allocated 33.547 MB
 
 === Verilator -Wall: tt_um_protocol_emulator (rc=0) ===
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-681-gd0b4a4a45 (mod)
 - Verilator: Built from 3.629 MB sources in 33 modules, into 1.633 MB in 7 C++ files needing 0.000 MB
-- Verilator: Walltime 0.230 s (elab=0.034, cvt=0.145, bld=0.000); cpu 0.223 s on 1 threads; allocated 44.328 MB
+- Verilator: Walltime 0.444 s (elab=0.060, cvt=0.292, bld=0.000); cpu 0.432 s on 1 threads; allocated 44.238 MB

@@ -1,57 +1,57 @@
 id,file,category,desc,s2_suite,s2_status,s2_detail,s3_suite,s3_status,s3_detail,combined,secs
-M01,crc_engine.v,bit-order,Swap reflected/non-reflected feedback tap,crc,KILLED,3/3_fail(test_standard_known_vectors),-,N/A,not_in_s3,KILLED,1.33
-M02,crc_engine.v,inverted,Invert polynomial XOR feedback polarity,crc,KILLED,3/3_fail(test_standard_known_vectors),-,N/A,not_in_s3,KILLED,1.37
-M03,crc_engine.v,bypass,Bypass width mask on residue match_ok,crc,KILLED,1/3_fail(test_constrained_random_crc),-,N/A,not_in_s3,KILLED,1.39
-M04,crc_engine.v,priority,Lose seed_en priority on coincident step_en,crc,KILLED,2/3_fail(test_edge_cases_and_icg_reset),-,N/A,not_in_s3,KILLED,1.37
-M05,clk_divider.v,bypass,Bypass div_int==0 silence guard,clkdiv,KILLED,2/2_fail(test_directed_divisors_and_live_chan),clk_divider,KILLED,bmc_cex,KILLED,1.66
-M06,clk_divider.v,boundary,Suppress fire when acc==0 (breaks div=1),clkdiv,KILLED,1/2_fail(test_directed_divisors_and_live_chan),clk_divider,KILLED,bmc_cex,KILLED,1.81
-M07,clk_divider.v,arith,Drop fractional remainder on tick fire,clkdiv,KILLED,2/2_fail(test_directed_divisors_and_live_chan),clk_divider,KILLED,bmc_cex,KILLED,1.61
-M08,clk_divider.v,reset,Reset tick to 1 instead of 0,clkdiv,SURVIVED,0/2_failed,clk_divider,KILLED,bmc_cex,KILLED,1.66
-M09,osr_v6.v,boundary,Off-by-one width clamp (31 instead of 32),shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,1.73
-M10,osr_v6.v,bypass,Bypass bits_left!=0 underflow guard on shift,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,1.8
-M11,osr_v6.v,bypass,Bypass empty-zeroing of bit_out,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,1.91
-M12,osr_v6.v,off-by-one,Decrement bits_left by 2 instead of 1,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,1.83
-M13,isr_v5.v,bypass,Bypass >32 saturation on load_width,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,1.87
-M14,isr_v5.v,bypass,Bypass >=32 saturation on multi_shift,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,1.79
-M15,isr_v5.v,bypass,Bypass <32 saturation on serial shift count,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,1.88
-M16,isr_v5.v,off-by-one,Off-by-one isr_full threshold at 31,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,1.79
-M17,frame_config_v4.v,bypass,Bypass 0xFFFF append_start fallback to crc_end,isa,SURVIVED,0/6_failed,frame_config_v4,KILLED,bmc_cex,KILLED,2.37
-M18,frame_config_v4.v,inverted,Invert dir_msb polarity on CSR 13 write,isa,KILLED,3/6_fail(test_all_opcodes_boundaries_stalls_w),frame_config_v4,KILLED,bmc_cex,KILLED,2.07
-M19,frame_config_v4.v,stuck,Stuck div_int write to constant 1,isa,SURVIVED,0/6_failed,frame_config_v4,KILLED,bmc_cex,KILLED,2.22
-M20,frame_config_v4.v,boundary,Drop MSB of bus_trap_pc on CSR 23 write,isa,KILLED,1/6_fail(test_coverage_closure_modes_traps_ir),frame_config_v4,KILLED,bmc_cex,KILLED,2.16
-M21,pc_control_v3.v,bypass,Bypass !trap_pending block on instr_execute_en,isa,SURVIVED,0/6_failed,pc_control_v3,KILLED,bmc_cex,KILLED,2.19
-M22,pc_control_v3.v,priority,Swap trap_pc0 and trap_pc1 vectors,isa,KILLED,1/6_fail(test_coverage_closure_modes_traps_ir),pc_control_v3,KILLED,bmc_cex,KILLED,2.36
-M23,pc_control_v3.v,off-by-one,Off-by-one wrap_top boundary (wrap_top-1),isa,KILLED,1/6_fail(test_all_opcodes_boundaries_stalls_w),pc_control_v3,KILLED,bmc_cex,KILLED,2.22
-M24,pc_control_v3.v,inverted,Invert JMP PIN condition,isa,SURVIVED,0/6_failed,pc_control_v3,KILLED,bmc_cex,KILLED,2.15
-M25,host_spi_ctrl_v2.v,bypass,Bypass fixed-mode FIFO address validation,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,12.52
-M26,host_spi_ctrl_v2.v,bypass,Bypass increment-mode address wrap check,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,12.72
-M27,host_spi_ctrl_v2.v,bypass,Suppress truncated-frame spi_err code 3,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,11.18
-M28,host_spi_ctrl_v2.v,stuck,Stuck increment burst address (no +1),spi,KILLED,3/3_fail(test_mode0_1wire_and_split_quad),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,3.77
-M29,host_spi_ctrl_v2.v,bypass,Bypass bus_err abort to FAILED state,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,KILLED,prove_cex,KILLED,13.9
-M30,gpio_pad_mux_v4.v,stuck,Drop preset_strobe high-pin preset,gpio,KILLED,1/2_fail(test_constrained_random_gpio_mux),-,N/A,not_in_s3,KILLED,1.55
-M31,gpio_pad_mux_v4.v,bypass,Bypass open-drain drive-low protection,gpio,KILLED,2/2_fail(test_open_drain_a1_tms_deglitch_and_),-,N/A,not_in_s3,KILLED,1.37
-M32,gpio_pad_mux_v4.v,bypass,Bypass JTAG aux pin conflict check,gpio,KILLED,2/2_fail(test_open_drain_a1_tms_deglitch_and_),-,N/A,not_in_s3,KILLED,1.52
-M33,gpio_pad_mux_v4.v,stuck,Drop Finding A1 pin_written tracking,gpio,KILLED,1/2_fail(test_constrained_random_gpio_mux),-,N/A,not_in_s3,KILLED,1.43
-M34,decoder_v4.v,off-by-one,Off-by-one illegal WAIT IRQ operand (<=8),isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,1.96
-M35,decoder_v4.v,bypass,Bypass OUT PINS operand==1 guard,isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,1.87
-M36,decoder_v4.v,stuck,Drop IN .RPT sub_op decode,isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.08
-M37,frame_lifecycle_v5.v,stuck,Suppress RX CRC mismatch result_status[4],isa,KILLED,1/6_fail(test_descriptor_frames_phy_and_all_f),-,N/A,not_in_s3,KILLED,1.96
-M38,frame_lifecycle_v5.v,stuck,Suppress PHY error result_status[5],isa,KILLED,1/6_fail(test_descriptor_frames_phy_and_all_f),-,N/A,not_in_s3,KILLED,2.26
-M39,frame_lifecycle_v5.v,off-by-one,Off-by-one frame_last boundary (length vs length-1),isa,KILLED,1/6_fail(test_descriptor_frames_phy_and_all_f),-,N/A,not_in_s3,KILLED,2.18
-M40,phy_accel.v,off-by-one,Off-by-one default bit-stuff limit (6 vs 5),isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.69
-M41,phy_accel.v,off-by-one,Off-by-one needs_stuff trigger (> instead of >=),isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.2
-M42,phy_accel.v,stuck,Drop PHY error_sticky clear strobe,isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.11
-M43,p4_fifo_dual.v,arbiter,Stuck urgent arbiter turn on E0 (fairness fault),fifo,KILLED,1/4_fail(test_s4_arbiter_turn_and_rr_wrap),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,13.05
-M44,p4_fifo_dual.v,arbiter,Off-by-one round-robin modulo wrap (>6 vs >=6),fifo,KILLED,1/4_fail(test_s4_arbiter_turn_and_rr_wrap),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,12.05
-M45,p4_fifo_dual.v,isolation,E1 RX write clobbers E0 SRAM bank (addr[8]=0),fifo,KILLED,3/4_fail(test_exact_128tx_64rx_boundaries_ove),p4_fifo_dual,KILLED,bmc_cex,KILLED,2.95
-M46,p4_fifo_dual.v,rollback,Drop E0 atomic RX rollback pointer rewind,fifo,KILLED,2/4_fail(test_atomic_rx_rollback_commit_flush),p4_fifo_dual,KILLED,bmc_cex,KILLED,4.85
-M47,p4_fifo_dual.v,boundary,Bypass E0 TX capacity-full overflow guard,fifo,KILLED,1/4_fail(test_exact_128tx_64rx_boundaries_ove),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,13.13
-M48,p4_fifo_dual.v,arbiter,Drop E1 RX write grant in arbiter,fifo,KILLED,3/4_fail(test_exact_128tx_64rx_boundaries_ove),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,12.94
-M49,irq_la_dual.v,isolation,E1 IRQ CSR writes leak into E0 (drop ~csr_eng),irq_la_dual,KILLED,2/7_fail(test_dual_csr_defaults_isolation_and),irq_la_dual,KILLED,bmc_cex,KILLED,4.08
-M50,irq_la_dual.v,isolation,Shared LA event leaks to E0 when watching E1,irq_la_dual,KILLED,1/7_fail(test_s4_la_event_iso_and_wr_allow1),irq_la_dual,SURVIVED,all_formal_pass,KILLED,7.52
-M51,irq_la_dual.v,isolation,LA fault_trigger mux stuck on E0,irq_la_dual,KILLED,1/7_fail(test_modified_irq_event_capture_la_d),irq_la_dual,SURVIVED,all_formal_pass,KILLED,8.08
-M52,irq_la_dual.v,bypass,Bypass E1 IRQ CSR write-allow gate,irq_la_dual,KILLED,1/7_fail(test_s4_la_event_iso_and_wr_allow1),irq_la_dual,SURVIVED,all_formal_pass,KILLED,6.74
-M53,tt_um_protocol_emulator.v,isolation,Bypass armed1 gate on E1 GPIO OE,top_integ,KILLED,1/3_fail(test_s4_armed1_oe_and_qspi_cs_squelc),top_reset_iso,SURVIVED,all_formal_pass,KILLED,24.68
-M54,tt_um_protocol_emulator.v,stuck,Break E0->E1 Sync-IRQ cross-trigger,top_integ,KILLED,1/3_fail(test_sync_irq_live_dual_recovery_and),top_reset_iso,SURVIVED,all_formal_pass,KILLED,20.45
-M55,tt_um_protocol_emulator.v,pin-safety,Bypass ~ui_in[0] CS_N gate on QSPI DO,top_integ,KILLED,1/3_fail(test_s4_armed1_oe_and_qspi_cs_squelc),top_reset_iso,SURVIVED,all_formal_pass,KILLED,26.09
-M56,tt_um_protocol_emulator.v,isolation,E0 CSR writes leak into E1 at top level,top_integ,KILLED,1/3_fail(test_sync_irq_live_dual_recovery_and),top_reset_iso,SURVIVED,all_formal_pass,KILLED,24.67
+M01,crc_engine.v,bit-order,Swap reflected/non-reflected feedback tap,crc,KILLED,3/3_fail(test_standard_known_vectors),-,N/A,not_in_s3,KILLED,1.97
+M02,crc_engine.v,inverted,Invert polynomial XOR feedback polarity,crc,KILLED,3/3_fail(test_standard_known_vectors),-,N/A,not_in_s3,KILLED,1.97
+M03,crc_engine.v,bypass,Bypass width mask on residue match_ok,crc,KILLED,1/3_fail(test_constrained_random_crc),-,N/A,not_in_s3,KILLED,1.99
+M04,crc_engine.v,priority,Lose seed_en priority on coincident step_en,crc,KILLED,2/3_fail(test_edge_cases_and_icg_reset),-,N/A,not_in_s3,KILLED,1.99
+M05,clk_divider.v,bypass,Bypass div_int==0 silence guard,clkdiv,KILLED,2/2_fail(test_directed_divisors_and_live_chan),clk_divider,KILLED,bmc_cex,KILLED,2.47
+M06,clk_divider.v,boundary,Suppress fire when acc==0 (breaks div=1),clkdiv,KILLED,1/2_fail(test_directed_divisors_and_live_chan),clk_divider,KILLED,bmc_cex,KILLED,2.53
+M07,clk_divider.v,arith,Drop fractional remainder on tick fire,clkdiv,KILLED,2/2_fail(test_directed_divisors_and_live_chan),clk_divider,KILLED,bmc_cex,KILLED,2.47
+M08,clk_divider.v,reset,Reset tick to 1 instead of 0,clkdiv,SURVIVED,0/2_failed,clk_divider,KILLED,bmc_cex,KILLED,2.49
+M09,osr_v6.v,boundary,Off-by-one width clamp (31 instead of 32),shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,2.64
+M10,osr_v6.v,bypass,Bypass bits_left!=0 underflow guard on shift,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,2.67
+M11,osr_v6.v,bypass,Bypass empty-zeroing of bit_out,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,2.76
+M12,osr_v6.v,off-by-one,Decrement bits_left by 2 instead of 1,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),osr_v6,KILLED,bmc_cex,KILLED,2.77
+M13,isr_v5.v,bypass,Bypass >32 saturation on load_width,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,2.75
+M14,isr_v5.v,bypass,Bypass >=32 saturation on multi_shift,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,2.72
+M15,isr_v5.v,bypass,Bypass <32 saturation on serial shift count,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,2.7
+M16,isr_v5.v,off-by-one,Off-by-one isr_full threshold at 31,shifters,KILLED,1/2_fail(test_osr_v6_and_isr_v5_directed_and_),isr_v5,KILLED,bmc_cex,KILLED,2.7
+M17,frame_config_v4.v,bypass,Bypass 0xFFFF append_start fallback to crc_end,isa,SURVIVED,0/6_failed,frame_config_v4,KILLED,bmc_cex,KILLED,2.97
+M18,frame_config_v4.v,inverted,Invert dir_msb polarity on CSR 13 write,isa,KILLED,3/6_fail(test_all_opcodes_boundaries_stalls_w),frame_config_v4,KILLED,bmc_cex,KILLED,2.97
+M19,frame_config_v4.v,stuck,Stuck div_int write to constant 1,isa,SURVIVED,0/6_failed,frame_config_v4,KILLED,bmc_cex,KILLED,3.06
+M20,frame_config_v4.v,boundary,Drop MSB of bus_trap_pc on CSR 23 write,isa,KILLED,1/6_fail(test_coverage_closure_modes_traps_ir),frame_config_v4,KILLED,bmc_cex,KILLED,3.03
+M21,pc_control_v3.v,bypass,Bypass !trap_pending block on instr_execute_en,isa,SURVIVED,0/6_failed,pc_control_v3,KILLED,bmc_cex,KILLED,3.03
+M22,pc_control_v3.v,priority,Swap trap_pc0 and trap_pc1 vectors,isa,KILLED,1/6_fail(test_coverage_closure_modes_traps_ir),pc_control_v3,KILLED,bmc_cex,KILLED,3.02
+M23,pc_control_v3.v,off-by-one,Off-by-one wrap_top boundary (wrap_top-1),isa,KILLED,1/6_fail(test_all_opcodes_boundaries_stalls_w),pc_control_v3,KILLED,bmc_cex,KILLED,3.01
+M24,pc_control_v3.v,inverted,Invert JMP PIN condition,isa,SURVIVED,0/6_failed,pc_control_v3,KILLED,bmc_cex,KILLED,3.0
+M25,host_spi_ctrl_v2.v,bypass,Bypass fixed-mode FIFO address validation,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,14.75
+M26,host_spi_ctrl_v2.v,bypass,Bypass increment-mode address wrap check,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,12.51
+M27,host_spi_ctrl_v2.v,bypass,Suppress truncated-frame spi_err code 3,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,12.37
+M28,host_spi_ctrl_v2.v,stuck,Stuck increment burst address (no +1),spi,KILLED,3/3_fail(test_mode0_1wire_and_split_quad),host_spi_ctrl_v2,SURVIVED,all_formal_pass,KILLED,5.01
+M29,host_spi_ctrl_v2.v,bypass,Bypass bus_err abort to FAILED state,spi,KILLED,1/3_fail(test_errors_truncation_extra_clks_an),host_spi_ctrl_v2,KILLED,prove_cex,KILLED,14.31
+M30,gpio_pad_mux_v4.v,stuck,Drop preset_strobe high-pin preset,gpio,KILLED,1/2_fail(test_constrained_random_gpio_mux),-,N/A,not_in_s3,KILLED,1.95
+M31,gpio_pad_mux_v4.v,bypass,Bypass open-drain drive-low protection,gpio,KILLED,2/2_fail(test_open_drain_a1_tms_deglitch_and_),-,N/A,not_in_s3,KILLED,2.01
+M32,gpio_pad_mux_v4.v,bypass,Bypass JTAG aux pin conflict check,gpio,KILLED,2/2_fail(test_open_drain_a1_tms_deglitch_and_),-,N/A,not_in_s3,KILLED,2.03
+M33,gpio_pad_mux_v4.v,stuck,Drop Finding A1 pin_written tracking,gpio,KILLED,1/2_fail(test_constrained_random_gpio_mux),-,N/A,not_in_s3,KILLED,1.97
+M34,decoder_v4.v,off-by-one,Off-by-one illegal WAIT IRQ operand (<=8),isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.46
+M35,decoder_v4.v,bypass,Bypass OUT PINS operand==1 guard,isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.52
+M36,decoder_v4.v,stuck,Drop IN .RPT sub_op decode,isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.6
+M37,frame_lifecycle_v5.v,stuck,Suppress RX CRC mismatch result_status[4],isa,KILLED,1/6_fail(test_descriptor_frames_phy_and_all_f),-,N/A,not_in_s3,KILLED,2.54
+M38,frame_lifecycle_v5.v,stuck,Suppress PHY error result_status[5],isa,KILLED,1/6_fail(test_descriptor_frames_phy_and_all_f),-,N/A,not_in_s3,KILLED,2.62
+M39,frame_lifecycle_v5.v,off-by-one,Off-by-one frame_last boundary (length vs length-1),isa,KILLED,1/6_fail(test_descriptor_frames_phy_and_all_f),-,N/A,not_in_s3,KILLED,2.4
+M40,phy_accel.v,off-by-one,Off-by-one default bit-stuff limit (6 vs 5),isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.46
+M41,phy_accel.v,off-by-one,Off-by-one needs_stuff trigger (> instead of >=),isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.57
+M42,phy_accel.v,stuck,Drop PHY error_sticky clear strobe,isa,KILLED,1/6_fail(test_s4_mutant_killers_decoder_and_p),-,N/A,not_in_s3,KILLED,2.5
+M43,p4_fifo_dual.v,arbiter,Stuck urgent arbiter turn on E0 (fairness fault),fifo,KILLED,1/4_fail(test_s4_arbiter_turn_and_rr_wrap),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,11.01
+M44,p4_fifo_dual.v,arbiter,Off-by-one round-robin modulo wrap (>6 vs >=6),fifo,KILLED,1/4_fail(test_s4_arbiter_turn_and_rr_wrap),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,11.72
+M45,p4_fifo_dual.v,isolation,E1 RX write clobbers E0 SRAM bank (addr[8]=0),fifo,KILLED,3/4_fail(test_exact_128tx_64rx_boundaries_ove),p4_fifo_dual,KILLED,bmc_cex,KILLED,3.33
+M46,p4_fifo_dual.v,rollback,Drop E0 atomic RX rollback pointer rewind,fifo,KILLED,2/4_fail(test_atomic_rx_rollback_commit_flush),p4_fifo_dual,KILLED,bmc_cex,KILLED,5.21
+M47,p4_fifo_dual.v,boundary,Bypass E0 TX capacity-full overflow guard,fifo,KILLED,1/4_fail(test_exact_128tx_64rx_boundaries_ove),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,11.47
+M48,p4_fifo_dual.v,arbiter,Drop E1 RX write grant in arbiter,fifo,KILLED,3/4_fail(test_exact_128tx_64rx_boundaries_ove),p4_fifo_dual,SURVIVED,all_formal_pass,KILLED,12.31
+M49,irq_la_dual.v,isolation,E1 IRQ CSR writes leak into E0 (drop ~csr_eng),irq_la_dual,KILLED,2/7_fail(test_dual_csr_defaults_isolation_and),irq_la_dual,KILLED,bmc_cex,KILLED,4.63
+M50,irq_la_dual.v,isolation,Shared LA event leaks to E0 when watching E1,irq_la_dual,KILLED,1/7_fail(test_s4_la_event_iso_and_wr_allow1),irq_la_dual,SURVIVED,all_formal_pass,KILLED,7.71
+M51,irq_la_dual.v,isolation,LA fault_trigger mux stuck on E0,irq_la_dual,KILLED,1/7_fail(test_modified_irq_event_capture_la_d),irq_la_dual,SURVIVED,all_formal_pass,KILLED,7.6
+M52,irq_la_dual.v,bypass,Bypass E1 IRQ CSR write-allow gate,irq_la_dual,KILLED,1/7_fail(test_s4_la_event_iso_and_wr_allow1),irq_la_dual,SURVIVED,all_formal_pass,KILLED,7.28
+M53,tt_um_protocol_emulator.v,isolation,Bypass armed1 gate on E1 GPIO OE,top_integ,KILLED,1/3_fail(test_s4_armed1_oe_and_qspi_cs_squelc),top_reset_iso,SURVIVED,all_formal_pass,KILLED,22.86
+M54,tt_um_protocol_emulator.v,stuck,Break E0->E1 Sync-IRQ cross-trigger,top_integ,KILLED,1/3_fail(test_sync_irq_live_dual_recovery_and),top_reset_iso,SURVIVED,all_formal_pass,KILLED,24.61
+M55,tt_um_protocol_emulator.v,pin-safety,Bypass ~ui_in[0] CS_N gate on QSPI DO,top_integ,KILLED,1/3_fail(test_s4_armed1_oe_and_qspi_cs_squelc),top_reset_iso,SURVIVED,all_formal_pass,KILLED,25.59
+M56,tt_um_protocol_emulator.v,isolation,E0 CSR writes leak into E1 at top level,top_integ,KILLED,1/3_fail(test_sync_irq_live_dual_recovery_and),top_reset_iso,SURVIVED,all_formal_pass,KILLED,23.3

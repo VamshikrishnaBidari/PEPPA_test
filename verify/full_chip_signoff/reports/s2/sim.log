@@ -1,6 +1,8 @@
 === SIM crc ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/crc'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_build/sim.vvp -s crc_engine -g2012 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/crc_engine.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_results.xml
 COCOTB_TEST_MODULES=test_crc_engine COCOTB_TESTCASE=  COCOTB_TOPLEVEL=crc_engine TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/crc_build/sim.vvp   
@@ -8,7 +10,7 @@ COCOTB_TEST_MODULES=test_crc_engine COCOTB_TESTCASE=  COCOTB_TOPLEVEL=crc_engine
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557170
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721840
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -22,16 +24,18 @@ COCOTB_TEST_MODULES=test_crc_engine COCOTB_TESTCASE=  COCOTB_TOPLEVEL=crc_engine
  31937.50ns INFO     cocotb.regression                  *******************************************************************************************************
                                                         ** TEST                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *******************************************************************************************************
-                                                        ** test_crc_engine.test_standard_known_vectors     PASS       15400.00           0.02     782067.54  **
-                                                        ** test_crc_engine.test_edge_cases_and_icg_reset   PASS        3962.50           0.01     752726.53  **
-                                                        ** test_crc_engine.test_constrained_random_crc     PASS       12575.00           0.03     428233.40  **
+                                                        ** test_crc_engine.test_standard_known_vectors     PASS       15400.00           0.04     394902.39  **
+                                                        ** test_crc_engine.test_edge_cases_and_icg_reset   PASS        3962.50           0.01     437241.62  **
+                                                        ** test_crc_engine.test_constrained_random_crc     PASS       12575.00           0.04     321306.21  **
                                                         *******************************************************************************************************
-                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                               31937.50           0.06     579973.27  **
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                               31937.50           0.09     359429.92  **
                                                         *******************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/crc'
 === SIM spi ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/spi'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/spi_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/spi_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/spi_build/sim.vvp -s host_spi_ctrl_v2 -g2012 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/spi_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/host_spi_ctrl_v2.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/spi_results.xml
 COCOTB_TEST_MODULES=test_host_spi COCOTB_TESTCASE=  COCOTB_TOPLEVEL=host_spi_ctrl_v2 TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/spi_build/sim.vvp   
@@ -39,7 +43,7 @@ COCOTB_TEST_MODULES=test_host_spi COCOTB_TESTCASE=  COCOTB_TOPLEVEL=host_spi_ctr
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557171
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721842
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -53,16 +57,18 @@ COCOTB_TEST_MODULES=test_host_spi COCOTB_TESTCASE=  COCOTB_TOPLEVEL=host_spi_ctr
 3381525.00ns INFO     cocotb.regression                  ***********************************************************************************************************************
                                                         ** TEST                                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ***********************************************************************************************************************
-                                                        ** test_host_spi.test_mode0_1wire_and_split_quad                   PASS     1062175.00           1.94     547057.42  **
-                                                        ** test_host_spi.test_errors_truncation_extra_clks_and_modes1to3   PASS      466750.00           0.85     551201.48  **
-                                                        ** test_host_spi.test_constrained_random_spi                       PASS     1852600.00           3.39     547246.40  **
+                                                        ** test_host_spi.test_mode0_1wire_and_split_quad                   PASS     1062175.00           2.24     473951.71  **
+                                                        ** test_host_spi.test_errors_truncation_extra_clks_and_modes1to3   PASS      466750.00           0.82     569165.01  **
+                                                        ** test_host_spi.test_constrained_random_spi                       PASS     1852600.00           3.49     530743.68  **
                                                         ***********************************************************************************************************************
-                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                             3381525.00           6.17     547629.91  **
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                             3381525.00           6.55     516007.50  **
                                                         ***********************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/spi'
 === SIM fifo ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/fifo'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/fifo_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/fifo_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/fifo_build/sim.vvp -s tb_fifo_sram -g2012 -DSIM -DFUNCTIONAL -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/fifo_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/sram_model.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/p4_fifo_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/fifo/tb_fifo_sram.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/fifo_results.xml
 COCOTB_TEST_MODULES=test_p4_fifo_dual COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_fifo_sram TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/fifo_build/sim.vvp   
@@ -70,31 +76,37 @@ COCOTB_TEST_MODULES=test_p4_fifo_dual COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_fifo_
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557178
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721850
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
-     0.00ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_exact_128tx_64rx_boundaries_overflow_underflow (1/3)
+     0.00ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_exact_128tx_64rx_boundaries_overflow_underflow (1/4)
  26237.50ns INFO     cocotb.regression                  test_p4_fifo_dual.test_exact_128tx_64rx_boundaries_overflow_underflow passed
- 26237.50ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_atomic_rx_rollback_commit_flush_and_reset_nonempty (2/3)
+ 26237.50ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_atomic_rx_rollback_commit_flush_and_reset_nonempty (2/4)
  28525.00ns INFO     cocotb.regression                  test_p4_fifo_dual.test_atomic_rx_rollback_commit_flush_and_reset_nonempty passed
- 28525.00ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_multi_wrap_and_constrained_random_dual_contention (3/3)
+ 28525.00ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_multi_wrap_and_constrained_random_dual_contention (3/4)
  28525.00ns INFO     test                               Running 5000-cycle dual-engine SRAM FIFO constrained-random test seed=0x52f1f0
 223587.50ns INFO     test                               Dual SRAM FIFO 5000-cyc random PASS: {'tx_push': [89, 122], 'tx_pop': [70, 97], 'rx_push': [656, 655], 'rx_pop': [546, 530], 'commit': [69, 77], 'rollback': [45, 54], 'flush': [35, 43]}
 223587.50ns INFO     cocotb.regression                  test_p4_fifo_dual.test_multi_wrap_and_constrained_random_dual_contention passed
-223587.50ns INFO     cocotb.regression                  ***********************************************************************************************************************************
+223587.50ns INFO     cocotb.regression                  running test_p4_fifo_dual.test_s4_arbiter_turn_and_rr_wrap (4/4)
+                                                            Adversarial Stage S4 killers for p4_fifo_dual arbiter fairness (M43) and rr_mod wrap (M44).
+225250.00ns INFO     cocotb.regression                  test_p4_fifo_dual.test_s4_arbiter_turn_and_rr_wrap passed
+225250.00ns INFO     cocotb.regression                  ***********************************************************************************************************************************
                                                         ** TEST                                                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ***********************************************************************************************************************************
-                                                        ** test_p4_fifo_dual.test_exact_128tx_64rx_boundaries_overflow_underflow       PASS       26237.50           0.15     170949.24  **
-                                                        ** test_p4_fifo_dual.test_atomic_rx_rollback_commit_flush_and_reset_nonempty   PASS        2287.50           0.01     184802.15  **
-                                                        ** test_p4_fifo_dual.test_multi_wrap_and_constrained_random_dual_contention    PASS      195062.50           1.13     173265.70  **
+                                                        ** test_p4_fifo_dual.test_exact_128tx_64rx_boundaries_overflow_underflow       PASS       26237.50           0.24     108947.68  **
+                                                        ** test_p4_fifo_dual.test_atomic_rx_rollback_commit_flush_and_reset_nonempty   PASS        2287.50           0.02     124547.04  **
+                                                        ** test_p4_fifo_dual.test_multi_wrap_and_constrained_random_dual_contention    PASS      195062.50           1.11     175739.88  **
+                                                        ** test_p4_fifo_dual.test_s4_arbiter_turn_and_rr_wrap                          PASS        1662.50           0.00     593136.32  **
                                                         ***********************************************************************************************************************************
-                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                                          223587.50           1.29     172982.80  **
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                          225250.00           1.37     163981.50  **
                                                         ***********************************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/fifo'
 === SIM clkdiv ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/clkdiv'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/clkdiv_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/clkdiv_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/clkdiv_build/sim.vvp -s clk_divider -g2012 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/clkdiv_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/clk_divider.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/clkdiv_results.xml
 COCOTB_TEST_MODULES=test_clk_divider COCOTB_TESTCASE=  COCOTB_TOPLEVEL=clk_divider TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/clkdiv_build/sim.vvp   
@@ -102,7 +114,7 @@ COCOTB_TEST_MODULES=test_clk_divider COCOTB_TESTCASE=  COCOTB_TOPLEVEL=clk_divid
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557180
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721854
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -114,15 +126,17 @@ COCOTB_TEST_MODULES=test_clk_divider COCOTB_TESTCASE=  COCOTB_TOPLEVEL=clk_divid
  34325.00ns INFO     cocotb.regression                  ******************************************************************************************************************
                                                         ** TEST                                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ******************************************************************************************************************
-                                                        ** test_clk_divider.test_directed_divisors_and_live_changes   PASS        9225.00           0.01     823975.66  **
-                                                        ** test_clk_divider.test_constrained_random_clkdiv            PASS       25100.00           0.03     744955.60  **
+                                                        ** test_clk_divider.test_directed_divisors_and_live_changes   PASS        9225.00           0.02     504501.69  **
+                                                        ** test_clk_divider.test_constrained_random_clkdiv            PASS       25100.00           0.06     401025.62  **
                                                         ******************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                          34325.00           0.05     755831.77  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                          34325.00           0.08     419157.63  **
                                                         ******************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/clkdiv'
 === SIM shifters ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/shifters'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_build/sim.vvp -s tb_shifters -g2012 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_v6.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_field_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isr_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/shifters/tb_shifters.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_results.xml
 COCOTB_TEST_MODULES=test_shifters COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_shifters TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/shifters_build/sim.vvp   
@@ -130,7 +144,7 @@ COCOTB_TEST_MODULES=test_shifters COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_shifters 
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557181
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721856
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -142,15 +156,17 @@ COCOTB_TEST_MODULES=test_shifters COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb_shifters 
  39637.50ns INFO     cocotb.regression                  ******************************************************************************************************************
                                                         ** TEST                                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ******************************************************************************************************************
-                                                        ** test_shifters.test_osr_field_v5_boundaries_and_random      PASS       16612.50           0.05     339232.90  **
-                                                        ** test_shifters.test_osr_v6_and_isr_v5_directed_and_random   PASS       23025.00           0.08     280053.44  **
+                                                        ** test_shifters.test_osr_field_v5_boundaries_and_random      PASS       16612.50           0.07     231094.94  **
+                                                        ** test_shifters.test_osr_v6_and_isr_v5_directed_and_random   PASS       23025.00           0.13     171156.37  **
                                                         ******************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                          39637.50           0.13     300601.44  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                          39637.50           0.21     190953.19  **
                                                         ******************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/shifters'
 === SIM gpio ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/gpio'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/gpio_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/gpio_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/gpio_build/sim.vvp -s gpio_pad_mux_v4 -g2012 -Pgpio_pad_mux_v4.JTAG_TMS_ENABLE=1 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/gpio_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/gpio_pad_mux_v4.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/gpio_results.xml
 COCOTB_TEST_MODULES=test_gpio_pad_mux COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gpio_pad_mux_v4 TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/gpio_build/sim.vvp   
@@ -158,7 +174,7 @@ COCOTB_TEST_MODULES=test_gpio_pad_mux COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gpio_pad
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557183
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721858
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -170,15 +186,17 @@ COCOTB_TEST_MODULES=test_gpio_pad_mux COCOTB_TESTCASE=  COCOTB_TOPLEVEL=gpio_pad
  13500.00ns INFO     cocotb.regression                  ************************************************************************************************************************
                                                         ** TEST                                                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ************************************************************************************************************************
-                                                        ** test_gpio_pad_mux.test_open_drain_a1_tms_deglitch_and_i2c_trap   PASS         912.50           0.01     160331.85  **
-                                                        ** test_gpio_pad_mux.test_constrained_random_gpio_mux               PASS       12587.50           0.06     221078.96  **
+                                                        ** test_gpio_pad_mux.test_open_drain_a1_tms_deglitch_and_i2c_trap   PASS         912.50           0.01     131590.69  **
+                                                        ** test_gpio_pad_mux.test_constrained_random_gpio_mux               PASS       12587.50           0.08     151072.57  **
                                                         ************************************************************************************************************************
-                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                                13500.00           0.06     213278.24  **
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                                13500.00           0.09     147709.01  **
                                                         ************************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/gpio'
 === SIM irq_la_dual ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/irq_la_dual'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/irq_la_dual_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/irq_la_dual_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/irq_la_dual_build/sim.vvp -s irq_la_dual -g2012 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/irq_la_dual_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_watchdog.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_recovery_fsm.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_trigger.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_top.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_la_dual.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/irq_la_dual_results.xml
 COCOTB_TEST_MODULES=test_irq_la_dual COCOTB_TESTCASE=  COCOTB_TOPLEVEL=irq_la_dual TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/irq_la_dual_build/sim.vvp   
@@ -186,35 +204,45 @@ COCOTB_TEST_MODULES=test_irq_la_dual COCOTB_TESTCASE=  COCOTB_TOPLEVEL=irq_la_du
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557184
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721860
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
-     0.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_csr_defaults_isolation_and_wr_allow (1/5)
+     0.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_csr_defaults_isolation_and_wr_allow (1/7)
    737.50ns INFO     cocotb.regression                  test_irq_la_dual.test_dual_csr_defaults_isolation_and_wr_allow passed
-   737.50ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_irq_mask_w1c_watermarks_and_simultaneous_pins (2/5)
+   737.50ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_irq_mask_w1c_watermarks_and_simultaneous_pins (2/7)
   1725.00ns INFO     cocotb.regression                  test_irq_la_dual.test_dual_irq_mask_w1c_watermarks_and_simultaneous_pins passed
-  1725.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_watchdog_and_tier1_tier2_isolation (3/5)
+  1725.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_watchdog_and_tier1_tier2_isolation (3/7)
   3912.50ns INFO     cocotb.regression                  test_irq_la_dual.test_dual_watchdog_and_tier1_tier2_isolation passed
-  3912.50ns INFO     cocotb.regression                  running test_irq_la_dual.test_modified_irq_event_capture_la_dedup_and_shared_la_eng_sel (4/5)
+  3912.50ns INFO     cocotb.regression                  running test_irq_la_dual.test_modified_irq_event_capture_la_dedup_and_shared_la_eng_sel (4/7)
   5425.00ns INFO     cocotb.regression                  test_irq_la_dual.test_modified_irq_event_capture_la_dedup_and_shared_la_eng_sel passed
-  5425.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_abort_promotion_zero_retry_timeout_and_manual_controls (5/5)
+  5425.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_dual_abort_promotion_zero_retry_timeout_and_manual_controls (5/7)
   9637.50ns INFO     cocotb.regression                  test_irq_la_dual.test_dual_abort_promotion_zero_retry_timeout_and_manual_controls passed
-  9637.50ns INFO     cocotb.regression                  *******************************************************************************************************************************************
+  9637.50ns INFO     cocotb.regression                  running test_irq_la_dual.test_coverage_closure_action3_evgood_holdoff_and_la_wrap (6/7)
+                                                            Close remaining branches in irq_recovery_fsm, irq_controller, and la_capture.
+ 16175.00ns INFO     cocotb.regression                  test_irq_la_dual.test_coverage_closure_action3_evgood_holdoff_and_la_wrap passed
+ 16175.00ns INFO     cocotb.regression                  running test_irq_la_dual.test_s4_la_event_iso_and_wr_allow1 (7/7)
+                                                            Adversarial Stage S4 killers for irq_la_dual LA event isolation (M50) and csr_wr_allow1 (M52).
+ 16712.51ns INFO     cocotb.regression                  test_irq_la_dual.test_s4_la_event_iso_and_wr_allow1 passed
+ 16712.51ns INFO     cocotb.regression                  *******************************************************************************************************************************************
                                                         ** TEST                                                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *******************************************************************************************************************************************
-                                                        ** test_irq_la_dual.test_dual_csr_defaults_isolation_and_wr_allow                      PASS         737.50           0.00     202120.91  **
-                                                        ** test_irq_la_dual.test_dual_irq_mask_w1c_watermarks_and_simultaneous_pins            PASS         987.50           0.00     353417.47  **
-                                                        ** test_irq_la_dual.test_dual_watchdog_and_tier1_tier2_isolation                       PASS        2187.50           0.01     374518.63  **
-                                                        ** test_irq_la_dual.test_modified_irq_event_capture_la_dedup_and_shared_la_eng_sel     PASS        1512.50           0.00     304129.95  **
-                                                        ** test_irq_la_dual.test_dual_abort_promotion_zero_retry_timeout_and_manual_controls   PASS        4212.50           0.01     407316.40  **
+                                                        ** test_irq_la_dual.test_dual_csr_defaults_isolation_and_wr_allow                      PASS         737.50           0.01      98680.44  **
+                                                        ** test_irq_la_dual.test_dual_irq_mask_w1c_watermarks_and_simultaneous_pins            PASS         987.50           0.00     220424.01  **
+                                                        ** test_irq_la_dual.test_dual_watchdog_and_tier1_tier2_isolation                       PASS        2187.50           0.01     254131.45  **
+                                                        ** test_irq_la_dual.test_modified_irq_event_capture_la_dedup_and_shared_la_eng_sel     PASS        1512.50           0.01     224185.04  **
+                                                        ** test_irq_la_dual.test_dual_abort_promotion_zero_retry_timeout_and_manual_controls   PASS        4212.50           0.01     335428.45  **
+                                                        ** test_irq_la_dual.test_coverage_closure_action3_evgood_holdoff_and_la_wrap           PASS        6537.50           0.02     376867.42  **
+                                                        ** test_irq_la_dual.test_s4_la_event_iso_and_wr_allow1                                 PASS         537.50           0.00     268513.98  **
                                                         *******************************************************************************************************************************************
-                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                                                    9637.50           0.03     333145.98  **
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                                                   16712.51           0.06     269478.87  **
                                                         *******************************************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/irq_la_dual'
 === SIM csr_bridge ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/csr_bridge'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_build/sim.vvp -s tb -g2012 -DSIM -DFUNCTIONAL -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/sram_model.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/clk_divider.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/crc_engine.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/decoder_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_config_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_lifecycle_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_stream_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/gpio_pad_mux_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/host_spi_ctrl_v2.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/instr_mem_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_la_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_recovery_fsm.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_watchdog.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isa_extension_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isr_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_top.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_trigger.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_field_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_v6.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/p4_fifo_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/pc_control_v3.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/scratch_xy.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sequencer_phase3_12.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/tb.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_results.xml
 COCOTB_TEST_MODULES=test_csr_bridge COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_build/sim.vvp   
@@ -222,7 +250,7 @@ COCOTB_TEST_MODULES=test_csr_bridge COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVE
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557185
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721862
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -244,11 +272,11 @@ COCOTB_TEST_MODULES=test_csr_bridge COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVE
 3093500.00ns INFO     cocotb.regression                  ****************************************************************************************************************************
                                                         ** TEST                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ****************************************************************************************************************************
-                                                        ** test_csr_bridge.test_all_csr_reset_defaults_rw_and_isolation         PASS     1857550.00           5.12     362482.53  **
-                                                        ** test_csr_bridge.test_ro_wo_reserved_parked_gating_and_reset_access   PASS     1131300.00           2.96     382147.42  **
-                                                        ** test_csr_bridge.test_bug005_reproducer_write_ro_0x4f_error_latch     FAIL      104650.00           0.28     379850.26  **
+                                                        ** test_csr_bridge.test_all_csr_reset_defaults_rw_and_isolation         PASS     1857550.00           5.01     370400.35  **
+                                                        ** test_csr_bridge.test_ro_wo_reserved_parked_gating_and_reset_access   PASS     1131300.00           2.82     400887.56  **
+                                                        ** test_csr_bridge.test_bug005_reproducer_write_ro_0x4f_error_latch     FAIL      104650.00           0.27     394166.76  **
                                                         ****************************************************************************************************************************
-                                                        ** TESTS=3 PASS=2 FAIL=1 SKIP=0                                                  3093500.00           8.36     369886.79  **
+                                                        ** TESTS=3 PASS=2 FAIL=1 SKIP=0                                                  3093500.00           8.11     381568.34  **
                                                         ****************************************************************************************************************************
 make[1]: *** [/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/csr_bridge_results.xml] Error 1
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/csr_bridge'
@@ -256,6 +284,8 @@ WARN: csr_bridge exited non-zero (check BUG-005 reproducer)
 === SIM proto ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/proto'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/proto_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/proto_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/proto_build/sim.vvp -s tb -g2012 -DSIM -DFUNCTIONAL -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/proto_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/sram_model.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/clk_divider.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/crc_engine.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/decoder_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_config_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_lifecycle_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_stream_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/gpio_pad_mux_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/host_spi_ctrl_v2.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/instr_mem_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_la_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_recovery_fsm.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_watchdog.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isa_extension_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isr_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_top.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_trigger.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_field_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_v6.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/p4_fifo_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/pc_control_v3.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/scratch_xy.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sequencer_phase3_12.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/tb.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/proto_results.xml
 COCOTB_TEST_MODULES=test_protocols COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/proto_build/sim.vvp   
@@ -263,7 +293,7 @@ COCOTB_TEST_MODULES=test_protocols COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557194
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721872
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
@@ -286,17 +316,19 @@ COCOTB_TEST_MODULES=test_protocols COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL
 1799150.00ns INFO     cocotb.regression                  ***************************************************************************************************************************
                                                         ** TEST                                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ***************************************************************************************************************************
-                                                        ** test_protocols.test_uart_dual_tx_parity_and_rx_framing_break        PASS      454475.00           1.27     358178.38  **
-                                                        ** test_protocols.test_spi_master_all_four_modes                       PASS      954500.00           2.89     330294.14  **
-                                                        ** test_protocols.test_i2c_open_drain_ack_nack_stretch_and_rep_start   PASS      234100.00           0.78     298841.32  **
-                                                        ** test_protocols.test_uart_rx_overrun_flag                            PASS      156075.00           0.47     329305.50  **
+                                                        ** test_protocols.test_uart_dual_tx_parity_and_rx_framing_break        PASS      454475.00           1.32     344351.13  **
+                                                        ** test_protocols.test_spi_master_all_four_modes                       PASS      954500.00           2.69     355391.44  **
+                                                        ** test_protocols.test_i2c_open_drain_ack_nack_stretch_and_rep_start   PASS      234100.00           0.72     325662.86  **
+                                                        ** test_protocols.test_uart_rx_overrun_flag                            PASS      156075.00           0.43     362104.59  **
                                                         ***************************************************************************************************************************
-                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                 1799150.00           5.42     332111.48  **
+                                                        ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                                 1799150.00           5.16     348850.35  **
                                                         ***************************************************************************************************************************
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/proto'
 === SIM isa ===
 make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa'
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_build/sim.vvp -s sequencer_phase3_12 -g2012 -Psequencer_phase3_12.JTAG_TMS_ENABLE=1 -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/clk_divider.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/crc_engine.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/decoder_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_config_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_lifecycle_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_stream_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/gpio_pad_mux_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/instr_mem_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isa_extension_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isr_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_field_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_v6.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/pc_control_v3.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/scratch_xy.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sequencer_phase3_12.v
 rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_results.xml
 COCOTB_TEST_MODULES=test_isa_and_phy COCOTB_TESTCASE=  COCOTB_TOPLEVEL=sequencer_phase3_12 TOPLEVEL_LANG=verilog       \
 	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_build/sim.vvp   
@@ -304,44 +336,106 @@ COCOTB_TEST_MODULES=test_isa_and_phy COCOTB_TESTCASE=  COCOTB_TOPLEVEL=sequencer
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798557201
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721879
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
      0.00ns INFO     cocotb.regression                  Running tests
-     0.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31 (1/4)
-  3262.50ns WARNING  cocotb.regression                  test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31 failed
-                                                        Traceback (most recent call last):
-                                                          File "/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa/test_isa_and_phy.py", line 189, in test_all_opcodes_boundaries_stalls_wrap_and_pc31
-                                                            await restart_eng(dut)
-                                                          File "/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa/test_isa_and_phy.py", line 83, in restart_eng
-                                                            dut.seq_en.value = 0
-                                                            ^^^^^^^^^^^^^^^^
-                                                          File "/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/handle.py", line 876, in value
-                                                            raise RuntimeError("Attempting settings a value during the ReadOnly phase.")
-                                                        RuntimeError: Attempting settings a value during the ReadOnly phase.
-  3262.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang (2/4)
- 12150.00ns INFO     test                               ISA Test 2 (reserved no-ops + 5 malformed extensions -> config_fault + recovery) PASS
- 12150.00ns INFO     cocotb.regression                  test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang passed
- 12150.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits (3/4)
- 36037.50ns WARNING  cocotb.regression                  test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits failed
-                                                        Traceback (most recent call last):
-                                                          File "/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa/test_isa_and_phy.py", line 371, in test_descriptor_frames_phy_and_all_fault_status_bits
-                                                            assert (rx_st_ovf & 0x04) == 0x04, f"Expected RX overflow status[2], got 0x{rx_st_ovf:02x}"
-                                                        AssertionError: Expected RX overflow status[2], got 0x00
-                                                        assert (0 & 4) == 4
- 36037.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_constrained_random_isa_vs_python_ref (4/4)
- 36037.50ns INFO     test                               Running 25 constrained-random ISA programs vs Python interpreter seed=0x5215a0
- 88100.00ns INFO     test                               Constrained-random ISA PASS: 25/25 programs matched Python interpreter (129 RX words checked)
- 88100.00ns INFO     cocotb.regression                  test_isa_and_phy.test_constrained_random_isa_vs_python_ref passed
- 88100.00ns INFO     cocotb.regression                  *******************************************************************************************************************************
+     0.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31 (1/6)
+  5737.50ns INFO     test                               ISA Test 1 (all 8 opcodes/9 instrs, MOV ops, JMP conds, WAIT, IRQ, TMS, SET 101, stalls, PC=31) PASS
+  5737.50ns INFO     cocotb.regression                  test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31 passed
+  5737.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang (2/6)
+ 14775.00ns INFO     test                               ISA Test 2 (reserved no-ops + 5 malformed extensions -> config_fault + recovery) PASS
+ 14775.00ns INFO     cocotb.regression                  test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang passed
+ 14775.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits (3/6)
+ 61837.50ns INFO     test                               ISA Test 3 (descriptor frames, NRZ/NRZI/Manchester/stuffing, all 6 fault status bits) PASS
+ 61837.50ns INFO     cocotb.regression                  test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits passed
+ 61837.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_constrained_random_isa_vs_python_ref (4/6)
+ 61837.50ns INFO     test                               Running 25 constrained-random ISA programs vs Python interpreter seed=0x5215a0
+114525.00ns INFO     test                               Constrained-random ISA PASS: 25/25 programs matched Python interpreter (129 RX words checked)
+114525.00ns INFO     cocotb.regression                  test_isa_and_phy.test_constrained_random_isa_vs_python_ref passed
+114525.00ns INFO     cocotb.regression                  running test_isa_and_phy.test_coverage_closure_modes_traps_irq_and_phy (5/6)
+                                                            Close remaining sequencer/decoder/pc_control/frame_config/phy_accel/frame_lifecycle branches.
+124762.50ns INFO     test                               ISA Test 5 (coverage closure: MOV/OUT/SET PINDIRS, IRQ WAIT/CLR, traps, fixed+rx_gate, NRZI resync, tracking Manchester) PASS
+124762.50ns INFO     cocotb.regression                  test_isa_and_phy.test_coverage_closure_modes_traps_irq_and_phy passed
+124762.50ns INFO     cocotb.regression                  running test_isa_and_phy.test_s4_mutant_killers_decoder_and_phy (6/6)
+                                                            Adversarial Stage S4 killers for decoder_v4 (M34-M36) and phy_accel (M40-M42).
+133075.01ns INFO     cocotb.regression                  test_isa_and_phy.test_s4_mutant_killers_decoder_and_phy passed
+133075.01ns INFO     cocotb.regression                  *******************************************************************************************************************************
                                                         ** TEST                                                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *******************************************************************************************************************************
-                                                        ** test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31       FAIL        3262.50           0.01     299206.68  **
-                                                        ** test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang            PASS        8887.50           0.02     481727.97  **
-                                                        ** test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits   FAIL       23887.50           0.05     464839.32  **
-                                                        ** test_isa_and_phy.test_constrained_random_isa_vs_python_ref              PASS       52062.50           0.14     368912.56  **
+                                                        ** test_isa_and_phy.test_all_opcodes_boundaries_stalls_wrap_and_pc31       PASS        5737.50           0.02     232212.60  **
+                                                        ** test_isa_and_phy.test_illegal_and_reserved_encodings_no_hang            PASS        9037.50           0.03     352912.95  **
+                                                        ** test_isa_and_phy.test_descriptor_frames_phy_and_all_fault_status_bits   PASS       47062.50           0.16     303463.41  **
+                                                        ** test_isa_and_phy.test_constrained_random_isa_vs_python_ref              PASS       52687.50           0.18     298589.95  **
+                                                        ** test_isa_and_phy.test_coverage_closure_modes_traps_irq_and_phy          PASS       10237.50           0.02     494550.38  **
+                                                        ** test_isa_and_phy.test_s4_mutant_killers_decoder_and_phy                 PASS        8312.50           0.01     575868.30  **
                                                         *******************************************************************************************************************************
-                                                        ** TESTS=4 PASS=2 FAIL=2 SKIP=0                                                       88100.00           0.23     389364.95  **
+                                                        ** TESTS=6 PASS=6 FAIL=0 SKIP=0                                                      133075.01           0.42     317614.33  **
                                                         *******************************************************************************************************************************
-make[1]: *** [/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/isa_results.xml] Error 2
 make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/isa'
+=== SIM top_integ ===
+make[1]: Entering directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/top_integ'
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/top_integ_results.xml
+mkdir -p /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/top_integ_build
+/home/prahlad/oss-cad-suite/libexec/iverilog -o /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/top_integ_build/sim.vvp -s tb -g2012 -DSIM -DFUNCTIONAL -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/top_integ_build/cmds.f  /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/sram_model.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/cg_cell.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/clk_divider.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/crc_engine.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/decoder_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_config_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_lifecycle_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/frame_stream_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/gpio_pad_mux_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/host_spi_ctrl_v2.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/instr_mem_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_controller.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_event_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_la_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_recovery_fsm.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/irq_watchdog.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isa_extension_v4.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/isr_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_capture.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_regs.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_top.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/la_trigger.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_field_v5.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/osr_v6.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/p4_fifo_dual.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/pc_control_v3.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/phy_accel.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/scratch_xy.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sequencer_phase3_12.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/sram_bb.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/src/tt_um_protocol_emulator.v /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/test/tb.v
+rm -f /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/top_integ_results.xml
+COCOTB_TEST_MODULES=test_top_integ COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+	 /home/prahlad/oss-cad-suite/libexec/vvp -m /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/reports/s2/top_integ_build/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798721882
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 14.0 (devel)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_top_integ.test_staged_fifo_all_0x4e_cmds_descriptors_and_results_both_engines (1/3)
+1082475.00ns INFO     test                               Top-Integ Test 1 (staged FIFO, all 0x4E cmds, E0/E1 desc+results, E0 overrun) PASS
+1082475.00ns INFO     cocotb.regression                  test_top_integ.test_staged_fifo_all_0x4e_cmds_descriptors_and_results_both_engines passed
+1082475.00ns INFO     cocotb.regression                  running test_top_integ.test_sync_irq_live_dual_recovery_and_shared_la_via_spi (2/3)
+1751950.00ns INFO     test                               Top-Integ Test 2 (sync_irq, live dual Tier-2 recovery arbitration, shared LA via SPI) PASS
+1751950.00ns INFO     cocotb.regression                  test_top_integ.test_sync_irq_live_dual_recovery_and_shared_la_via_spi passed
+1751950.00ns INFO     cocotb.regression                  running test_top_integ.test_s4_armed1_oe_and_qspi_cs_squelch (3/3)
+                                                            Adversarial Stage S4 killers for top-level armed1 OE gate (M53) and CS_N QSPI squelch (M55).
+1794750.00ns INFO     cocotb.regression                  test_top_integ.test_s4_armed1_oe_and_qspi_cs_squelch passed
+1794750.00ns INFO     cocotb.regression                  ********************************************************************************************************************************************
+                                                        ** TEST                                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************************************************************
+                                                        ** test_top_integ.test_staged_fifo_all_0x4e_cmds_descriptors_and_results_both_engines   PASS     1082475.00           2.95     367089.25  **
+                                                        ** test_top_integ.test_sync_irq_live_dual_recovery_and_shared_la_via_spi                PASS      669475.00           1.79     374598.22  **
+                                                        ** test_top_integ.test_s4_armed1_oe_and_qspi_cs_squelch                                 PASS       42800.00           0.11     387026.76  **
+                                                        ********************************************************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                                                  1794750.00           4.85     370189.64  **
+                                                        ********************************************************************************************************************************************
+make[1]: Leaving directory '/mnt/shared/projects/jane_street/jane_street_test_suite/test_v1/protocol_emulator_test/verify/full_chip_signoff/sim/top_integ'
+COV crc          rc=0 | TESTS=3 PASS=3 FAIL=0 SKIP=0 | dat=OK
+COV spi          rc=0 | TESTS=3 PASS=3 FAIL=0 SKIP=0 | dat=OK
+COV fifo         rc=0 | TESTS=4 PASS=4 FAIL=0 SKIP=0 | dat=OK
+COV clkdiv       rc=0 | TESTS=2 PASS=2 FAIL=0 SKIP=0 | dat=OK
+COV shifters     rc=0 | TESTS=2 PASS=2 FAIL=0 SKIP=0 | dat=OK
+COV gpio         rc=0 | TESTS=2 PASS=2 FAIL=0 SKIP=0 | dat=OK
+COV irq_la_dual  rc=0 | TESTS=7 PASS=7 FAIL=0 SKIP=0 | dat=OK
+COV csr_bridge   rc=2 | TESTS=3 PASS=2 FAIL=1 SKIP=0 | dat=OK
+COV proto        rc=0 | TESTS=4 PASS=4 FAIL=0 SKIP=0 | dat=OK
+COV isa          rc=0 | TESTS=6 PASS=6 FAIL=0 SKIP=0 | dat=OK
+COV top_integ    rc=0 | TESTS=3 PASS=3 FAIL=0 SKIP=0 | dat=OK
+
+=== DEDUPLICATED COVERAGE SUMMARY (30 ACTIVE MODULES) ===
+  line    :  96.2% (1130/1175)
+  branch  :  95.6% (1363/1426)
+  expr    :  93.1% (2317/2490)
+  toggle  :  79.2% (17375/21930)
+
+=== TOP UNCOVERED LINE/BRANCH GAPS BY FILE ===
+  tt_um_protocol_emulator.v    ( 52 pts): lines [242, 247, 369, 374, 403, 408, 443, 445, 447, 449, 450, 451, 462, 464, 466, 468, 469, 470]...
+  irq_recovery_fsm.v           ( 13 pts): lines [128, 150, 168, 183, 191, 204, 218]
+  irq_controller.v             (  9 pts): lines [92, 174, 175, 176]
+  sequencer_phase3_12.v        (  7 pts): lines [373, 685, 754, 943, 953]
+  host_spi_ctrl_v2.v           (  4 pts): lines [92, 219]
+  instr_mem_v4.v               (  4 pts): lines [27, 50]
+  irq_regs.v                   (  4 pts): lines [85, 88]
+  phy_accel.v                  (  4 pts): lines [86, 139, 176]
+  irq_event_capture.v          (  3 pts): lines [86, 147]
+  frame_config_v4.v            (  2 pts): lines [94]
+  frame_lifecycle_v5.v         (  2 pts): lines [191]
+  gpio_pad_mux_v4.v            (  2 pts): lines [147]
